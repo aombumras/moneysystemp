@@ -1065,7 +1065,7 @@ const Store = {
     try {
       const d = await api('getAll');
       S.mode = 'live'; S.err = '';
-      S.data = { settings: d.settings || DEFAULT_SETTINGS, records: d.records || [] };
+      S.data = { settings: d.settings || DEFAULT_SETTINGS, records: d.records || [], sheetUrl: d.sheetUrl || '' };
       lsSet(LS_CACHE, JSON.stringify(S.data));
     } catch (e) {
       S.mode = 'demo'; S.err = e.message || String(e);
@@ -1084,18 +1084,18 @@ const Store = {
   },
   async saveRecord(rec) {
     S._si = null;
-    if (S.mode === 'live') { const d = await api('saveRecord', { record: rec }); S.data = { settings: d.settings || S.data.settings, records: d.records || [] }; return; }
+    if (S.mode === 'live') { const d = await api('saveRecord', { record: rec }); S.data = { settings: d.settings || S.data.settings, records: d.records || [], sheetUrl: d.sheetUrl || S.data.sheetUrl }; return; }
     const d = Demo.ensure(), i = d.records.findIndex(x => x.id === rec.id);
     if (i >= 0) d.records[i] = rec; else d.records.push(rec);
     Demo.put(d); S.data = d;
   },
   async deleteRecord(id) {
     S._si = null;
-    if (S.mode === 'live') { const d = await api('deleteRecord', { id }); S.data = { settings: d.settings || S.data.settings, records: d.records || [] }; return; }
+    if (S.mode === 'live') { const d = await api('deleteRecord', { id }); S.data = { settings: d.settings || S.data.settings, records: d.records || [], sheetUrl: d.sheetUrl || S.data.sheetUrl }; return; }
     const d = Demo.ensure(); d.records = d.records.filter(x => x.id !== id); Demo.put(d); S.data = d;
   },
   async saveSettings(st) {
-    if (S.mode === 'live') { const d = await api('saveSettings', st); S.data = { settings: d.settings || st, records: d.records || S.data.records }; return; }
+    if (S.mode === 'live') { const d = await api('saveSettings', st); S.data = { settings: d.settings || st, records: d.records || S.data.records, sheetUrl: d.sheetUrl || S.data.sheetUrl }; return; }
     const d = Demo.ensure(); d.settings = st; Demo.put(d); S.data = d;
   }
 };
@@ -1894,6 +1894,7 @@ function viewSettings() {
     <div class="conn" style="margin:4px 0 12px"><span class="dot ${S.mode === 'live' ? 'ok' : 'demo'}"></span><span>${S.mode === 'live' ? 'เชื่อมต่อ Apps Script แล้ว' : 'โหมดตัวอย่าง: ' + esc(S.err)}</span></div>
     <div class="field"><label>Apps Script Web App</label><input class="inp" readonly value="${esc(API_URL)}" style="font-size:12.5px"></div>
     <div class="btn-row" style="justify-content:flex-start">
+      ${S.data.sheetUrl ? `<a class="btn btn-line" href="${esc(S.data.sheetUrl)}" target="_blank" rel="noopener">${icon('table')}เปิด Google Sheet</a>` : ''}
       <a class="btn btn-line" href="${DRIVE_URL}" target="_blank" rel="noopener">${icon('folder')}เปิดโฟลเดอร์เก็บรูป (Google Drive)</a>
       <button class="btn btn-line" data-act="sync">${icon('sync')}เชื่อมต่ออีกครั้ง</button>
       ${S.mode === 'demo' ? `<button class="btn btn-line" data-act="demo-reset">${icon('trash')}ล้างข้อมูลในโหมดตัวอย่าง</button>` : ''}
