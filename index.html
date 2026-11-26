@@ -676,6 +676,67 @@ td.orph .ico{width:16px;height:16px;vertical-align:-3px}
   table.lt td.orph{display:block}
 }
 
+/* ---- หน้าแรก: แผงหน่วยงาน + การ์ดสถิติ ---- */
+.unit-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:22px;margin:4px 0 22px}
+.unit-panel{padding:22px 22px 20px;--cs:64px}
+.unit-panel.u2{--c1:#f3c08f;--c2:#f1a0bd}
+.up-head{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;cursor:pointer;border-radius:14px;outline:0}
+.up-head:focus-visible{outline:3px solid rgba(214,85,124,.35);outline-offset:4px}
+.up-head .ut-art svg{width:104px;height:104px}
+.up-head:hover .ut-art svg{transform:rotate(-4deg) scale(1.05)}
+.up-t .ut-name{font-size:clamp(28px,2.6vw,38px);margin:0}
+.up-t .pchips{margin-top:6px}
+.up-btns{display:flex;flex-direction:column;gap:8px}
+.unit-panel.u2 .btn-rose{background:linear-gradient(160deg,#e9b98f,#c98a6a);box-shadow:0 10px 22px -10px rgba(201,138,106,.9)}
+.unit-panel.u2 .ut-k{color:#b7774f}
+.up-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.mstat{display:flex;gap:12px;align-items:flex-start;padding:14px 14px 12px;border-radius:16px;background:rgba(255,255,255,.78);border:1px solid var(--line-2);box-shadow:0 10px 22px -18px rgba(150,60,95,.7);transition:transform .3s var(--ease),box-shadow .3s}
+.mstat:hover{transform:translateY(-2px);box-shadow:0 16px 28px -18px rgba(150,60,95,.8)}
+.ms-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none;background:linear-gradient(160deg,#f6a0bb,#d6557c)}
+.ms-ic .ico{width:20px;height:20px}
+.mstat.hiv .ms-ic{background:linear-gradient(160deg,#b89be6,#7a4fc9)}
+.mstat.amt .ms-ic{background:linear-gradient(160deg,#e9c592,#c0784f)}
+.mstat.hosp .ms-ic{background:linear-gradient(160deg,#97dcc6,#3fae8f)}
+.ms-b{min-width:0}
+.ms-l{font-weight:700;color:var(--ink-2);font-size:14px}
+.ms-v{font-size:clamp(22px,2vw,28px);font-weight:800;color:var(--ink);line-height:1.2;white-space:nowrap}
+.ms-v small{font-size:13px;font-weight:600;color:var(--muted);margin-left:5px}
+.mstat.hd .ms-v{color:var(--rose-d)}.mstat.hiv .ms-v{color:#5b36a3}.mstat.amt .ms-v{color:#9c5a36}.mstat.hosp .ms-v{color:#1f7a60}
+.ms-s{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+@media (max-width:620px){.mstat{flex-direction:column;gap:6px}.ms-v{font-size:19px}.up-head{grid-template-columns:76px minmax(0,1fr)}.up-head .ut-art svg{width:76px;height:76px}.up-btns{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.up-cards{gap:8px}.mstat{padding:11px 10px;gap:8px}.ms-ic{width:32px;height:32px}.ms-ic .ico{width:17px;height:17px}.ms-v{font-size:19px}}
+/* ---- กราฟแท่ง ---- */
+.chart-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.chart-tools .cy{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink-2);font-size:14px}
+.chart-tools .cy select{width:auto;padding:7px 10px;font-weight:700}
+.charts{display:grid;gap:18px;margin-bottom:10px}
+.chart-card{padding:18px 18px 14px}
+.cc-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.cc-head h4{margin:0;font-size:17px}
+.cc-head small{color:var(--muted);font-size:12.5px}
+.c-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-2)}
+.c-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart-wrap{overflow-x:auto;margin:0 -4px}
+svg.chart{display:block;width:100%;height:auto;font-family:var(--f-th)}
+svg.chart.h{display:none}
+.cg-bar.h{transform-origin:0 50%;animation-name:cgGrowX}
+@keyframes cgGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:640px){svg.chart:not(.h){display:none}svg.chart.h{display:block}svg.chart.h .cg-ax,svg.chart.h .cg-val{font-size:12px}}
+.cg-grid{stroke:rgba(150,60,95,.12);stroke-width:1}
+.cg-base{stroke:rgba(150,60,95,.35);stroke-width:1}
+.cg-ax{font-size:12px;fill:#8a6676}
+.cg-ax.now{fill:var(--rose-d);font-weight:700}
+.cg-val{font-size:11.5px;font-weight:700;fill:#4a1f31}
+.cg-bar{transform-box:fill-box;transform-origin:50% 100%;animation:cgGrow .7s var(--ease) both}
+.cg-hit{fill:transparent;cursor:pointer}
+.cg-hit:hover{fill:rgba(214,85,124,.06)}
+@keyframes cgGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.cc-foot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--ink-2);margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.cc-foot b{color:var(--ink)}
+.badge.hiv{background:rgba(122,79,201,.12);color:#5b36a3;border-color:rgba(122,79,201,.3)}
+table.lt select.kind{max-width:96px}
+table.lt select.kind.hiv{color:#5b36a3;border-color:rgba(122,79,201,.45);background:#f6f0ff}
+@media (prefers-reduced-motion:reduce){.cg-bar{animation:none}}
+
 @media print{
   body{background:#fff}
   .sidebar,.topbar,#sky,.mountains,.fab,.no-print,#toasts,.banner{display:none!important}
@@ -801,21 +862,22 @@ td.orph .ico{width:16px;height:16px;vertical-align:-3px}
    (ไม่เก็บ HN และรายชื่อผู้ป่วย) · รพ. ได้รับจากบริษัทต่อครั้ง ตั้งค่าได้ (ค่าเริ่มต้น 350 บาท)
 
    เชื่อม Apps Script (ส่งแบบ POST เป็น JSON: {action, data}) — Code.gs จะเขียนภายหลัง ต้องรองรับ:
-   - getAll → {ok, settings:{units:[], rights:[], hospRate}, records:[Record]}
+   - getAll → {ok, settings:{units:[], rights:[], hospRate, hivRate}, records:[Record]}
    - ocr {mime, data, units, rights} → {ok, readable, issue,
-         header:{company, unit, right, month, year, rate},
+         header:{company, unit, right, month, year, rate, hiv},
          hasTotals, lastSeq, totals:{fee, drug, other, filter, recvFee, recvInj, total} | null, note}
        readable=false เมื่อรูปไม่ใช่ใบแจ้งยอด/เบลอจนอ่านไม่ได้ (issue = เหตุผล)
        hasTotals=true เมื่อหน้านั้นมีแถวยอดรวมท้ายเอกสาร (หน้าสุดท้าย) · lastSeq = ลำดับที่ของแถวสุดท้าย
+       hiv=true เมื่อหัวตารางระบุผู้ป่วย HIV หรือราคาฟอกเลือดต่อครั้งเท่ากับราคา HIV (ค่าเริ่มต้น 4,000 บาท)
    - uploadImage {name, mime, data, unit, year, month, period} → {ok, id, url, thumb}
        ไฟล์ใน Drive ต้องแชร์แบบ "ทุกคนที่มีลิงก์ดูได้" — หน้าเว็บแปลงเป็นลิงก์ตรง drive.google.com/thumbnail?id=… ให้เอง
    - saveRecord {record}  → {ok, ...getAll}   ชีต "บันทึก": 1 แถวต่อ 1 สิทธิ์ต่อ 1 งวด
    - deleteRecord {id}    → {ok, ...getAll}
-   - saveSettings {units, rights, hospRate} → {ok, ...getAll}
+   - saveSettings {units, rights, hospRate, hivRate} → {ok, ...getAll}
    Record = {id, unit, year(พ.ศ.), month, period(1|2), date(วันที่ตรวจ), note,
              images:[{id, url, thumb, name, hash}],
-             lines:[{right, cases, rate, lastSeq, fee, drug, other, filter, recvFee, recvInj,
-                     amount(=ยอดรวม), hosp(=รพ.ได้รับ), img(ลำดับรูป หรือ -1)}],
+             lines:[{right, kind('hd'|'hiv'), cases, rate, lastSeq, fee, drug, other, filter, recvFee, recvInj,
+                     amount(=ยอดรวม), hosp(=รพ.ได้รับ), img(รูปที่มีแถวยอดรวม หรือ -1), imgs(ไฟล์แนบทั้งหมดของแถว)}],
              flags, createdAt, updatedAt}
    ถ้ายังเชื่อมไม่ได้ จะเข้า "โหมดตัวอย่าง" เก็บข้อมูลในเครื่องนี้ชั่วคราว และผลอ่านเป็นผลจำลอง
    ========================================================= */
@@ -825,7 +887,8 @@ const LS_DEMO = 'mocr.demo.v3', LS_CACHE = 'mocr.cache.v1';
 const DEFAULT_SETTINGS = {
   units: ['ไตเทียม 5/1', 'ไตเทียม 5/2'],
   rights: ['เงินสด', 'บัตรทอง (UC)', 'ประกันสังคม', 'ข้าราชการ/เบิกได้', 'อปท.'],
-  hospRate: 350
+  hospRate: 350,
+  hivRate: 4000
 };
 // คอลัมน์เงินในเอกสาร (เรียงตามเอกสารจริง)
 const CK = ['fee', 'drug', 'other', 'filter', 'recvFee', 'recvInj', 'total'];
@@ -902,6 +965,9 @@ const units = () => (S.data && S.data.settings && S.data.settings.units && S.dat
 const rights = () => (S.data && S.data.settings && S.data.settings.rights && S.data.settings.rights.length) ? S.data.settings.rights : DEFAULT_SETTINGS.rights;
 const uCls = u => units().indexOf(u) % 2 === 1 ? 'u2' : '';
 const hospRate = () => { const v = S.data && S.data.settings && S.data.settings.hospRate; return v === undefined || v === '' || v === null ? DEFAULT_SETTINGS.hospRate : num(v); };
+const hivRate = () => { const v = S.data && S.data.settings && S.data.settings.hivRate; return v === undefined || v === '' || v === null ? DEFAULT_SETTINGS.hivRate : num(v); };
+// แถวยอดของผู้ป่วย HIV: เลือกเองในตาราง หรือค่าฟอกเลือดต่อครั้งเท่ากับราคา HIV (4,000 บาท)
+const lineIsHiv = l => l.kind ? l.kind === 'hiv' : !!(num(l.rate) && eq(l.rate, hivRate()));
 const lineHosp = l => l.hosp !== undefined && l.hosp !== '' && l.hosp !== null ? num(l.hosp) : num(l.cases) * hospRate();
 const recTotal = r => r2((r.lines || []).reduce((a, l) => a + num(l.amount), 0));
 const recHosp = r => r2((r.lines || []).reduce((a, l) => a + lineHosp(l), 0));
@@ -925,10 +991,10 @@ function normRight(name) {
 }
 // แถวยอดรวมท้ายเอกสาร (1 สิทธิ์) — จำนวนครั้ง ราคา ลำดับสุดท้าย และ 7 คอลัมน์เงิน
 const TK = ['cases', 'rate', 'lastSeq', ...CK];
-const normTot = x => { const o = {}; x = x || {}; o.cases = Math.round(num(x.cases)); o.rate = r2(x.rate); o.lastSeq = Math.round(num(x.lastSeq)); CK.forEach(k => o[k] = r2(x[k])); return o; };
+const normTot = x => { const o = {}; x = x || {}; o.kind = x.kind === 'hiv' || x.kind === 'hd' ? x.kind : ''; o.cases = Math.round(num(x.cases)); o.rate = r2(x.rate); o.lastSeq = Math.round(num(x.lastSeq)); CK.forEach(k => o[k] = r2(x[k])); return o; };
 // รวมบรรทัด (lines) ของหลายบันทึก: ครั้ง · คอลัมน์เงิน · ยอดรวม · รพ.ได้รับ
-const lineSum = ls => { const o = { cases: 0, amount: 0, hosp: 0 }; CK.forEach(k => o[k] = 0);
-  ls.forEach(l => { o.cases += num(l.cases); o.amount += num(l.amount); o.hosp += lineHosp(l); CK.forEach(k => { if (k !== 'total') o[k] += num(l[k]); }); });
+const lineSum = ls => { const o = { cases: 0, amount: 0, hosp: 0, hiv: 0, hivAmt: 0 }; CK.forEach(k => o[k] = 0);
+  ls.forEach(l => { o.cases += num(l.cases); if (lineIsHiv(l)) { o.hiv += num(l.cases); o.hivAmt += num(l.amount); } o.amount += num(l.amount); o.hosp += lineHosp(l); CK.forEach(k => { if (k !== 'total') o[k] += num(l[k]); }); });
   o.total = o.amount; Object.keys(o).forEach(k => o[k] = r2(o[k])); return o; };
 // ลิงก์รูปจาก Google Drive → ลิงก์ตรงที่แสดงในหน้าเว็บได้
 const driveId = u => { const m = String(u || '').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/); return m ? m[1] : ''; };
@@ -1036,16 +1102,16 @@ const Store = {
 
 /* ---------------- ข้อมูลจำลอง (เฉพาะโหมดตัวอย่าง) ---------------- */
 const DEMO_RATE = [[2000, 1650], [1500, 1150], [1700, 1350], [2000, 1650], [2000, 1650]];   // [ค่าฟอกไต, ไตเทียมได้รับ] ต่อครั้ง
-const demoTot = (ri, n, recv) => { const [fee, rv] = DEMO_RATE[ri % DEMO_RATE.length], r = recv || rv; return { cases: n, rate: fee, lastSeq: n, fee: n * fee, drug: 0, other: 0, filter: 0, recvFee: n * r, recvInj: 0, total: n * r }; };
-// ผลอ่านจำลองตามลำดับรูป: รูป 1 = หน้าแรกเงินสด (ไม่มีแถวยอดรวม) · รูป 2 = หน้าสุดท้ายเงินสด · รูป 4 จำลองถ่ายสลับตึก · รูป 5 จำลองส่วนต่าง 350 ไม่ตรง
+const demoTot = (ri, n, recv, hiv) => { const [fee0, rv0] = DEMO_RATE[ri % DEMO_RATE.length], fee = hiv ? 4000 : fee0, r = hiv ? 3650 : (recv || rv0); return { cases: n, rate: fee, lastSeq: n, fee: n * fee, drug: 0, other: 0, filter: 0, recvFee: n * r, recvInj: 0, total: n * r, kind: hiv ? 'hiv' : 'hd' }; };
+// ผลอ่านจำลองตามลำดับรูป: รูป 1 = หน้าแรกเงินสด (ไม่มีแถวยอดรวม) · รูป 2 = หน้าสุดท้ายเงินสด · รูป 4 จำลองถ่ายสลับตึก · รูป 5 จำลองส่วนต่าง 350 ไม่ตรง · รูป 6 = ตาราง HIV ราคา 4,000
 function fakeOcr(k) {
   const c = S.cap || newCap(''), rs = rights(), us = units();
-  const plan = [[0, 36, 0], [0, 36, 1], [2, 12, 1], [3, 8, 1, 'swap'], [1, 9, 1, 'odd'], [4, 4, 1]];
+  const plan = [[0, 36, 0], [0, 36, 1], [2, 12, 1], [3, 8, 1, 'swap'], [1, 9, 1, 'odd'], [0, 3, 1, 'hiv'], [4, 4, 1]];
   const [ri, n, tot, flag] = plan[k % plan.length];
   const me = c.unit || us[0], other = us.find(u => u !== me) || me;
-  const t = demoTot(ri, n, flag === 'odd' ? 1200 : 0);
+  const t = demoTot(ri, n, flag === 'odd' ? 1200 : 0, flag === 'hiv');
   return { ok: true, readable: true, issue: '',
-    header: { company: 'บริษัทตัวอย่าง จำกัด', unit: 'ตึก ' + unitNo(flag === 'swap' ? other : me), right: 'สิทธิ' + (rs[ri % rs.length] || ''), month: c.month, year: c.year, rate: t.rate },
+    header: { company: 'บริษัทตัวอย่าง จำกัด', unit: 'ตึก ' + unitNo(flag === 'swap' ? other : me), right: 'สิทธิ' + (rs[ri % rs.length] || ''), month: c.month, year: c.year, rate: t.rate, hiv: flag === 'hiv' },
     hasTotals: !!tot, lastSeq: tot ? n : 26, totals: tot ? t : null, note: 'ผลอ่านจำลอง' };
 }
 // รูปเอกสารตัวอย่าง (วาดขึ้นเอง)
@@ -1074,6 +1140,8 @@ function sampleRecords() {
       const t = demoTot(ri, n), img = sampleDoc(rt, u, n);
       lines.push({ right: rt, ...t, amount: t.total, hosp: n * DEFAULT_SETTINGS.hospRate, img: images.length, imgs: [images.length] });
       images.push({ id: uid('S'), url: img, thumb: img, name: 'ตัวอย่าง.jpg', hash: 'sample' + k + '-' + ri });
+      const hn = ri < 2 ? (k + ri + ui) % 4 : 0;          // ตาราง HIV ราคา 4,000 (บางสิทธิ์)
+      if (hn) { const th = demoTot(ri, hn, 0, true); lines.push({ right: rt, ...th, amount: th.total, hosp: hn * DEFAULT_SETTINGS.hospRate, img: images.length - 1, imgs: [images.length - 1] }); }
     });
     const d = p === 1 ? `${yy - 543}-${pad2(m)}-20` : `${m === 12 ? yy - 542 : yy - 543}-${pad2(m === 12 ? 1 : m + 1)}-05`;
     out.push({ id: uid('R'), sample: true, unit: u, year: yy, month: m, period: p, date: d, note: 'ข้อมูลตัวอย่าง', images, lines, flags: 0, createdAt: d, updatedAt: d });
@@ -1087,7 +1155,7 @@ function filtered(f = S.f, extra) {
   return (S.data ? S.data.records : []).filter(r => r.year == f.year && (!f.month || r.month == f.month) && (!extra || extra(r)));
 }
 function stats(recs) {
-  const Z = () => ({ amount: 0, cases: 0, fee: 0, hosp: 0 });
+  const Z = () => ({ amount: 0, cases: 0, fee: 0, hosp: 0, hiv: 0, hivAmt: 0 });
   const o = { ...Z(), n: recs.length, byRight: {}, byUnit: {} };
   const U0 = () => ({ ...Z(), n: 0, periods: new Set(), flags: 0, byRight: {} });
   rights().forEach(r => o.byRight[r] = { ...Z(), byUnit: {} });
@@ -1096,7 +1164,7 @@ function stats(recs) {
     const U = o.byUnit[r.unit] || (o.byUnit[r.unit] = U0());
     U.n++; U.periods.add(r.month + '-' + r.period); if (recFlag(r)) U.flags++;
     (r.lines || []).forEach(l => {
-      const v = { amount: num(l.amount), cases: num(l.cases), fee: num(l.fee), hosp: lineHosp(l) };
+      const h = lineIsHiv(l), v = { amount: num(l.amount), cases: num(l.cases), fee: num(l.fee), hosp: lineHosp(l), hiv: h ? num(l.cases) : 0, hivAmt: h ? num(l.amount) : 0 };
       const R = o.byRight[l.right] || (o.byRight[l.right] = { ...Z(), byUnit: {} });
       const UR = U.byRight[l.right] || (U.byRight[l.right] = Z());
       Object.keys(v).forEach(k => { o[k] += v[k]; U[k] += v[k]; R[k] += v[k]; UR[k] += v[k]; });
@@ -1238,40 +1306,114 @@ function unitArt(u, i) {
     <text x="100" y="150" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13" fill="${pal[2]}" letter-spacing="2">ไตเทียม</text>
     <g class="ut-bl">${bl}</g></svg>`;
 }
+/* ---------------- กราฟแท่งรายเดือน (SVG วาดเอง) ---------------- */
+const niceStep = x => { if (x <= 0) return 1; const e = 10 ** Math.floor(Math.log10(x)), f = x / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; };
+const compact = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1e4 ? (v / 1e3).toFixed(v % 1e3 ? 1 : 0) + 'K' : int(v);
+const barPath = (x, y, w, h, r = 4) => { if (h <= 0) return ''; r = Math.min(r, w / 2, h); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
+// series: [{name, color, values[12], fmt}] — ตัวเลขกำกับบนยอดแท่ง (ข้ามค่า 0)
+function barChart(series, opt = {}) {
+  const W = 960, H = opt.h || 300, pl = 58, pr = 10, pt = 30, pb = 36, cw = W - pl - pr, ch = H - pt - pb;
+  const max = Math.max(0, ...series.flatMap(s => s.values)) * 1.12, step = niceStep(max / 4 || 1), top = Math.max(step, Math.ceil(max / step) * step);
+  const band = cw / 12, n = series.length, bw = Math.min(24, (band * .72 - (n - 1) * 2) / n), gw = n * bw + (n - 1) * 2;
+  const Y = v => pt + ch - v / top * ch, axisFmt = opt.axis || (v => int(v));
+  let g = '';
+  for (let v = 0; v <= top + 1e-9; v += step) g += `<line class="cg-grid" x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="cg-ax" x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end">${axisFmt(v)}</text>`;
+  let bars = '', labels = '', hits = '';
+  TH_MS.forEach((m, i) => {
+    const x0 = pl + band * i + (band - gw) / 2;
+    series.forEach((s, k) => {
+      const v = s.values[i] || 0, x = x0 + k * (bw + 2), y = Y(v), h = pt + ch - y;
+      if (v > 0) {
+        bars += `<path class="cg-bar" d="${barPath(x, y, bw, h)}" fill="${s.color}" style="animation-delay:${i * 40}ms"/>`;
+        labels += `<text class="cg-val" x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${s.fmt ? s.fmt(v) : int(v)}</text>`;
+      }
+    });
+    labels += `<text class="cg-ax cg-m${S.f.year == now.getFullYear() + 543 && i === now.getMonth() ? ' now' : ''}" x="${pl + band * i + band / 2}" y="${H - 12}" text-anchor="middle">${m}</text>`;
+    hits += `<rect class="cg-hit" x="${pl + band * i}" y="${pt}" width="${band}" height="${ch}" data-act="pick-month" data-m="${i + 1}"><title>${TH_M[i]} ${S.f.year}\n${series.map(s => `${s.name}: ${s.full ? s.full(s.values[i] || 0) : int(s.values[i] || 0)}`).join('\n')}\nแตะเพื่อดูการ์ดสถิติของเดือนนี้</title></rect>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label || '')}">${g}<line class="cg-base" x1="${pl}" x2="${W - pr}" y1="${pt + ch}" y2="${pt + ch}"/>${hits}${bars}${labels}</svg>`;
+}
+// มือถือ: แท่งแนวนอน (เดือนเป็นแถว) อ่านตัวเลขได้ชัดกว่า
+function hbarChart(series, opt = {}) {
+  const n = series.length, bh = n > 1 ? 9 : 13, gap = 2, rowH = n * bh + (n - 1) * gap + 12, W = 360, pl = 40, pr = 64, pt = 6;
+  const H = pt + rowH * 12 + 4, cw = W - pl - pr, max = Math.max(1, ...series.flatMap(s => s.values));
+  let out = '';
+  TH_MS.forEach((m, i) => {
+    const y0 = pt + i * rowH, now_ = S.f.year == now.getFullYear() + 543 && i === now.getMonth();
+    out += `<rect class="cg-hit" x="0" y="${y0}" width="${W}" height="${rowH}" data-act="pick-month" data-m="${i + 1}"><title>${TH_M[i]} ${S.f.year}\n${series.map(s => `${s.name}: ${s.full ? s.full(s.values[i] || 0) : int(s.values[i] || 0)}`).join('\n')}</title></rect>`;
+    out += `<text class="cg-ax${now_ ? ' now' : ''}" x="${pl - 8}" y="${y0 + rowH / 2 + 4}" text-anchor="end">${m}</text>`;
+    series.forEach((s, k) => {
+      const v = s.values[i] || 0, y = y0 + 6 + k * (bh + gap), w = v / max * cw;
+      if (v > 0) out += `<path class="cg-bar h" d="M${pl},${y}H${pl + w - Math.min(3, w / 2)}Q${pl + w},${y} ${pl + w},${y + Math.min(3, bh / 2)}V${y + bh - Math.min(3, bh / 2)}Q${pl + w},${y + bh} ${pl + w - Math.min(3, w / 2)},${y + bh}H${pl}Z" fill="${s.color}" style="animation-delay:${i * 40}ms"/>`;
+      out += `<text class="cg-val" x="${pl + w + 5}" y="${y + bh - 1}">${v > 0 ? (s.fmt ? s.fmt(v) : int(v)) : ''}</text>`;
+    });
+  });
+  return `<svg class="chart h" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label || '')}"><line class="cg-base" x1="${pl}" x2="${pl}" y1="${pt}" y2="${H - 4}"/>${out}</svg>`;
+}
+const C_HD = '#d6557c', C_HIV = '#7a4fc9', C_AMT = '#c0784f';
+function chartsHtml() {
+  const us = units(), scope = us.includes(S.cs) ? S.cs : '';
+  const months = TH_M.map((_, i) => stats(filtered({ year: S.f.year, month: i + 1 }, r => !scope || r.unit === scope)));
+  const hd = months.map(m => m.cases), hiv = months.map(m => m.hiv), amt = months.map(m => r2(m.amount));
+  const T = stats(filtered({ year: S.f.year, month: 0 }, r => !scope || r.unit === scope));
+  const seg = `<div class="seg" style="margin:0">${[['', 'รวมทุกหน่วยงาน'], ...us.map(u => [u, u])].map(([k, t]) => `<button class="${scope === k ? 'on' : ''}" data-act="cscope" data-k="${esc(k)}">${esc(t)}</button>`).join('')}</div>`;
+  return `<div class="sec-title reveal"><span class="tag">MONTHLY CHART</span><h3>กราฟรายเดือน ปี ${S.f.year}</h3><span class="line"></span></div>
+  <div class="chart-tools no-print">${seg}<label class="cy">ปี พ.ศ.<select class="inp" id="cYear">${yearOpts()}</select></label></div>
+  <section class="charts">
+    <div class="frame panel chart-card unfold">${corners()}
+      <div class="cc-head"><div><h4>ยอด HD และ HIV รายเดือน</h4><small>${scope ? esc(scope) : 'รวมทุกหน่วยงาน'} · หน่วย: ครั้ง · HD = จำนวนครั้งที่ฟอกทั้งหมด (รวม HIV)</small></div>
+        <div class="c-legend"><span><i style="background:${C_HD}"></i>HD ทั้งหมด</span><span><i style="background:${C_HIV}"></i>HIV (ค่าฟอกเลือด ${money(hivRate()).replace('.00', '')} บาท)</span></div></div>
+      <div class="chart-wrap">${(s => barChart(s, { label: 'ยอด HD และ HIV รายเดือน' }) + hbarChart(s, { label: 'ยอด HD และ HIV รายเดือน' }))([{ name: 'HD ทั้งหมด', color: C_HD, values: hd }, { name: 'HIV', color: C_HIV, values: hiv }])}</div>
+      <div class="cc-foot"><span>รวมทั้งปี HD <b>${int(T.cases)}</b> ครั้ง</span><span>HIV <b>${int(T.hiv)}</b> ครั้ง</span><span>เดือนที่มากที่สุด ${Math.max(...hd) ? `<b>${TH_M[hd.indexOf(Math.max(...hd))]}</b> (${int(Math.max(...hd))} ครั้ง)` : '–'}</span></div>
+    </div>
+    <div class="frame panel chart-card unfold">${corners()}
+      <div class="cc-head"><div><h4>ยอดเบิกเงินรายเดือน</h4><small>${scope ? esc(scope) : 'รวมทุกหน่วยงาน'} · หน่วย: บาท · ยอดรวมตามใบแจ้งยอด</small></div></div>
+      <div class="chart-wrap">${(s => barChart(s, { label: 'ยอดเบิกเงินรายเดือน', axis: compact }) + hbarChart(s, { label: 'ยอดเบิกเงินรายเดือน' }))([{ name: 'ยอดเบิก', color: C_AMT, values: amt, fmt: v => int(Math.round(v)), full: v => money(v) + ' บาท' }])}</div>
+      <div class="cc-foot"><span>รวมทั้งปี <b>${money(T.amount)}</b> บาท</span><span>รพ. ได้รับ <b>${money(T.hosp)}</b> บาท</span><span>เฉลี่ยต่อเดือนที่มียอด <b>${money(amt.filter(Boolean).length ? T.amount / amt.filter(Boolean).length : 0)}</b> บาท</span></div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- views: หน้าแรก = การ์ดสถิติแยกหน่วยงาน + เลือกหน่วยงาน + กราฟ ---------------- */
 function viewHome() {
   const us = units(), recs = filtered(), st = stats(recs);
-  const tile = (u, i) => {
-    const U = st.byUnit[u] || { amount: 0, cases: 0, hosp: 0, n: 0, periods: new Set(), flags: 0 };
+  const mcard = (cls, ic, lab, val, unit, sub) => `<div class="mstat ${cls}"><span class="ms-ic">${icon(ic)}</span><div class="ms-b"><div class="ms-l">${lab}</div><div class="ms-v num">${val}<small>${unit}</small></div><div class="ms-s">${sub}</div></div></div>`;
+  const panel = (u, i) => {
+    const U = st.byUnit[u] || { amount: 0, cases: 0, hosp: 0, hiv: 0, hivAmt: 0, n: 0, periods: new Set(), flags: 0 };
     const chips = S.f.month ? [1, 2].map(p => { const has = U.periods.has(S.f.month + '-' + p); return `<span class="pchip ${has ? 'ok' : 'warn'}">${has ? '✓' : '…'} งวด ${p}</span>`; }).join('') : `<span class="pchip">${U.n} บันทึก</span>`;
-    return `<div class="frame unit-tile unfold tilt glow-run ${i % 2 ? 'u2' : ''}" data-act="go-unit" data-i="${i}" role="link" tabindex="0" aria-label="เข้าสู่ ${esc(u)}">${corners()}<span class="glare"></span>
-      <div class="ut-art">${unitArt(u, i)}</div>
-      <div class="ut-body">
-        <div class="ut-k">UNIT ${i + 1} · หน่วยงาน</div>
-        <div class="ut-name">${esc(u)}</div>
-        <div class="ut-m">ยอดรวม ${monthTitle()}</div>
-        <div class="ut-amt num">${money(U.amount)}<small>บาท</small></div>
-        <div class="ut-sub"><span>HD <b>${int(U.cases)}</b> ครั้ง</span><span>รพ. ได้รับ <b>${money(U.hosp)}</b></span>${chips}${U.flags ? `<span class="pchip warn">มีจุดต้องตรวจ ${U.flags}</span>` : ''}</div>
-        <div class="ut-btns"><span class="btn btn-rose">${icon('hosp')}เข้าสู่หน่วยงาน</span><button class="btn btn-line" data-act="cap-unit" data-u="${esc(u)}">${icon('camera')}ถ่ายภาพ / บันทึก</button></div>
-      </div></div>`;
+    return `<section class="frame unit-panel unfold glow-run ${i % 2 ? 'u2' : ''}">${corners()}
+      <div class="up-head" data-act="go-unit" data-i="${i}" role="link" tabindex="0" aria-label="เข้าสู่ ${esc(u)}">
+        <div class="ut-art">${unitArt(u, i)}</div>
+        <div class="up-t"><div class="ut-k">UNIT ${i + 1} · หน่วยงาน</div><div class="ut-name">${esc(u)}</div><div class="ut-m">${monthTitle()}</div><div class="pchips">${chips}${U.flags ? `<span class="pchip warn">มีจุดต้องตรวจ ${U.flags}</span>` : ''}</div></div>
+        <div class="up-btns"><span class="btn btn-rose btn-sm">${icon('hosp')}เข้าสู่หน่วยงาน</span><button class="btn btn-line btn-sm" data-act="cap-unit" data-u="${esc(u)}">${icon('camera')}ถ่ายภาพ / บันทึก</button></div>
+      </div>
+      <div class="up-cards">
+        ${mcard('hd', 'users', 'ยอด HD', int(U.cases), 'ครั้ง', `HD ปกติ ${int(U.cases - U.hiv)} · HIV ${int(U.hiv)}`)}
+        ${mcard('hiv', 'shield', 'ยอด HIV', int(U.hiv), 'ครั้ง', `ค่าฟอกเลือด ${money(hivRate()).replace('.00', '')} บาท/ครั้ง · ยอด ${money(U.hivAmt)}`)}
+        ${mcard('amt', 'coins', 'ยอดเบิก', money(U.amount), 'บาท', esc(bahtText(U.amount)))}
+        ${mcard('hosp', 'hosp', 'รพ. ได้รับ', money(U.hosp), 'บาท', `${money(U.cases ? U.hosp / U.cases : hospRate())} บาท × ${int(U.cases)} ครั้ง`)}
+      </div></section>`;
   };
-  return `<section class="page-head home-head reveal"><div class="kicker">MONEY OCR</div><div class="cn">冬 · 雪 · 樱</div><h2 class="rose-text">ระบบตรวจยอดเงิน<span class="nw">ไตเทียม</span></h2><p>เลือกหน่วยงาน เพื่อดูสถิติแยกตามสิทธิ์ ยอดที่ รพ. ได้รับ และบันทึกใบแจ้งยอดประจำเดือน</p>${divider()}</section>
-  <section class="unit-tiles">${us.map(tile).join('')}</section>
+  return `<section class="page-head home-head reveal"><div class="kicker">MONEY OCR</div><div class="cn">冬 · 雪 · 樱</div><h2 class="rose-text">ระบบตรวจยอดเงิน<span class="nw">ไตเทียม</span></h2><p>การ์ดสถิติแยกตามหน่วยงาน · แตะหน่วยงานเพื่อดูรายละเอียดแยกสิทธิ์และบันทึกใบแจ้งยอด</p>${divider()}</section>
+  <div class="u-tools" style="justify-content:center">${filterBar()}</div>
+  <section class="unit-panels">${us.map(panel).join('')}</section>
   <div class="frame panel both-strip unfold">${corners()}
-    <div><div class="bs-k">รวมทุกหน่วยงาน · ${monthTitle()}</div><div class="bs-v num">${money(st.amount)} <small>บาท</small></div><div class="bs-s">HD ${int(st.cases)} ครั้ง · รพ. ได้รับ ${money(st.hosp)} บาท · (${esc(bahtText(st.amount))})</div></div>
+    <div><div class="bs-k">รวมทุกหน่วยงาน · ${monthTitle()}</div><div class="bs-v num">${money(st.amount)} <small>บาท</small></div><div class="bs-s">HD ${int(st.cases)} ครั้ง (HIV ${int(st.hiv)}) · รพ. ได้รับ ${money(st.hosp)} บาท · (${esc(bahtText(st.amount))})</div></div>
     <a class="btn btn-gold" href="#summary">${icon('doc')}สรุปรายเดือนทุกหน่วยงาน</a>
-  </div>`;
+  </div>
+  ${chartsHtml()}`;
 }
 
 /* ---------------- views: หน้าหน่วยงาน ---------------- */
 function lineTable(xs, withUnit) {
   const s = lineSum(xs);
   const head = `<tr>${withUnit ? '<th>หน่วยงาน</th>' : ''}<th>เดือน · งวด</th><th>วันที่ตรวจ</th><th class="r">ครั้ง</th>${CK.map(k => `<th class="r">${COL_H[k]}</th>`).join('')}<th class="r">รพ.<br>ได้รับ</th><th>ไฟล์แนบ</th></tr>`;
-  const row = l => `<tr data-act="rec" data-id="${esc(l.rid)}" title="แตะเพื่อดูบันทึก">${withUnit ? `<td><span class="u-tag ${uCls(l.unit)}">${esc(l.unit)}</span></td>` : ''}<td>${TH_MS[l.month - 1]} ${String(l.year).slice(-2)} · งวด ${l.period}</td><td>${thDate(l.date)}</td><td class="r num"><b>${int(l.cases)}</b></td>
+  const row = l => `<tr data-act="rec" data-id="${esc(l.rid)}" title="แตะเพื่อดูบันทึก">${withUnit ? `<td><span class="u-tag ${uCls(l.unit)}">${esc(l.unit)}</span></td>` : ''}<td>${TH_MS[l.month - 1]} ${String(l.year).slice(-2)} · งวด ${l.period}${lineIsHiv(l) ? ' <span class="badge hiv">HIV</span>' : ''}</td><td>${thDate(l.date)}</td><td class="r num"><b>${int(l.cases)}</b></td>
     ${CK.map(k => `<td class="r num">${k === 'total' ? `<b>${money(l.amount)}</b>` : mz(l[k])}</td>`).join('')}<td class="r num">${money(lineHosp(l))}</td>
     <td><div class="atts">${lineAtts(l).map(i => recAtt(l.rid, i)).join('') || '<span class="z">–</span>'}</div></td></tr>`;
   return `<div class="rt-wrap m-hide"><table class="rt"><thead>${head}</thead><tbody>${xs.map(row).join('')}</tbody>
     <tfoot><tr><td colspan="${withUnit ? 3 : 2}">รวม</td><td class="r num">${int(s.cases)}</td>${CK.map(k => `<td class="r num">${money(s[k])}</td>`).join('')}<td class="r num">${money(s.hosp)}</td><td></td></tr></tfoot></table></div>
-    <div class="rcards">${xs.map(l => `<div class="rc" data-act="rec" data-id="${esc(l.rid)}"><div class="a"><span><b>${TH_MS[l.month - 1]} ${String(l.year).slice(-2)} · งวด ${l.period}</b>${withUnit ? ' · ' + esc(l.unit) : ''}</span><span>ตรวจ ${thDate(l.date)}</span></div>
+    <div class="rcards">${xs.map(l => `<div class="rc" data-act="rec" data-id="${esc(l.rid)}"><div class="a"><span><b>${TH_MS[l.month - 1]} ${String(l.year).slice(-2)} · งวด ${l.period}</b>${lineIsHiv(l) ? ' <span class="badge hiv">HIV</span>' : ''}${withUnit ? ' · ' + esc(l.unit) : ''}</span><span>ตรวจ ${thDate(l.date)}</span></div>
       <div class="v"><span>HD ${int(l.cases)} ครั้ง · ค่าฟอกไต ${money(l.fee)} · รพ. ได้รับ ${money(lineHosp(l))}</span><b>${money(l.amount)}</b></div>
       ${lineAtts(l).length ? `<div class="atts" style="margin-top:6px">${lineAtts(l).map(i => recAtt(l.rid, i)).join('')}</div>` : ''}</div>`).join('')}
       <div class="rc-sum"><span>รวม ${int(s.cases)} ครั้ง</span><span>${money(s.amount)} บาท</span></div></div>`;
@@ -1306,7 +1448,7 @@ function viewUnit() {
     <div class="frame stat grand unfold tilt glow-run ${ui % 2 ? 'u2' : ''}">${corners()}<span class="glare"></span><span class="cn-bg">透</span>
       <div class="s-head"><span class="s-ic">${icon('users')}</span><div><div class="s-lab">ยอด HD รวมทุกสิทธิ์</div><div class="s-en">Total sessions</div></div></div>
       <div class="amt num">${int(sum.cases)}<small>ครั้ง</small></div>
-      <div class="sub">${S.f.month ? `<span>งวด 1 <b>${int(perN(1))}</b></span><span>งวด 2 <b>${int(perN(2))}</b></span>` : `<span><b>${recs.length}</b> บันทึก</span>`}</div></div>
+      <div class="sub"><span>HIV <b>${int(sum.hiv)}</b></span>${S.f.month ? `<span>งวด 1 <b>${int(perN(1))}</b></span><span>งวด 2 <b>${int(perN(2))}</b></span>` : `<span><b>${recs.length}</b> บันทึก</span>`}</div></div>
     <div class="frame stat grand unfold tilt glow-run ${ui % 2 ? 'u2' : ''}">${corners()}<span class="glare"></span><span class="cn-bg">财</span>
       <div class="s-head"><span class="s-ic">${icon('coins')}</span><div><div class="s-lab">ยอดรวมทุกสิทธิ์ (เบิกจ่าย)</div><div class="s-en">Total amount</div></div></div>
       <div class="amt num">${money(sum.amount)}<small>บาท</small></div>
@@ -1331,7 +1473,7 @@ function viewUnit() {
     <section class="stat-grid rights">${rs.map(rightCard).join('')}</section>`;
   const groups = rs.filter(r => (byR[r] || []).length).map(r => {
     const xs = byR[r], s = lineSum(xs), g = rGrad(r, rs);
-    return `<div class="rgrp"><div class="rgrp-h"><span class="rd" style="background:linear-gradient(160deg,${g[0]},${g[1]})"></span><b>${esc(rl(r))}</b><span class="rg-m">HD ${int(s.cases)} ครั้ง · รพ. ได้รับ ${money(s.hosp)}</span><span class="sp"></span><span class="rg-t num">${money(s.amount)} บาท</span></div>${lineTable(xs)}</div>`;
+    return `<div class="rgrp"><div class="rgrp-h"><span class="rd" style="background:linear-gradient(160deg,${g[0]},${g[1]})"></span><b>${esc(rl(r))}</b><span class="rg-m">HD ${int(s.cases)} ครั้ง${s.hiv ? ` (HIV ${int(s.hiv)})` : ''} · รพ. ได้รับ ${money(s.hosp)}</span><span class="sp"></span><span class="rg-t num">${money(s.amount)} บาท</span></div>${lineTable(xs)}</div>`;
   }).join('');
   const list = groups ? groups + `<div class="grand-bar"><span>รวมทุกสิทธิ์ · HD ${int(sum.cases)} ครั้ง · รพ. ได้รับ ${money(sum.hosp)} บาท</span>${CK.map(k => `<span><small>${COL_N[k]}</small><b class="num">${money(sum[k])}</b></span>`).join('')}</div>`
     : `<div class="empty">ยังไม่มีบันทึกของ${esc(u)} ใน${monthTitle()} — กด "ถ่ายภาพ / บันทึก" เพื่อเริ่ม</div>`;
@@ -1382,13 +1524,13 @@ function capLines(c) {
   c.imgs.forEach((im, i) => {
     if (im.tot || !okImg(c, im)) return;
     const r = imRight(c, i), same = out.filter(L => L.img >= 0 && L.right === r);
-    const L = same.find(L => L.img > i) || same[same.length - 1];
+    const L = same.find(L => L.img > i) || same[same.length - 1];   // หน้าประกอบแนบกับแถวยอดของสิทธิ์เดียวกัน
     if (L) L.atts.push(i); else (orph[r] = orph[r] || []).push(i);
   });
   out.forEach(L => L.atts.sort((a, b) => a - b));
   out.orph = Object.entries(orph).map(([right, imgs]) => ({ right, imgs }));
   const seen = {};
-  out.forEach(L => { const k = L.right + '|' + L.cases + '|' + CK.map(k => num(L[k])).join(','); if (seen[k] && num(L.total)) L.dup = seen[k]; else seen[k] = L; });
+  out.forEach(L => { L.hiv = lineIsHiv(L); const k = L.right + '|' + L.hiv + '|' + L.cases + '|' + CK.map(k => num(L[k])).join(','); if (seen[k] && num(L.total)) L.dup = seen[k]; else seen[k] = L; });
   const saved = (S.data.records || []).filter(r => r.id !== c.id && r.unit === c.unit && r.year == c.year && r.month == c.month && r.period == c.period);
   out.forEach(L => {
     const C = L.checks = [], hr = hospRate();
@@ -1398,8 +1540,8 @@ function capLines(c) {
     if (L.cases && hr && num(L.fee) && !eq(num(L.fee) - num(L.recvFee), L.cases * hr)) C.push(['warn', `ค่าฟอกไต − ไตเทียมได้รับ = ${money(num(L.fee) - num(L.recvFee))} บาท แต่ รพ. ควรได้ ${money(hr)} × ${int(L.cases)} = ${money(L.cases * hr)} บาท`]);
     if (!L.cases && num(L.total)) C.push(['warn', 'ยังไม่มีจำนวนครั้ง']);
     if (L.cases && !num(L.total)) C.push(['warn', 'ยังไม่มียอดรวม']);
-    const old = saved.filter(r => (r.lines || []).some(l => l.right === L.right));
-    if (old.length) C.push(['bad', `${periodLabel(c.period)} เดือน${TH_M[c.month - 1]} เคยบันทึกสิทธิ์นี้แล้ว (ยอด ${money(old.reduce((a, r) => a + (r.lines || []).filter(l => l.right === L.right).reduce((x, l) => x + num(l.amount), 0), 0))} บาท) — เสี่ยงเบิกซ้ำ`]);
+    const same = l => l.right === L.right && lineIsHiv(l) === L.hiv, old = saved.filter(r => (r.lines || []).some(same));
+    if (old.length) C.push(['bad', `${periodLabel(c.period)} เดือน${TH_M[c.month - 1]} เคยบันทึกสิทธิ์นี้${L.hiv ? ' (HIV)' : ''}แล้ว (ยอด ${money(old.reduce((a, r) => a + (r.lines || []).filter(same).reduce((x, l) => x + num(l.amount), 0), 0))} บาท) — เสี่ยงเบิกซ้ำ`]);
   });
   return out;
 }
@@ -1429,7 +1571,7 @@ function lineRow(c, L) {
   const st = stOf(L), h = L.img >= 0 ? (c.imgs[L.img].header || {}) : {};
   const td = k => `<td class="r${k === 'cases' || k === 'total' ? ' key' : ''}" data-l="${TF_L[k] || COL_N[k]}"><input class="ti num" type="number" inputmode="decimal" step="${k === 'cases' ? 1 : 0.01}" data-tf="${L.src}:${k}" value="${L[k] === '' || L[k] == null ? '' : L[k]}"></td>`;
   return `<tr class="lr ${st}" id="lr-${L.src}">
-    <td class="lr-main"><div class="lr-h"><select class="inp" data-lr="${L.src}" title="สิทธิ์">${rOpts(L.right)}</select><span class="pchip ok">${periodLabel(c.period).split(' (')[0]} · ${TH_MS[c.month - 1]} ${String(c.year).slice(-2)}</span>${h.unit ? `<span class="chip ok">✓ ${esc(h.unit)}</span>` : ''}${L.dup ? '<span class="badge info">ไม่นับซ้ำ</span>' : ''}${L.img < 0 ? `<button class="mini" data-act="x-del" data-j="${L.j}" title="ลบแถวนี้">${icon('trash')}</button>` : ''}</div>
+    <td class="lr-main"><div class="lr-h"><select class="inp" data-lr="${L.src}" title="สิทธิ์">${rOpts(L.right)}</select><select class="inp kind ${L.hiv ? 'hiv' : ''}" data-lk="${L.src}" title="ประเภทผู้ป่วย"><option value="hd">HD ปกติ</option><option value="hiv"${L.hiv ? ' selected' : ''}>HIV</option></select><span class="pchip ok">${periodLabel(c.period).split(' (')[0]} · ${TH_MS[c.month - 1]} ${String(c.year).slice(-2)}</span>${h.unit ? `<span class="chip ok">✓ ${esc(h.unit)}</span>` : ''}${L.dup ? '<span class="badge info">ไม่นับซ้ำ</span>' : ''}${L.img < 0 ? `<button class="mini" data-act="x-del" data-j="${L.j}" title="ลบแถวนี้">${icon('trash')}</button>` : ''}</div>
       <div class="atts">${L.atts.map(i => attChip(c, i, true)).join('') || '<span class="z">กรอกเอง · ไม่มีไฟล์แนบ</span>'}</div></td>
     ${['cases', 'rate', ...CK].map(td).join('')}
     <td class="r num hp" data-l="รพ. ได้รับ" id="hp-${L.src}">${money(num(L.cases) * hospRate())}</td>
@@ -1448,7 +1590,7 @@ function sumHtml(c, lines, warns) {
     <div class="tbl-wrap"><table class="sum-tbl"><thead><tr><th>สิทธิ์การรักษา</th><th>ครั้ง</th><th class="hide-m">ค่าฟอกไต</th><th>ยอดรวม (บาท)</th><th>รพ. ได้รับ</th></tr></thead>
       <tbody>${rs.map(r => { const s = by(r); return `<tr><td>${esc(rl(r))}</td><td class="num">${int(s.cases)}</td><td class="num hide-m">${money(s.fee)}</td><td class="num">${money(s.amount)}</td><td class="num">${money(s.hosp)}</td></tr>`; }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">ยังไม่มียอด — ถ่ายหน้าสุดท้ายของใบแจ้งยอดแล้วกด "ให้ AI อ่าน"</td></tr>'}</tbody>
       <tfoot><tr><td>รวมทั้งสิ้น</td><td class="num">${int(T.cases)}</td><td class="num hide-m">${money(T.fee)}</td><td class="num">${money(T.amount)}</td><td class="num">${money(T.hosp)}</td></tr></tfoot></table></div>
-    <div class="baht-txt">ยอดรวม (${bahtText(T.amount)}) · รพ. ได้รับ ${money(hospRate())} บาท × ${int(T.cases)} ครั้ง = ${money(T.hosp)} บาท</div>
+    <div class="baht-txt">ยอดรวม (${bahtText(T.amount)}) · HD ${int(T.cases)} ครั้ง (HIV ${int(T.hiv)}) · รพ. ได้รับ ${money(hospRate())} × ${int(T.cases)} = ${money(T.hosp)} บาท</div>
     <div class="warns">${allW.length ? allW.map(wbox).join('') : `<div class="warn-box ok">${icon('check')}<span>ตรวจแล้วไม่พบจุดผิดปกติ</span></div>`}</div>
     <div class="btn-row">
       ${c.id ? `<button class="btn btn-line" data-act="cap-cancel">ยกเลิกการแก้ไข</button>` : `<button class="btn btn-line" data-act="cap-reset">ล้างฟอร์ม</button>`}
@@ -1548,13 +1690,13 @@ async function ocrAll() {
         const mo = typeof h.month === 'string' && isNaN(h.month) ? TH_M.findIndex(x => h.month.includes(x)) + 1 : num(h.month);
         let yr = num(h.year); if (yr > 1900 && yr < 2400) yr += 543;
         im.readable = res.readable !== false; im.issue = res.issue || '';
-        im.header = { company: String(h.company || ''), unit: String(h.unit || ''), right: String(h.right || ''), month: mo || 0, year: yr || 0, rate: r2(h.rate) };
+        im.header = { company: String(h.company || ''), unit: String(h.unit || ''), right: String(h.right || ''), month: mo || 0, year: yr || 0, rate: r2(h.rate), hiv: !!h.hiv };
         im.right = normRight(h.right) || im.right || '';
         const t = res.totals;
         if (res.hasTotals && t) {
           const rate = num(h.rate), byRate = rate ? num(t.fee) / rate : 0;
           const cases = num(res.cases) || (byRate && Math.abs(byRate - Math.round(byRate)) < .01 ? Math.round(byRate) : num(res.lastSeq));
-          im.tot = normTot({ ...t, rate, cases, lastSeq: res.lastSeq });
+          im.tot = normTot({ ...t, rate, cases, lastSeq: res.lastSeq, kind: h.hiv || (rate && eq(rate, hivRate())) ? 'hiv' : 'hd' });
         } else im.tot = null;
         im.status = 'read';
       } catch (e) { im.status = 'error'; im.err = e.message; }
@@ -1610,7 +1752,7 @@ async function saveCap() {
       if (!im.saved) { S._saving = `อัปโหลดรูป ${i + 1}/${c.imgs.length}…`; capLive(); im.saved = await Store.upload(im, rec); }
       rec.images.push({ id: im.saved.id, url: im.saved.url, thumb: im.saved.thumb || im.thumb, name: im.name, hash: im.hash });
     }
-    rec.lines = live.map(L => { const o = { right: L.right, cases: L.cases, rate: L.rate, lastSeq: L.lastSeq }; CK.forEach(k => { if (k !== 'total') o[k] = r2(L[k]); }); o.amount = r2(L.total); o.hosp = r2(L.cases * hospRate()); o.img = L.img; o.imgs = L.atts; return o; });
+    rec.lines = live.map(L => { const o = { right: L.right, kind: L.hiv ? 'hiv' : 'hd', cases: L.cases, rate: L.rate, lastSeq: L.lastSeq }; CK.forEach(k => { if (k !== 'total') o[k] = r2(L[k]); }); o.amount = r2(L.total); o.hosp = r2(L.cases * hospRate()); o.img = L.img; o.imgs = L.atts; return o; });
     rec.flags = bads.length;
     S._saving = 'กำลังบันทึก…'; capLive();
     await Store.saveRecord(rec);
@@ -1744,8 +1886,9 @@ function viewSettings() {
     <div class="frame panel unfold">${corners()}<h3>${icon('blossom')}สิทธิ์การรักษา</h3><p class="hint">ใช้ชื่อตามที่เขียนในเอกสาร (ไม่ต้องมีคำว่า "สิทธิ") เช่น เงินสด · AI จะจัดเอกสารเข้าสิทธิ์ตามรายการนี้</p>${listEd('edRights', st.rights, 'ชื่อสิทธิ์')}
       <div class="btn-row"><button class="btn btn-line btn-sm" data-act="set-add" data-t="edRights">${icon('plus')}เพิ่ม</button></div></div>
   </div>
-  <div class="frame panel unfold">${corners()}<h3>${icon('coins')}ส่วนที่ รพ. ได้รับ</h3><p class="hint">บริษัทผู้ให้บริการจ่ายให้โรงพยาบาลต่อครั้ง ใช้คำนวณการ์ด "รพ. ได้รับ" (บันทึกเดิมคงตัวเลขตามอัตราตอนบันทึก)</p>
-    <div class="field" style="max-width:280px"><label>บาท ต่อครั้ง (HD)</label><input class="inp num" id="edHosp" type="number" inputmode="decimal" step="0.01" value="${esc(hospRate())}"></div></div>
+  <div class="frame panel unfold">${corners()}<h3>${icon('coins')}อัตราที่ใช้คำนวณ</h3><p class="hint">รพ. ได้รับ = เงินที่บริษัทผู้ให้บริการจ่ายให้โรงพยาบาลต่อครั้ง (ทุกสิทธิ์ บันทึกเดิมคงตัวเลขตามอัตราตอนบันทึก) · ราคา HIV ใช้แยกยอด HIV จากค่าฟอกเลือดต่อครั้ง</p>
+    <div class="row2" style="max-width:600px"><div class="field"><label>รพ. ได้รับ บาท ต่อครั้ง (HD)</label><input class="inp num" id="edHosp" type="number" inputmode="decimal" step="0.01" value="${esc(hospRate())}"></div>
+      <div class="field"><label>ราคาฟอกเลือดผู้ป่วย HIV ต่อครั้ง (ใช้แยกยอด HIV)</label><input class="inp num" id="edHiv" type="number" inputmode="decimal" step="0.01" value="${esc(hivRate())}"></div></div></div>
   <div class="btn-row" style="justify-content:center;margin-bottom:18px"><button class="btn btn-rose" data-act="save-settings">${icon('save')}บันทึกการตั้งค่า</button></div>
   <div class="frame panel unfold">${corners()}<h3>${icon('folder')}การเชื่อมต่อ</h3>
     <div class="conn" style="margin:4px 0 12px"><span class="dot ${S.mode === 'live' ? 'ok' : 'demo'}"></span><span>${S.mode === 'live' ? 'เชื่อมต่อ Apps Script แล้ว' : 'โหมดตัวอย่าง: ' + esc(S.err)}</span></div>
@@ -1832,14 +1975,15 @@ document.addEventListener('click', async e => {
     case 'rec': openRecord(t.dataset.id); break;
     case 'sort': { const k = t.dataset.k; if (S.hist.sort === k) S.hist.dir *= -1; else { S.hist.sort = k; S.hist.dir = ['unit'].includes(k) ? 1 : -1; } S._quiet = true; render(); break; }
     case 'pg': S.hist.page = Number(t.dataset.p); S._quiet = true; render(); break;
-    case 'pick-month': S.f.month = Number(t.dataset.m); S._quiet = true; render(); break;
+    case 'pick-month': S.f.month = Number(t.dataset.m); S._quiet = true; { const y = scrollY; render(); if (route() === 'home') window.scrollTo(0, y); } toast(`แสดงการ์ดสถิติเดือน${TH_M[S.f.month - 1]} ${S.f.year}`); break;
+    case 'cscope': S.cs = t.dataset.k; S._quiet = true; { const y = scrollY; render(); window.scrollTo(0, y); } break;
     case 'print': window.print(); break;
     case 'copy-memo': { const i = units().indexOf(t.dataset.u), txt = $('#memo-' + i).textContent; try { await navigator.clipboard.writeText(txt); toast('คัดลอกข้อความแล้ว นำไปวางในบันทึกข้อความได้เลย'); } catch (x) { const r = document.createRange(); r.selectNodeContents($('#memo-' + i)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('เลือกข้อความให้แล้ว กดคัดลอกได้เลย'); } break; }
     case 'set-add': { const l = $('#' + t.dataset.t); l.insertAdjacentHTML('beforeend', `<div style="display:flex;gap:8px;margin-bottom:8px"><input class="inp"><button class="mini" data-act="row-del">${icon('trash')}</button></div>`); l.lastElementChild.querySelector('input').focus(); break; }
     case 'row-del': t.parentElement.remove(); break;
     case 'save-settings': {
       const get = id => $$('#' + id + ' input').map(i => i.value.trim()).filter(Boolean);
-      const st = { units: get('edUnits'), rights: get('edRights'), hospRate: r2($('#edHosp').value) };
+      const st = { units: get('edUnits'), rights: get('edRights'), hospRate: r2($('#edHosp').value), hivRate: r2($('#edHiv').value) };
       if (!st.units.length || !st.rights.length) { toast('ต้องมีหน่วยงานและสิทธิ์อย่างน้อยอย่างละ 1 รายการ', true); break; }
       try { await Store.saveSettings(st); toast('บันทึกการตั้งค่าแล้ว'); S._quiet = true; render(); } catch (x) { toast(x.message, true); }
       break;
@@ -1867,9 +2011,14 @@ document.addEventListener('change', e => {
   else if (el.id === 'fYear') { S.f.year = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'pMonth') { S.f.month = Number(el.value); S._quiet = true; render(); }
   else if (el.id === 'pYear') { S.f.year = Number(el.value); S._quiet = true; render(); }
+  else if (el.id === 'cYear') { S.f.year = Number(el.value); S._quiet = true; const y = scrollY; render(); window.scrollTo(0, y); }
   else if (el.id === 'hu') { S.hist.unit = el.value; S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'hs') { S.hist.size = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'fileCam' || el.id === 'fileLib') { addFiles(el.files); el.value = ''; }
+  else if (el.dataset.lk !== undefined) {
+    const c = S.cap, src = el.dataset.lk, t = src[0] === 'i' ? c.imgs[Number(src.slice(1))].tot : c.extra[Number(src.slice(1))];
+    if (t) { t.kind = el.value; renderCap(); }
+  }
   else if (el.dataset.lr !== undefined) {
     // เปลี่ยนสิทธิ์ของแถว → ย้ายรูปทุกไฟล์แนบในแถวนั้นไปด้วย
     const c = S.cap, L = capLines(c).find(x => x.src === el.dataset.lr); if (!L) return;
