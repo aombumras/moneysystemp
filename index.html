@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Hemo Audit 5/1 & 5/2 | หน่วยไตเทียม สถาบันบำราศนราดูร</title>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="[https://cdn.jsdelivr.net/npm/sweetalert2@11](https://cdn.jsdelivr.net/npm/sweetalert2@11)"></script>
+  <link href="[https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap)" rel="stylesheet" />
+  <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)" />
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 50%, #e0f2fe 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.08);
+    }
+    .mint-gradient {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    }
+    .navy-gradient {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- Header -->
+  <header class="mint-gradient text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-inner">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold leading-tight">ระบบตรวจรับและสรุปยอดฟอกเลือด (5/1 & 5/2)</h1>
+          <p class="text-xs text-emerald-100">หน่วยไตเทียม สถาบันบำราศนราดูร • บันทึกหลักฐาน &amp; AI OCR อัตโนมัติ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="[https://drive.google.com/drive/folders/1Aok6GI7evJ_aex_hKATtbbrKHw3GZeQJ](https://drive.google.com/drive/folders/1Aok6GI7evJ_aex_hKATtbbrKHw3GZeQJ)" target="_blank"
+           class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-medium flex items-center gap-1.5 transition">
+          <i class="fa-brands fa-google-drive"></i> โฟลเดอร์ Drive
+        </a>
+        <button onclick="openSettings()"
+                class="px-3 py-2 rounded-xl bg-amber-400 text-slate-900 hover:bg-amber-300 text-xs font-bold flex items-center gap-1.5 shadow transition">
+          <i class="fa-solid fa-key"></i> ตั้งค่า AI Key
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- Filter Bar & Quick Unit Action Buttons -->
+    <section class="glass-card rounded-3xl p-4 md:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <!-- Month & Year Filter -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="text-sm font-bold text-emerald-900 flex items-center gap-1.5">
+          <i class="fa-solid fa-filter text-emerald-600"></i> ตัวกรองงวดบัญชี:
+        </span>
+        <select id="filterMonth" onchange="renderDashboard()"
+                class="rounded-xl border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none">
+          <option value="0">ทุกเดือน (ทั้งปี)</option>
+          <option value="1">มกราคม</option>
+          <option value="2">กุมภาพันธ์</option>
+          <option value="3">มีนาคม</option>
+          <option value="4">เมษายน</option>
+          <option value="5">พฤษภาคม</option>
+          <option value="6">มิถุนายน</option>
+          <option value="7">กรกฎาคม</option>
+          <option value="8">สิงหาคม</option>
+          <option value="9">กันยายน</option>
+          <option value="10">ตุลาคม</option>
+          <option value="11">พฤศจิกายน</option>
+          <option value="12">ธันวาคม</option>
+        </select>
+
+        <select id="filterYear" onchange="renderDashboard()"
+                class="rounded-xl border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none">
+          <option value="2568">พ.ศ. 2568</option>
+          <option value="2569" selected>พ.ศ. 2569</option>
+          <option value="2570">พ.ศ. 2570</option>
+        </select>
+
+        <button onclick="fetchRecords()" class="p-2.5 rounded-xl bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition" title="รีเฟรชข้อมูล">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+
+      <!-- Quick Department Buttons -->
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="openAuditModal('ตึก 5/1')"
+                class="mint-gradient hover:opacity-95 text-white font-bold py-3 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 transition transform active:scale-95">
+          <i class="fa-solid fa-camera text-lg"></i>
+          <div class="text-left leading-tight">
+            <div class="text-sm">+ บันทึก ไตเทียม 5/1</div>
+            <div class="text-[11px] font-normal text-emerald-100">ถ่ายรูป/อัปโหลดหลักฐาน</div>
+          </div>
+        </button>
+
+        <button onclick="openAuditModal('ตึก 5/2')"
+                class="navy-gradient hover:opacity-95 text-white font-bold py-3 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 transition transform active:scale-95">
+          <i class="fa-solid fa-camera text-lg"></i>
+          <div class="text-left leading-tight">
+            <div class="text-sm">+ บันทึก ไตเทียม 5/2</div>
+            <div class="text-[11px] font-normal text-blue-100">ถ่ายรูป/อัปโหลดหลักฐาน</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Top Statistical Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Grand Total Card -->
+      <div class="glass-card rounded-3xl p-5 border-l-8 border-amber-500 relative overflow-hidden">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+              สรุปยอดเบิกจ่ายรวมทั้งหมด (ทำบันทึกพัสดุ)
+            </span>
+            <h2 id="statGrandTotal" class="text-3xl font-extrabold text-slate-900 mt-3">0.00 ฿</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              จำนวนเคสรวม: <span id="statGrandCases" class="font-bold text-slate-800">0</span> ราย |
+              ยอดเรียกเก็บรวม: <span id="statGrandBilled" class="font-semibold">0.00</span> ฿
+            </p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-sack-dollar"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit 5/1 Card -->
+      <div class="glass-card rounded-3xl p-5 border-l-8 border-emerald-500">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              หน่วยไตเทียม ตึก 5/1 (10 เตียง)
+            </span>
+            <h2 id="statUnit51Total" class="text-3xl font-extrabold text-emerald-700 mt-3">0.00 ฿</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              จำนวนเคส: <span id="statUnit51Cases" class="font-bold text-emerald-800">0</span> ราย |
+              อัปโหลดแล้ว: <span id="statUnit51Docs" class="font-semibold">0</span> ชุด
+            </p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-hospital-user"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit 5/2 Card -->
+      <div class="glass-card rounded-3xl p-5 border-l-8 border-blue-600">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
+              หน่วยไตเทียม ตึก 5/2 (8 เตียง)
+            </span>
+            <h2 id="statUnit52Total" class="text-3xl font-extrabold text-blue-700 mt-3">0.00 ฿</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              จำนวนเคส: <span id="statUnit52Cases" class="font-bold text-blue-800">0</span> ราย |
+              อัปโหลดแล้ว: <span id="statUnit52Docs" class="font-semibold">0</span> ชุด
+            </p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-bed-pulse"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Breakdown by Benefit Scheme (แยกตามสิทธิ์การรักษา) -->
+    <section class="glass-card rounded-3xl p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-emerald-950 flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-emerald-600"></i>
+          สรุปยอดแยกตามสิทธิ์การรักษา (เปรียบเทียบ ตึก 5/1 และ ตึก 5/2)
+        </h3>
+        <button onclick="copyMemoSummary()"
+                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+          <i class="fa-solid fa-copy"></i> คัดลอกสรุปทำบันทึกข้อความพัสดุ
+        </button>
+      </div>
+      <div id="schemeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Historical Data Table -->
+    <section class="glass-card rounded-3xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-table-list text-emerald-600"></i>
+          ตารางประวัติการตรวจรับและหลักฐานภาพถ่ายย้อนหลัง
+        </h3>
+        <div class="flex gap-2">
+          <select id="filterUnitTable" onchange="renderDashboard()"
+                  class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold">
+            <option value="ALL">ทุกแผนก (5/1 & 5/2)</option>
+            <option value="ตึก 5/1">เฉพาะ ตึก 5/1</option>
+            <option value="ตึก 5/2">เฉพาะ ตึก 5/2</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-emerald-50 text-emerald-950 border-b border-emerald-200 text-xs uppercase">
+              <th class="py-3 px-3">วันที่ตรวจ</th>
+              <th class="py-3 px-3">แผนก</th>
+              <th class="py-3 px-3">งวด</th>
+              <th class="py-3 px-3">สิทธิ์การรักษา</th>
+              <th class="py-3 px-3 text-center">จำนวนเคส</th>
+              <th class="py-3 px-3 text-right">ยอดเรียกเก็บ</th>
+              <th class="py-3 px-3 text-right">ยอดไตเทียมได้รับ</th>
+              <th class="py-3 px-3 text-center">หลักฐาน</th>
+              <th class="py-3 px-3 text-center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="9" class="py-8 text-center text-slate-400">กำลังโหลดข้อมูล...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Audit & Multi-Photo Upload Modal -->
+  <div id="auditModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 md:p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 id="modalTitle" class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+          <i class="fa-solid fa-file-circle-check text-emerald-600"></i> บันทึกตรวจรับยอดฟอกเลือด
+        </h3>
+        <button onclick="closeAuditModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="auditForm" onsubmit="submitAuditForm(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">แผนก / หน่วยงาน</label>
+            <select id="formUnit" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-emerald-800 bg-emerald-50/50">
+              <option value="ตึก 5/1">ไตเทียม ตึก 5/1</option>
+              <option value="ตึก 5/2">ไตเทียม ตึก 5/2</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">วันที่ตรวจรับเอกสาร</label>
+            <input type="date" id="formAuditDate" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ประจำเดือน</label>
+            <select id="formMonth" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+              <option value="1">มกราคม</option>
+              <option value="2">กุมภาพันธ์</option>
+              <option value="3">มีนาคม</option>
+              <option value="4">เมษายน</option>
+              <option value="5">พฤษภาคม</option>
+              <option value="6">มิถุนายน</option>
+              <option value="7">กรกฎาคม</option>
+              <option value="8">สิงหาคม</option>
+              <option value="9">กันยายน</option>
+              <option value="10">ตุลาคม</option>
+              <option value="11">พฤศจิกายน</option>
+              <option value="12">ธันวาคม</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ปี พ.ศ.</label>
+            <input type="number" id="formYear" value="2569" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">รอบการตรวจ (ครึ่งเดือน)</label>
+            <select id="formPeriod" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+              <option value="ครึ่งเดือนแรก (วันที่ 1-15)">ครึ่งเดือนแรก (วันที่ 1-15)</option>
+              <option value="ครึ่งเดือนหลัง (วันที่ 16-สิ้นเดือน)">ครึ่งเดือนหลัง (วันที่ 16-สิ้นเดือน)</option>
+              <option value="ทั้งเดือน">ทั้งเดือน</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Multi-Photo Upload Section -->
+        <div class="rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label class="text-xs font-bold text-emerald-900">
+              <i class="fa-solid fa-images"></i> ถ่ายรูป / เลือกรูปใบแจ้งยอด (เพิ่มได้ไม่จำกัดจำนวนรูป)
+            </label>
+            <div class="flex gap-2">
+              <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+                <i class="fa-solid fa-camera"></i> ถ่ายรูป / เพิ่มรูปภาพ
+                <input type="file" id="photoInput" accept="image/*" multiple class="hidden" onchange="handlePhotoSelect(event)" />
+              </label>
+              <button type="button" onclick="runAiOcr()" id="btnAiOcr"
+                      class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm flex items-center gap-1">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> ให้ AI อ่านและรวมยอด
+              </button>
+            </div>
+          </div>
+
+          <div id="photoPreviewGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2">
+            <div class="col-span-full text-center text-xs text-slate-400 py-3">
+              ยังไม่มีรูปภาพ (กดปุ่ม "ถ่ายรูป / เพิ่มรูปภาพ" เพื่อเพิ่มได้หลายหน้า)
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefit Scheme & Financial Figures -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">สิทธิ์การรักษา</label>
+            <select id="formBenefitScheme" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+              <option value="สิทธิเงินสด">สิทธิเงินสด</option>
+              <option value="จ่ายตรงกรมบัญชีกลาง">จ่ายตรงกรมบัญชีกลาง</option>
+              <option value="ประกันสังคม">ประกันสังคม</option>
+              <option value="บัตรทอง (สปสช.)">บัตรทอง (สปสช.)</option>
+              <option value="อื่นๆ">อื่นๆ</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">จำนวนเคส (ราย)</label>
+            <input type="number" id="formCaseCount" min="0" value="0" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-center" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">ยอดเรียกเก็บรวม (บาท)</label>
+            <input type="number" step="0.01" id="formTotalBilled" value="0" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-right font-semibold" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-700 mb-1">ไตเทียมได้รับค่าฟอกไต (บาท)</label>
+            <input type="number" step="0.01" id="formUnitShareHD" value="0" oninput="calcNetTotal()" required class="w-full rounded-xl border border-emerald-300 px-3 py-2 text-sm text-right font-bold text-emerald-800" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-700 mb-1">ไตเทียมได้รับค่าฉีดยา (บาท)</label>
+            <input type="number" step="0.01" id="formUnitShareMed" value="0" oninput="calcNetTotal()" required class="w-full rounded-xl border border-emerald-300 px-3 py-2 text-sm text-right font-bold text-emerald-800" />
+          </div>
+
+          <div class="col-span-full flex justify-between items-center pt-2 border-t border-slate-200">
+            <span class="text-xs font-bold text-slate-700">ยอดเงินสุทธิที่หน่วยไตเทียมได้รับ (รวมค่าฟอก+ค่ายา):</span>
+            <span id="formNetDisplay" class="text-lg font-extrabold text-emerald-700">0.00 บาท</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">หมายเหตุ / เลขลำดับเอกสาร</label>
+          <input type="text" id="formNote" placeholder="เช่น ลำดับที่ 27-36 วันที่ 13-14/11/69 ตรวจถูกต้องแล้ว"
+                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAuditModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl mint-gradient text-white font-bold text-sm shadow-lg flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูลและอัปโหลดหลักฐาน
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const GAS_URL = '[https://script.google.com/macros/s/AKfycbwZ3F-P20PvaCeBttgHnynHqZ5cpo5Tg67choBOvhpFn0tM0j8CPC3TSFkoFBWDiH0JnA/exec](https://script.google.com/macros/s/AKfycbwZ3F-P20PvaCeBttgHnynHqZ5cpo5Tg67choBOvhpFn0tM0j8CPC3TSFkoFBWDiH0JnA/exec)';
+    const SCHEMES = ['สิทธิเงินสด', 'จ่ายตรงกรมบัญชีกลาง', 'ประกันสังคม', 'บัตรทอง (สปสช.)', 'อื่นๆ'];
+    const MONTH_NAMES = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+
+    let allRecords = [];
+    let selectedPhotos = []; // { base64, mimeType, name }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      const now = new Date();
+      document.getElementById('filterMonth').value = String(now.getMonth() + 1);
+      document.getElementById('filterYear').value = String(now.getFullYear() + 543);
+      fetchRecords();
+    });
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    async function fetchRecords() {
+      try {
+        const res = await fetch(`${GAS_URL}?action=getData`);
+        const data = await res.json();
+        if (data.status === 'success') {
+          allRecords = data.records || [];
+          renderDashboard();
+        }
+      } catch (err) {
+        console.error(err);
+        Swal.fire('แจ้งเตือน', 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบการ Deploy Apps Script', 'warning');
+      }
+    }
+
+    function getFilteredRecords() {
+      const m = Number(document.getElementById('filterMonth').value);
+      const y = Number(document.getElementById('filterYear').value);
+      return allRecords.filter(r => {
+        const matchYear = r.year === y;
+        const matchMonth = (m === 0) ? true : (r.month === m);
+        return matchYear && matchMonth;
+      });
+    }
+
+    function renderDashboard() {
+      const filtered = getFilteredRecords();
+      const unitFilter = document.getElementById('filterUnitTable').value;
+
+      // 1. Top Summary Cards
+      let grandTotal = 0, grandCases = 0, grandBilled = 0;
+      let u51Total = 0, u51Cases = 0, u51Docs = 0;
+      let u52Total = 0, u52Cases = 0, u52Docs = 0;
+
+      const schemeMap = {};
+      SCHEMES.forEach(s => {
+        schemeMap[s] = { total: 0, cases: 0, u51: 0, u52: 0 };
+      });
+
+      filtered.forEach(r => {
+        grandTotal += r.netReceivable;
+        grandCases += r.caseCount;
+        grandBilled += r.totalBilled;
+
+        if (r.unit === 'ตึก 5/1') {
+          u51Total += r.netReceivable;
+          u51Cases += r.caseCount;
+          u51Docs += 1;
+        } else if (r.unit === 'ตึก 5/2') {
+          u52Total += r.netReceivable;
+          u52Cases += r.caseCount;
+          u52Docs += 1;
+        }
+
+        const key = schemeMap[r.benefitScheme] ? r.benefitScheme : 'อื่นๆ';
+        schemeMap[key].total += r.netReceivable;
+        schemeMap[key].cases += r.caseCount;
+        if (r.unit === 'ตึก 5/1') schemeMap[key].u51 += r.netReceivable;
+        if (r.unit === 'ตึก 5/2') schemeMap[key].u52 += r.netReceivable;
+      });
+
+      document.getElementById('statGrandTotal').textContent = `${formatMoney(grandTotal)} ฿`;
+      document.getElementById('statGrandCases').textContent = grandCases.toLocaleString();
+      document.getElementById('statGrandBilled').textContent = formatMoney(grandBilled);
+
+      document.getElementById('statUnit51Total').textContent = `${formatMoney(u51Total)} ฿`;
+      document.getElementById('statUnit51Cases').textContent = u51Cases.toLocaleString();
+      document.getElementById('statUnit51Docs').textContent = u51Docs;
+
+      document.getElementById('statUnit52Total').textContent = `${formatMoney(u52Total)} ฿`;
+      document.getElementById('statUnit52Cases').textContent = u52Cases.toLocaleString();
+      document.getElementById('statUnit52Docs').textContent = u52Docs;
+
+      // 2. Render Benefit Scheme Cards
+      const schemeGrid = document.getElementById('schemeCardsGrid');
+      schemeGrid.innerHTML = SCHEMES.map(s => {
+        const item = schemeMap[s];
+        return `
+          <div class="rounded-2xl bg-white border border-emerald-100 p-3.5 shadow-sm">
+            <div class="text-xs font-bold text-slate-600 truncate">${s}</div>
+            <div class="text-lg font-extrabold text-emerald-800 mt-1">${formatMoney(item.total)} ฿</div>
+            <div class="text-[11px] text-slate-500 mt-1 flex justify-between">
+              <span>5/1: <b>${formatMoney(item.u51)}</b></span>
+              <span>5/2: <b>${formatMoney(item.u52)}</b></span>
+            </div>
+            <div class="text-[11px] text-amber-700 font-semibold mt-0.5">รวม ${item.cases} เคส</div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Render History Table
+      const tableRows = filtered.filter(r => unitFilter === 'ALL' ? true : r.unit === unitFilter);
+      const tbody = document.getElementById('historyTableBody');
+
+      if (tableRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">ยังไม่มีข้อมูลในงวดที่เลือก</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = tableRows.map(r => {
+        const badgeColor = r.unit === 'ตึก 5/1'
+          ? 'bg-emerald-100 text-emerald-800'
+          : 'bg-blue-100 text-blue-800';
+
+        const imgLinks = r.imageUrls.map((url, i) =>
+          `<a href="${url}" target="_blank" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold mr-1 mb-1">
+            <i class="fa-solid fa-image"></i> หน้า ${i + 1}
+          </a>`
+        ).join('');
+
+        return `
+          <tr class="hover:bg-emerald-50/40 transition">
+            <td class="py-3 px-3 whitespace-nowrap font-medium">${r.auditDate}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">${r.unit}</span>
+            </td>
+            <td class="py-3 px-3 text-xs text-slate-600">${r.period}</td>
+            <td class="py-3 px-3 font-semibold text-slate-700">${r.benefitScheme}</td>
+            <td class="py-3 px-3 text-center font-bold">${r.caseCount}</td>
+            <td class="py-3 px-3 text-right text-slate-600">${formatMoney(r.totalBilled)}</td>
+            <td class="py-3 px-3 text-right font-extrabold text-emerald-700">${formatMoney(r.netReceivable)}</td>
+            <td class="py-3 px-3 text-center">${imgLinks || '<span class="text-xs text-slate-400">-</span>'}</td>
+            <td class="py-3 px-3 text-center">
+              <button onclick="deleteItem('${r.id}')" class="text-rose-500 hover:text-rose-700 p-1.5" title="ลบรายการ">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Modal & Photo Handling
+    function openAuditModal(unitName) {
+      selectedPhotos = [];
+      renderPhotoPreviews();
+      document.getElementById('auditForm').reset();
+      document.getElementById('formUnit').value = unitName;
+      document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-file-circle-check text-emerald-600"></i> บันทึกตรวจรับยอด (${unitName})`;
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('formAuditDate').value = today;
+      document.getElementById('formMonth').value = document.getElementById('filterMonth').value !== '0'
+        ? document.getElementById('filterMonth').value
+        : String(new Date().getMonth() + 1);
+      document.getElementById('formYear').value = document.getElementById('filterYear').value;
+      calcNetTotal();
+
+      document.getElementById('auditModal').classList.remove('hidden');
+    }
+
+    function closeAuditModal() {
+      document.getElementById('auditModal').classList.add('hidden');
+    }
+
+    function handlePhotoSelect(event) {
+      const files = Array.from(event.target.files);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          compressImage(e.target.result, (compressedBase64) => {
+            selectedPhotos.push({
+              base64: compressedBase64,
+              mimeType: 'image/jpeg',
+              name: file.name
+            });
+            renderPhotoPreviews();
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+
+    function compressImage(dataUrl, callback) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxDim = 1600;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = dataUrl;
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById('photoPreviewGrid');
+      if (selectedPhotos.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-3">ยังไม่มีรูปภาพ (เพิ่มได้ไม่จำกัดจำนวนรูป)</div>`;
+        return;
+      }
+      grid.innerHTML = selectedPhotos.map((p, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-emerald-200 aspect-[3/4] bg-slate-100 group">
+          <img src="${p.base64}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-1 left-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded">หน้า ${idx + 1}</span>
+          <button type="button" onclick="removePhoto(${idx})"
+                  class="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center shadow">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removePhoto(idx) {
+      selectedPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    function calcNetTotal() {
+      const hd = parseFloat(document.getElementById('formUnitShareHD').value) || 0;
+      const med = parseFloat(document.getElementById('formUnitShareMed').value) || 0;
+      document.getElementById('formNetDisplay').textContent = `${formatMoney(hd + med)} บาท`;
+    }
+
+    async function runAiOcr() {
+      if (selectedPhotos.length === 0) {
+        Swal.fire('กรุณาเพิ่มรูปภาพ', 'โปรดถ่ายรูปหรืออัปโหลดเอกสารอย่างน้อย 1 รูปก่อนให้ AI อ่านข้อมูล', 'info');
+        return;
+      }
+      const apiKey = localStorage.getItem('GEMINI_API_KEY') || '';
+      Swal.fire({
+        title: 'AI กำลังอ่านตัวเลขจากเอกสาร...',
+        text: `กำลังประมวลผล ${selectedPhotos.length} รูปภาพ และรวมยอดตามสิทธิ์`,
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'analyzeImages',
+            images: selectedPhotos,
+            apiKey: apiKey
+          })
+        });
+        const result = await res.json();
+        Swal.close();
+
+        if (result.status === 'success' && result.data) {
+          const d = result.data;
+          if (d.unit && (d.unit === 'ตึก 5/1' || d.unit === 'ตึก 5/2')) {
+            document.getElementById('formUnit').value = d.unit;
+          }
+          if (d.benefitScheme) document.getElementById('formBenefitScheme').value = d.benefitScheme;
+          if (d.month) document.getElementById('formMonth').value = String(d.month);
+          if (d.year) document.getElementById('formYear').value = d.year;
+          if (d.caseCount !== undefined) document.getElementById('formCaseCount').value = d.caseCount;
+          if (d.totalBilled !== undefined) document.getElementById('formTotalBilled').value = d.totalBilled;
+          if (d.unitShareHD !== undefined) document.getElementById('formUnitShareHD').value = d.unitShareHD;
+          if (d.unitShareMed !== undefined) document.getElementById('formUnitShareMed').value = d.unitShareMed;
+          if (d.summaryNote) document.getElementById('formNote').value = d.summaryNote;
+          calcNetTotal();
+
+          Swal.fire('อ่านข้อมูลสำเร็จ!', 'กรุณาตรวจสอบความถูกต้องของตัวเลขก่อนกดบันทึก', 'success');
+        } else {
+          Swal.fire('เกิดข้อผิดพลาด', result.message || 'ไม่สามารถอ่านรูปภาพได้', 'error');
+        }
+      } catch (err) {
+        Swal.close();
+        Swal.fire('เชื่อมต่อขัดข้อง', err.toString(), 'error');
+      }
+    }
+
+    async function submitAuditForm(e) {
+      e.preventDefault();
+      Swal.fire({
+        title: 'กำลังบันทึกและอัปโหลดขึ้น Google Drive...',
+        text: 'ระบบกำลังจัดเก็บหลักฐานภาพถ่ายและบันทึกยอดลงฐานข้อมูล',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      const payload = {
+        action: 'saveRecord',
+        data: {
+          unit: document.getElementById('formUnit').value,
+          auditDate: document.getElementById('formAuditDate').value,
+          month: document.getElementById('formMonth').value,
+          year: document.getElementById('formYear').value,
+          period: document.getElementById('formPeriod').value,
+          benefitScheme: document.getElementById('formBenefitScheme').value,
+          caseCount: document.getElementById('formCaseCount').value,
+          totalBilled: document.getElementById('formTotalBilled').value,
+          unitShareHD: document.getElementById('formUnitShareHD').value,
+          unitShareMed: document.getElementById('formUnitShareMed').value,
+          note: document.getElementById('formNote').value,
+          images: selectedPhotos
+        }
+      };
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          closeAuditModal();
+          await fetchRecords();
+          Swal.fire('บันทึกสำเร็จ!', 'อัปโหลดรูปภาพเข้า Google Drive และสรุปยอดเรียบร้อยแล้ว', 'success');
+        } else {
+          Swal.fire('ผิดพลาด', result.message, 'error');
+        }
+      } catch (err) {
+        Swal.fire('ผิดพลาด', err.toString(), 'error');
+      }
+    }
+
+    async function deleteItem(id) {
+      const confirm = await Swal.fire({
+        title: 'ยืนยันการลบรายการนี้?',
+        text: 'ข้อมูลตัวเลขจะถูกลบออกจากตารางสรุปยอด',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        confirmButtonText: 'ลบรายการ',
+        cancelButtonText: 'ยกเลิก'
+      });
+      if (!confirm.isConfirmed) return;
+
+      Swal.showLoading();
+      await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'deleteRecord', id: id })
+      });
+      await fetchRecords();
+      Swal.fire('ลบเรียบร้อย', '', 'success');
+    }
+
+    function openSettings() {
+      const currentKey = localStorage.getItem('GEMINI_API_KEY') || '';
+      Swal.fire({
+        title: 'ตั้งค่า Gemini API Key',
+        input: 'password',
+        inputValue: currentKey,
+        inputPlaceholder: 'วาง Gemini API Key (AIzaSy...)',
+        showCancelButton: true,
+        confirmButtonText: 'บันทึก Key',
+        cancelButtonText: 'ปิด'
+      }).then(res => {
+        if (res.isConfirmed) {
+          localStorage.setItem('GEMINI_API_KEY', res.value.trim());
+          Swal.fire('บันทึกเรียบร้อย', 'พร้อมใช้งาน AI อ่านใบแจ้งยอดอัตโนมัติ', 'success');
+        }
+      });
+    }
+
+    function copyMemoSummary() {
+      const m = Number(document.getElementById('filterMonth').value);
+      const y = Number(document.getElementById('filterYear').value);
+      const monthLabel = m === 0 ? `ทั้งปี พ.ศ. ${y}` : `เดือน${MONTH_NAMES[m]} พ.ศ. ${y}`;
+      const filtered = getFilteredRecords();
+
+      let u51 = 0, u51Cases = 0, u52 = 0, u52Cases = 0;
+      filtered.forEach(r => {
+        if (r.unit === 'ตึก 5/1') { u51 += r.netReceivable; u51Cases += r.caseCount; }
+        if (r.unit === 'ตึก 5/2') { u52 += r.netReceivable; u52Cases += r.caseCount; }
+      });
+
+      const text = `สรุปยอดตรวจรับค่าบริการฟอกเลือด (Outsource) ประจำ${monthLabel}\n` +
+        `1. หน่วยไตเทียม ตึก 5/1: จำนวน ${u51Cases} ราย เป็นเงิน ${formatMoney(u51)} บาท\n` +
+        `2. หน่วยไตเทียม ตึก 5/2: จำนวน ${u52Cases} ราย เป็นเงิน ${formatMoney(u52)} บาท\n` +
+        `รวมทั้งสิ้น จำนวน ${u51Cases + u52Cases} ราย เป็นเงินทั้งสิ้น ${formatMoney(u51 + u52)} บาท`;
+
+      navigator.clipboard.writeText(text);
+      Swal.fire('คัดลอกข้อความสรุปแล้ว!', 'สามารถนำไปวางในบันทึกข้อความส่งงานพัสดุได้ทันที', 'success');
+    }
+  </script>
+</body>
+</html>
