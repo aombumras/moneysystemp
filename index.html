@@ -468,6 +468,92 @@ table.rt tfoot td{position:sticky;bottom:0;background:#fdeaf0;font-weight:800;co
 .od-total span{font-size:12.5px;color:var(--ink-2)}
 @media (max-width:560px){.od-total{grid-template-columns:1fr 1fr}.od-total > div:first-child{grid-column:1/-1}}
 
+/* ---- เมนูข้างแยกหน่วยงาน ---- */
+.nav-sec{display:flex;align-items:center;gap:8px;margin:16px 24px 6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.nav-sec .ico{width:15px;height:15px;color:var(--gold)}
+.nav-grp{position:relative;margin:12px 12px 4px;padding:8px 0 6px;border-radius:16px;border:1px solid var(--line-2);background:rgba(255,255,255,.55);overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.nav-grp::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#f6a0bb,#d6557c)}
+.nav-grp.u2::before{background:linear-gradient(#ecc9a5,#c98a6a)}
+.nav-grp.on{border-color:var(--rose-l);box-shadow:0 10px 22px -16px rgba(214,85,124,.8)}
+.nav-grp.u2.on{border-color:#e3b896;box-shadow:0 10px 22px -16px rgba(201,138,106,.9)}
+.nav-grp .g-h{display:flex;align-items:center;gap:8px;padding:2px 12px 4px 16px;font-weight:800;color:var(--ink);font-size:15.5px}
+.nav-grp .u-no{min-width:40px;height:24px;padding:0 9px;border-radius:999px;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#f6a0bb,#d6557c)}
+.nav-grp.u2 .u-no{background:linear-gradient(90deg,#e9b98f,#c98a6a)}
+.nav-grp .nav-item{margin:2px 8px 2px 10px;width:calc(100% - 18px);padding:6px 10px}
+.nav-grp .nav-ico{width:34px;height:34px}
+.nav-grp .nav-ico .ico{width:19px;height:19px}
+.nav-grp .nav-item .lbl b{font-size:14.5px}
+.nav-grp.u2 .nav-ico{color:#a8673f;background:radial-gradient(circle at 32% 28%,#fff,#f7e3cf 72%);border-color:rgba(201,138,106,.35)}
+.nav-grp.u2 .nav-item.active{background:linear-gradient(90deg,rgba(201,138,106,.2),rgba(201,138,106,.02))}
+.nav-grp.u2 .nav-item.active::before{background:linear-gradient(#ecc9a5,#c98a6a)}
+.nav-grp.u2 .nav-item.active .nav-ico{border-color:#c98a6a;box-shadow:0 0 0 3px rgba(201,138,106,.15),0 0 16px rgba(201,138,106,.35)}
+/* ---- หน้าแรก: ปุ่มเลือกหน่วยงาน ---- */
+.home-head .cn{font-family:var(--f-cn);color:var(--crimson);opacity:.85;font-size:22px;letter-spacing:.2em;margin-top:2px}
+.unit-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px;margin:8px 0 24px}
+.unit-tile{cursor:pointer;display:grid;grid-template-columns:minmax(140px,40%) 1fr;gap:22px;align-items:center;padding:32px 30px;min-height:320px;--cs:74px;outline:0;transition:box-shadow .35s}
+.unit-tile:hover,.unit-tile:focus-visible{box-shadow:0 26px 48px -26px rgba(150,60,95,.75)}
+.unit-tile:focus-visible{outline:3px solid rgba(214,85,124,.35);outline-offset:3px}
+.unit-tile.u2{--c1:#f3c08f;--c2:#f1a0bd}
+.ut-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 16px 24px rgba(150,60,95,.25));transition:transform .6s var(--ease)}
+.unit-tile:hover .ut-art svg{transform:rotate(-4deg) scale(1.04)}
+.ut-bl use{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.ut-k{font-family:var(--f-deco);letter-spacing:.24em;font-size:12px;color:var(--rose);font-weight:700}
+.ut-name{white-space:nowrap;font-family:var(--f-brush);font-size:clamp(32px,3vw,46px);font-weight:700;line-height:1.1;margin:4px 0 6px;color:var(--ink)}
+.ut-m{color:var(--muted);font-size:14px}
+.ut-amt{font-size:clamp(28px,3.2vw,40px);font-weight:800;color:var(--rose-d);line-height:1.15;margin:4px 0 6px}
+.ut-amt small{font-size:15px;font-weight:600;margin-left:6px;color:var(--muted)}
+.ut-sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--ink-2);font-size:14.5px}
+.ut-sub b{color:var(--rose-d)}
+.ut-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.unit-tile.u2 .ut-k{color:#b7774f}.unit-tile.u2 .ut-amt,.unit-tile.u2 .ut-sub b{color:#a8673f}
+.unit-tile.u2 .btn-rose{background:linear-gradient(160deg,#e9b98f,#c98a6a);box-shadow:0 10px 22px -10px rgba(201,138,106,.9)}
+@media (max-width:600px){.unit-tile{grid-template-columns:1fr;text-align:center;padding:24px 18px;min-height:0;gap:10px}.ut-art{width:min(190px,56vw);margin:0 auto}.ut-sub,.ut-btns{justify-content:center}}
+.both-strip{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.bs-k{color:var(--muted);font-size:13.5px;font-weight:600}
+.bs-v{font-size:26px;font-weight:800;color:var(--rose-d)}.bs-v small{font-size:14px;color:var(--muted);font-weight:600}
+.bs-s{font-size:13px;color:var(--ink-2)}
+/* ---- หน้าหน่วยงาน ---- */
+.u-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.78);border:1px solid var(--line);box-shadow:0 8px 20px -14px rgba(150,60,95,.6)}
+.filter-bar > .ico{width:20px;height:20px;color:var(--rose)}
+.filter-bar label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink-2);font-size:14px}
+.filter-bar select{width:auto;padding:7px 10px;font-weight:700}
+.rec-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-size:13.5px;color:var(--muted)}
+.rec-chips .pchip{font-size:13px;padding:4px 11px;font-family:inherit}
+.rec-chips button.pchip{cursor:pointer}
+.rec-chips button.pchip:hover{filter:brightness(.97);box-shadow:0 4px 10px -6px rgba(150,60,95,.6)}
+.stat.dim{opacity:.62}
+.colgrp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(210px,.8fr);gap:16px;margin-bottom:6px}
+@media (max-width:1100px){.colgrp{grid-template-columns:1fr 1fr}.colgrp .cg:first-child{grid-column:1/-1}}
+@media (max-width:620px){.colgrp{grid-template-columns:1fr}}
+.cg{padding:16px 18px;--cs:44px}
+.cg h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15.5px}
+.cg h4 .ico{width:18px;height:18px;color:var(--rose)}
+.cg-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px}
+.cg-it{padding:10px 12px;border-radius:12px;background:rgba(253,231,238,.62);border:1px solid var(--line-2)}
+.cg-it small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+.cg-it b{font-size:18px;color:var(--ink)}
+.cg-sub{margin-top:10px;display:flex;justify-content:space-between;gap:8px;font-weight:800;color:var(--rose-d);border-top:1px dashed var(--line);padding-top:8px;font-size:14px}
+.cg.total{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,222,234,.85))}
+.cg.total small{color:var(--ink-2);font-weight:700;font-size:14px}
+.cg.total b{font-size:clamp(26px,2.6vw,34px);font-weight:800;background:linear-gradient(100deg,#a8213f,#d6557c 50%,#c98a6a);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.25}
+.cg.total span{color:var(--muted);font-size:13px}
+.rgrp{margin-bottom:18px}
+.rgrp:last-of-type{margin-bottom:8px}
+.rgrp-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 14px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,rgba(253,226,236,.95),rgba(255,255,255,.7));border:1px solid var(--line-2);border-bottom:0}
+.rgrp-h .rd{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.rgrp-h b{font-size:16.5px}
+.rgrp-h .rg-m{color:var(--muted);font-size:13.5px}
+.rgrp-h .sp{flex:1}
+.rgrp-h .rg-t{font-weight:800;color:var(--rose-d);font-size:17px}
+.rgrp .rt-wrap{border-radius:0 0 14px 14px;max-height:none}
+.rgrp .rcards{padding:10px;border:1px solid var(--line-2);border-top:0;border-radius:0 0 14px 14px;background:rgba(255,255,255,.5)}
+.grand-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;align-items:end;margin-top:6px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,#fde3ec,#fff0e4);border:1px solid var(--line)}
+.grand-bar > span:first-child{grid-column:1/-1;font-weight:800;color:var(--ink)}
+.grand-bar small{display:block;color:var(--muted);font-size:12px}
+.grand-bar b{color:var(--rose-d);font-size:16px}
+@media (max-width:760px){.rt-wrap.m-hide{display:none}.u-tools{flex-direction:column;align-items:stretch}.u-tools .btn-row{justify-content:center}.filter-bar{justify-content:center}}
+
 @media print{
   body{background:#fff}
   .sidebar,.topbar,#sky,.mountains,.fab,.no-print,#toasts,.banner{display:none!important}
@@ -562,7 +648,6 @@ table.rt tfoot td{position:sticky;bottom:0;background:#fdeaf0;font-weight:800;co
       <div class="b-title">ระบบตรวจยอดเงิน<span class="nw">ไตเทียม</span></div>
       <div class="b-sub">ถ่ายภาพ · AI อ่าน · รวมยอดตามสิทธิ์</div>
     </div>
-    <div class="nav-label">MENU · เมนู</div>
     <nav id="nav"></nav>
   </div>
   <div class="side-foot">
@@ -984,33 +1069,56 @@ function lightbox(urls, start = 0) {
 
 /* ---------------- routing / chrome ---------------- */
 const ROUTES = [
-  { id: 'home', th: 'ภาพรวม', en: 'Overview', ic: 'home' },
+  { id: 'home', th: 'หน้าแรก · เลือกหน่วยงาน', en: 'Choose unit', ic: 'home' },
+  { id: 'unit', th: 'ภาพรวมหน่วยงาน', en: 'Unit dashboard', ic: 'hosp' },
   { id: 'capture', th: 'บันทึก / ถ่ายภาพ', en: 'Capture & AI', ic: 'camera' },
   { id: 'summary', th: 'สรุปรายเดือน', en: 'Monthly Summary', ic: 'doc' },
   { id: 'history', th: 'ข้อมูลย้อนหลัง', en: 'History', ic: 'table' },
   { id: 'settings', th: 'ตั้งค่า', en: 'Settings', ic: 'gear' }
 ];
-const route = () => { const id = (location.hash || '#home').slice(1).split('?')[0]; return ROUTES.some(r => r.id === id) ? id : 'home'; };
+// #unit/0 = หน่วยงานลำดับที่ 1 ในตั้งค่า
+const routeInfo = () => { const h = (location.hash || '#home').slice(1).split('?')[0], [id, arg] = h.split('/'); return { id: ROUTES.some(r => r.id === id) ? id : 'home', arg: arg == null ? '' : arg }; };
+const route = () => routeInfo().id;
+const curUnitIdx = () => { const n = Number(routeInfo().arg); return n >= 0 && n < units().length ? n : 0; };
+const curUnit = () => units()[curUnitIdx()];
+const unitShort = u => unitNo(u) || u;
 function setConn() {
   const d = $('#connDot'), t = $('#connText');
   if (S.mode === 'live') { d.className = 'dot ok'; t.textContent = 'เชื่อมต่อ Google Sheet แล้ว'; }
   else if (S.mode === 'demo') { d.className = 'dot demo'; t.textContent = 'โหมดตัวอย่าง (ยังไม่เชื่อม Code.gs)'; }
   else { d.className = 'dot busy'; t.textContent = 'กำลังเชื่อมต่อ…'; }
 }
-function fillFilters() {
-  const ys = new Set([S.f.year, now.getFullYear() + 543, now.getFullYear() + 542]);
-  (S.data ? S.data.records : []).forEach(r => ys.add(Number(r.year)));
-  $('#fYear').innerHTML = [...ys].sort((a, b) => b - a).map(y => `<option value="${y}"${y == S.f.year ? ' selected' : ''}>${y}</option>`).join('');
-  $('#fMonth').innerHTML = `<option value="0"${!S.f.month ? ' selected' : ''}>ทั้งปี</option>` + TH_M.map((m, i) => `<option value="${i + 1}"${i + 1 == S.f.month ? ' selected' : ''}>${m}</option>`).join('');
+const yearList = () => { const ys = new Set([S.f.year, now.getFullYear() + 543, now.getFullYear() + 542]); (S.data ? S.data.records : []).forEach(r => ys.add(Number(r.year))); return [...ys].sort((a, b) => b - a); };
+const monthOpts = () => `<option value="0"${!S.f.month ? ' selected' : ''}>ทั้งปี</option>` + TH_M.map((m, i) => `<option value="${i + 1}"${i + 1 == S.f.month ? ' selected' : ''}>${m}</option>`).join('');
+const yearOpts = () => yearList().map(y => `<option value="${y}"${y == S.f.year ? ' selected' : ''}>${y}</option>`).join('');
+function fillFilters() { $('#fYear').innerHTML = yearOpts(); $('#fMonth').innerHTML = monthOpts(); }
+// เมนูด้านข้าง: แยกกลุ่มตามหน่วยงานให้ชัดเจน
+function navHtml(id) {
+  const capU = S.cap && S.cap.unit, curU = id === 'unit' ? curUnit() : '';
+  const item = (href, ic, th, en, on, extra = '') => `<a class="nav-item${on ? ' active' : ''}" href="${href}" ${extra}><span class="nav-ico">${icon(ic)}</span><span class="lbl"><b>${th}</b><small>${en}</small></span></a>`;
+  return `<div class="nav-sec">${icon('home')}<span>เริ่มต้น</span></div>
+    ${item('#home', 'home', 'หน้าแรก', 'Choose unit', id === 'home')}
+    ${units().map((u, i) => `<div class="nav-grp ${i % 2 ? 'u2' : ''}${curU === u || (id === 'capture' && capU === u) ? ' on' : ''}">
+      <div class="g-h"><span class="u-no">${esc(unitShort(u))}</span><span>${esc(u)}</span></div>
+      ${item(`#unit/${i}`, 'hosp', 'ภาพรวมหน่วยงาน', 'Dashboard', curU === u)}
+      ${item('#capture', 'camera', 'บันทึก / ถ่ายภาพ', 'Capture & AI', id === 'capture' && capU === u, `data-act="cap-unit" data-u="${esc(u)}"`)}
+    </div>`).join('')}
+    <div class="nav-sec">${icon('coins')}<span>รวมทุกหน่วยงาน</span></div>
+    ${item('#summary', 'doc', 'สรุปรายเดือน', 'Monthly summary', id === 'summary')}
+    ${item('#history', 'table', 'ข้อมูลย้อนหลัง', 'History', id === 'history')}
+    ${item('#settings', 'gear', 'ตั้งค่า', 'Settings', id === 'settings')}`;
 }
 function render() {
   const id = route();
-  $('#nav').innerHTML = ROUTES.map(r => `<a class="nav-item${r.id === id ? ' active' : ''}" href="#${r.id}"><span class="nav-ico">${icon(r.ic)}</span><span class="lbl"><b>${r.th}</b><small>${r.en}</small></span></a>`).join('');
-  const rt = ROUTES.find(r => r.id === id); $('#tbTitle').textContent = rt.th; $('#tbKicker').textContent = rt.en;
-  $('#fab').classList.toggle('show', id !== 'capture');
+  $('#nav').innerHTML = navHtml(id);
+  const rt = ROUTES.find(r => r.id === id);
+  $('#tbTitle').textContent = id === 'unit' ? curUnit() : id === 'capture' && S.cap && S.cap.unit ? `บันทึก · ${S.cap.unit}` : rt.th;
+  $('#tbKicker').textContent = rt.en;
+  const fab = $('#fab'); fab.classList.toggle('show', id !== 'capture');
+  if (id === 'unit') { fab.dataset.act = 'cap-unit'; fab.dataset.u = curUnit(); } else { fab.dataset.act = 'go-capture'; delete fab.dataset.u; }
   fillFilters(); setConn();
   const v = $('#view');
-  const html = id === 'capture' ? viewCapture() : id === 'summary' ? viewSummary() : id === 'history' ? viewHistory() : id === 'settings' ? viewSettings() : viewHome();
+  const html = id === 'capture' ? viewCapture() : id === 'unit' ? viewUnit() : id === 'summary' ? viewSummary() : id === 'history' ? viewHistory() : id === 'settings' ? viewSettings() : viewHome();
   v.innerHTML = banner() + html;
   hydrateIcons(v); observeUnfold(v, S._quiet); S._quiet = false;
   if (id === 'capture') renderCap();
@@ -1020,98 +1128,129 @@ function banner() {
   return `<div class="banner no-print">${icon('alert')}<div><b>โหมดตัวอย่าง — ยังไม่ได้เชื่อม Code.gs กับ Apps Script</b>ตอนนี้ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น และผลที่ AI อ่านเป็นผลจำลอง (ชื่อและ HN สมมติ) เมื่อวาง Code.gs แล้ว ระบบจะให้ AI อ่านใบแจ้งยอดจริง บันทึกทุกแถวลง Google Sheet และเก็บรูปลง Google Drive ให้อัตโนมัติ</div></div>`;
 }
 const monthTitle = () => (S.f.month ? `${TH_M[S.f.month - 1]} ${S.f.year}` : `ทั้งปี ${S.f.year}`);
+// แถวผู้ป่วยทั้งหมดของบันทึกที่เลือก
+const rowsOf = recs => recs.flatMap(r => (r.docs || []).flatMap(d => (d.rows || []).map(x => ({ ...x, unit: r.unit, right: d.right, rid: r.id, period: r.period, month: r.month, year: r.year }))));
+const rGrad = (r, rs) => R_GRAD[Math.max(0, rs.indexOf(r)) % R_GRAD.length];
+const filterBar = () => `<div class="filter-bar no-print">${icon('calendar')}<label>เดือน<select class="inp" id="pMonth">${monthOpts()}</select></label><label>ปี พ.ศ.<select class="inp" id="pYear">${yearOpts()}</select></label></div>`;
 
-/* ---------------- views: home ---------------- */
+/* ---------------- views: home = เลือกหน่วยงาน ---------------- */
+function unitArt(u, i) {
+  const pal = i % 2 ? ['#fbe6d4', '#f3c9a6', '#c98a6a', '#8a4f2f'] : ['#fde3ec', '#f6c4d3', '#d6557c', '#a8213f'];
+  const bl = [[28, 40, 26], [58, 22, 20], [150, 30, 24], [168, 62, 18], [36, 150, 20], [160, 150, 22]].map(([x, y, s]) => `<use href="#blossom" x="${x}" y="${y}" width="${s}" height="${s}"/>`).join('');
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="utg${i}" cx=".38" cy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></radialGradient><clipPath id="utc${i}"><circle cx="100" cy="100" r="86"/></clipPath></defs>
+    <circle cx="100" cy="100" r="86" fill="url(#utg${i})"/>
+    <g clip-path="url(#utc${i})" opacity=".55"><path fill="${pal[1]}" d="M0 150c26-16 44-40 70-38s30 26 54 22 32-34 58-32 30 20 40 24v74H0z"/><path fill="#fff" d="M0 172c50-12 110-14 200-4v40H0z"/></g>
+    <circle cx="100" cy="100" r="92" fill="none" stroke="url(#rg)" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="${pal[2]}" stroke-width="1" stroke-dasharray="2 5" opacity=".6"/>
+    <text x="100" y="${unitNo(u) ? 120 : 112}" text-anchor="middle" font-family="Charm, serif" font-weight="700" font-size="${unitNo(u) ? 62 : 30}" fill="${pal[3]}">${esc(unitShort(u))}</text>
+    <text x="100" y="150" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13" fill="${pal[2]}" letter-spacing="2">ไตเทียม</text>
+    <g class="ut-bl">${bl}</g></svg>`;
+}
 function viewHome() {
-  const recs = filtered(), st = stats(recs), us = units(), rs = rightsIn(recs);
-  const unitCard = (u, i) => {
-    const U = st.byUnit[u] || { amount: 0, cases: 0, fee: 0, n: 0, periods: new Set(), flags: 0 };
-    const chips = S.f.month ? [1, 2].map(p => { const has = U.periods.has(S.f.month + '-' + p); return `<span class="pchip ${has ? 'ok' : 'warn'}">${has ? '✓' : '…'} งวด ${p}</span>`; }).join('') : `<span class="pchip">${U.n} รายการ</span>`;
-    return `<div class="frame stat unfold tilt glow-run ${i % 2 ? 'u2' : ''}">${corners()}<span class="glare"></span>
-      <div class="s-head"><span class="s-ic">${icon('hosp')}</span><div><div class="s-lab">${esc(u)}</div><div class="s-en">Unit total</div></div></div>
-      <div class="amt num">${money(U.amount)}<small>บาท</small></div>
-      <div class="sub"><span>${icon('users', 'ico-s')} <b>${int(U.cases)}</b> ครั้ง</span><span>ค่าฟอกไต <b>${money(U.fee)}</b></span>${U.flags ? `<span style="color:var(--crimson)"><b>${U.flags}</b> บันทึกมีจุดต้องตรวจ</span>` : ''}</div>
-      <div class="pchips">${chips}</div></div>`;
+  const us = units(), recs = filtered(), st = stats(recs);
+  const tile = (u, i) => {
+    const U = st.byUnit[u] || { amount: 0, cases: 0, n: 0, periods: new Set(), flags: 0 };
+    const chips = S.f.month ? [1, 2].map(p => { const has = U.periods.has(S.f.month + '-' + p); return `<span class="pchip ${has ? 'ok' : 'warn'}">${has ? '✓' : '…'} งวด ${p}</span>`; }).join('') : `<span class="pchip">${U.n} บันทึก</span>`;
+    return `<div class="frame unit-tile unfold tilt glow-run ${i % 2 ? 'u2' : ''}" data-act="go-unit" data-i="${i}" role="link" tabindex="0" aria-label="เข้าสู่ ${esc(u)}">${corners()}<span class="glare"></span>
+      <div class="ut-art">${unitArt(u, i)}</div>
+      <div class="ut-body">
+        <div class="ut-k">UNIT ${i + 1} · หน่วยงาน</div>
+        <div class="ut-name">${esc(u)}</div>
+        <div class="ut-m">ยอดรวม ${monthTitle()}</div>
+        <div class="ut-amt num">${money(U.amount)}<small>บาท</small></div>
+        <div class="ut-sub"><span>HD <b>${int(U.cases)}</b> ครั้ง</span>${chips}${U.flags ? `<span class="pchip warn">มีจุดต้องตรวจ ${U.flags}</span>` : ''}</div>
+        <div class="ut-btns"><span class="btn btn-rose">${icon('hosp')}เข้าสู่หน่วยงาน</span><button class="btn btn-line" data-act="cap-unit" data-u="${esc(u)}">${icon('camera')}ถ่ายภาพ / บันทึก</button></div>
+      </div></div>`;
   };
+  return `<section class="page-head home-head reveal"><div class="kicker">MONEY OCR</div><div class="cn">冬 · 雪 · 樱</div><h2 class="rose-text">ระบบตรวจยอดเงิน<span class="nw">ไตเทียม</span></h2><p>เลือกหน่วยงาน เพื่อดูสถิติแยกตามสิทธิ์ รายการผู้ป่วย และบันทึกใบแจ้งยอดประจำเดือน</p>${divider()}</section>
+  <section class="unit-tiles">${us.map(tile).join('')}</section>
+  <div class="frame panel both-strip unfold">${corners()}
+    <div><div class="bs-k">รวมทุกหน่วยงาน · ${monthTitle()}</div><div class="bs-v num">${money(st.amount)} <small>บาท</small></div><div class="bs-s">HD ${int(st.cases)} ครั้ง · (${esc(bahtText(st.amount))})</div></div>
+    <a class="btn btn-gold" href="#summary">${icon('doc')}สรุปรายเดือนทุกหน่วยงาน</a>
+  </div>`;
+}
+
+/* ---------------- views: หน้าหน่วยงาน ---------------- */
+function viewUnit() {
+  const u = curUnit(), ui = curUnitIdx(), recs = filtered(S.f, r => r.unit === u);
+  const rows = rowsOf(recs), sum = colSum(rows), pts = new Set(rows.map(x => x.hn).filter(Boolean)).size;
+  const rs = [...rightsIn(recs)]; rows.forEach(x => { if (!rs.includes(x.right)) rs.push(x.right); });
+  const byR = {}; rows.forEach(x => (byR[x.right] = byR[x.right] || []).push(x));
+  const perN = p => rows.filter(x => x.period == p).length;
+  const charge = r2(sum.fee + sum.drug + sum.other + sum.filter);
+  // บันทึกของเดือน (งวด 1 / 2)
+  const recChips = S.f.month ? [1, 2].map(p => {
+    const rr = recs.filter(r => r.period == p);
+    return rr.length ? rr.map(r => `<button class="pchip ${recFlag(r) ? 'warn' : 'ok'}" data-act="rec" data-id="${esc(r.id)}">${recFlag(r) ? '!' : '✓'} งวด ${p} · ตรวจ ${thDate(r.date)} · ${money(recTotal(r))} บาท</button>`).join('')
+      : `<span class="pchip warn">… งวด ${p} ยังไม่บันทึก</span>`;
+  }).join('') : `<span class="pchip">${recs.length} บันทึกในปี ${S.f.year}</span>`;
+  const colCard = (k, cls = '') => `<div class="cg-it ${cls}"><small>${COL_N[k]}</small><b class="num">${money(sum[k])}</b></div>`;
   const rightCard = (r, i) => {
-    const R = st.byRight[r] || { amount: 0, cases: 0, fee: 0, byUnit: {} }, g = R_GRAD[i % R_GRAD.length];
-    const a1 = R.byUnit[us[0]] || 0, a2 = R.byUnit[us[1]] || 0, tot = a1 + a2 || 1;
-    return `<div class="frame stat unfold tilt glow-run glow-hover">${corners()}<span class="glare"></span>
-      <div class="s-head"><span class="s-ic" style="background:linear-gradient(160deg,${g[0]},${g[1]})">${icon('blossom')}</span><div><div class="s-lab">${esc(rl(r))}</div><div class="s-th">${int(R.cases)} ครั้ง · ค่าฟอกไต ${money(R.fee)}</div></div></div>
-      <div class="amt num" style="font-size:clamp(20px,2.2vw,26px)">${money(R.amount)}<small>บาท</small></div>
-      ${us.length >= 2 ? `<div class="splitbar"><i style="width:${a1 / tot * 100}%"></i><i style="width:${a2 / tot * 100}%"></i></div>
-      <div class="legend"><span>${esc(us[0])} ${money(a1)}</span><span>${esc(us[1])} ${money(a2)}</span></div>` : ''}</div>`;
+    const xs = byR[r] || [], s = colSum(xs), g = rGrad(r, rs), p1 = xs.filter(x => x.period == 1), p2 = xs.filter(x => x.period == 2);
+    const share = sum.total ? s.total / sum.total * 100 : 0;
+    return `<div class="frame stat unfold tilt glow-run glow-hover${xs.length ? '' : ' dim'}">${corners()}<span class="glare"></span>
+      <div class="s-head"><span class="s-ic" style="background:linear-gradient(160deg,${g[0]},${g[1]})">${icon('blossom')}</span><div><div class="s-lab">${esc(rl(r))}</div><div class="s-th">HD ${int(xs.length)} ครั้ง · ผู้ป่วย ${int(new Set(xs.map(x => x.hn)).size)} ราย</div></div></div>
+      <div class="amt num" style="font-size:clamp(20px,2.2vw,26px)">${money(s.total)}<small>บาท</small></div>
+      <div class="sub"><span>ค่าฟอกไต <b>${money(s.fee)}</b></span></div>
+      <div class="splitbar one"><i style="width:${share.toFixed(1)}%;background:linear-gradient(90deg,${g[0]},${g[1]})"></i></div>
+      <div class="legend"><span>${S.f.month ? `งวด 1: ${p1.length} ครั้ง · งวด 2: ${p2.length} ครั้ง` : `${share.toFixed(1)}% ของหน่วยงาน`}</span><span>${share.toFixed(0)}%</span></div></div>`;
   };
-  const latest = [...(S.data.records || [])].sort((a, b) => String(b.updatedAt || b.date).localeCompare(String(a.updatedAt || a.date))).slice(0, 5);
-  return `
-  <section class="frame hero glow-run slow reveal">${corners()}
-    <div>
-      <div class="k">MONEY OCR</div>
-      <div class="cn">冬 · 雪 · 樱</div>
-      <h1 class="rose-text">ระบบตรวจยอดเงิน<span class="nw">ไตเทียม</span></h1>
-      <p>ถ่ายภาพใบแจ้งรายละเอียดการฟอกเลือดทุกครึ่งเดือน ให้ AI อ่านรายชื่อผู้ป่วยทีละแถว รวมยอดแยกตามสิทธิ์และหน่วยงาน เทียบกับแถวยอดรวมท้ายเอกสาร เก็บภาพเป็นหลักฐานและข้อมูลลง Google Sheet สรุปยอดรายเดือนเพื่อทำบันทึกข้อความเบิกจ่ายกับพัสดุ</p>
-      <div class="unit-btns">${us.map((u, i) => `<a class="unit-btn ${i % 2 ? 'u2' : ''}" href="#capture" data-act="cap-unit" data-u="${esc(u)}"><span class="u-ic">${icon('camera')}</span><span><b>${esc(u)}</b><small>แตะเพื่อบันทึกวันและเพิ่มรูป</small></span></a>`).join('')}</div>
-    </div>
-    <div class="moon">${moonArt()}</div>
-  </section>
-
-  <div class="sec-title reveal"><span class="tag">SUMMARY</span><h3>สรุปยอด ${monthTitle()}</h3><span class="line"></span></div>
-  <section class="stat-grid top">
-    <div class="frame stat grand unfold tilt glow-run">${corners()}<span class="glare"></span><span class="cn-bg">财</span>
-      <div class="s-head"><span class="s-ic">${icon('coins')}</span><div><div class="s-lab">ยอดรวมทุกหน่วยงาน</div><div class="s-en">Grand total</div></div></div>
-      <div class="amt num">${money(st.amount)}<small>บาท</small></div>
-      <div class="sub"><span><b>${int(st.cases)}</b> ครั้ง</span><span>ค่าฟอกไตตามเอกสาร <b>${money(st.fee)}</b></span><span><b>${st.n}</b> บันทึก</span></div>
-      <div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(bahtText(st.amount))}</div>
-    </div>
-    ${us.map(unitCard).join('')}
-  </section>
-
-  <div class="sec-title reveal"><span class="tag">BY RIGHTS</span><h3>รวมแต่ละสิทธิ์การรักษา</h3><span class="line"></span></div>
-  <section class="stat-grid rights">${rs.map(rightCard).join('')}</section>
-
-  <div class="sec-title reveal"><span class="tag">LATEST</span><h3>บันทึกล่าสุด</h3><span class="line"></span><a class="btn btn-line btn-sm" href="#history">${icon('table')}ดูทั้งหมด</a></div>
-  <div class="frame panel unfold">${corners()}${latest.length ? recTable(latest, false) : '<div class="empty">ยังไม่มีข้อมูล — แตะปุ่มหน่วยงานด้านบนเพื่อเริ่มบันทึก</div>'}</div>`;
+  const head = `<section class="page-head reveal"><div class="kicker">UNIT DASHBOARD · ${ui + 1}</div><h2 class="rose-text">${esc(u)}</h2><p>${monthTitle()} · HD ${int(rows.length)} ครั้ง · ยอดรวม ${money(sum.total)} บาท</p>${divider()}</section>
+    <div class="u-tools">${filterBar()}<div class="btn-row no-print" style="margin:0"><button class="btn btn-rose" data-act="cap-unit" data-u="${esc(u)}">${icon('camera')}ถ่ายภาพ / บันทึก</button><a class="btn btn-line" href="#summary">${icon('doc')}สรุปรายเดือน</a></div></div>
+    <div class="rec-chips"><span>บันทึก${S.f.month ? 'เดือนนี้' : ''}:</span>${recChips}</div>`;
+  const top = `<section class="stat-grid top">
+    <div class="frame stat grand unfold tilt glow-run ${ui % 2 ? 'u2' : ''}">${corners()}<span class="glare"></span><span class="cn-bg">透</span>
+      <div class="s-head"><span class="s-ic">${icon('users')}</span><div><div class="s-lab">ยอด HD รวมทุกสิทธิ์</div><div class="s-en">Total sessions</div></div></div>
+      <div class="amt num">${int(rows.length)}<small>ครั้ง</small></div>
+      <div class="sub"><span>ผู้ป่วย <b>${int(pts)}</b> ราย (นับตาม HN)</span>${S.f.month ? `<span>งวด 1 <b>${int(perN(1))}</b></span><span>งวด 2 <b>${int(perN(2))}</b></span>` : ''}</div></div>
+    <div class="frame stat grand unfold tilt glow-run ${ui % 2 ? 'u2' : ''}">${corners()}<span class="glare"></span><span class="cn-bg">财</span>
+      <div class="s-head"><span class="s-ic">${icon('coins')}</span><div><div class="s-lab">ยอดเงินรวมทุกสิทธิ์</div><div class="s-en">Total amount</div></div></div>
+      <div class="amt num">${money(sum.total)}<small>บาท</small></div>
+      <div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(bahtText(sum.total))}</div></div>
+    <div class="frame stat unfold tilt glow-run ${ui % 2 ? 'u2' : ''}">${corners()}<span class="glare"></span>
+      <div class="s-head"><span class="s-ic">${icon('doc')}</span><div><div class="s-lab">ค่าฟอกไตตามเอกสาร</div><div class="s-en">Dialysis fee</div></div></div>
+      <div class="amt num">${money(sum.fee)}<small>บาท</small></div>
+      <div class="sub"><span>เฉลี่ย <b>${money(rows.length ? sum.fee / rows.length : 0)}</b> บาท/ครั้ง</span></div></div>
+  </section>`;
+  const cols = `<div class="sec-title reveal"><span class="tag">BY COLUMN</span><h3>จำนวนเงินแยกตามกลุ่มคอลัมน์</h3><span class="line"></span></div>
+    <section class="colgrp">
+      <div class="frame cg unfold">${corners()}<h4>${icon('doc')}ค่าบริการตามเอกสาร</h4><div class="cg-items">${['fee', 'drug', 'other', 'filter'].map(k => colCard(k)).join('')}</div><div class="cg-sub"><span>รวมค่าบริการ 4 คอลัมน์</span><b class="num">${money(charge)}</b></div></div>
+      <div class="frame cg unfold">${corners()}<h4>${icon('hosp')}ไตเทียมได้รับ</h4><div class="cg-items">${['recvFee', 'recvInj'].map(k => colCard(k)).join('')}</div><div class="cg-sub"><span>รวม = ยอดรวม</span><b class="num">${money(r2(sum.recvFee + sum.recvInj))}</b></div></div>
+      <div class="frame cg total unfold glow-run">${corners()}<small>ยอดรวม (ยอดเบิกจ่าย)</small><b class="num">${money(sum.total)}</b><span>บาท · HD ${int(rows.length)} ครั้ง</span></div>
+    </section>`;
+  const rights = `<div class="sec-title reveal"><span class="tag">BY RIGHTS</span><h3>สถิติแยกตามสิทธิ์</h3><span class="line"></span></div>
+    <section class="stat-grid rights">${rs.map(rightCard).join('')}</section>`;
+  let list;
+  if (!S.f.month) {
+    const ms = TH_M.map((m, i) => { const xs = rows.filter(x => x.month == i + 1); return { m, i, xs }; });
+    list = `<div class="tbl-wrap"><table class="dt" style="min-width:${360 + rs.length * 120}px"><thead><tr><th>เดือน</th>${rs.map(r => `<th class="r">${esc(r)}</th>`).join('')}<th class="r">HD (ครั้ง)</th><th class="r">ยอดรวม (บาท)</th></tr></thead>
+      <tbody>${ms.map(({ m, i, xs }) => `<tr data-act="pick-month" data-m="${i + 1}"><td>${m}</td>${rs.map(r => { const ys = xs.filter(x => x.right === r); return `<td class="r num">${ys.length ? `${money(colSum(ys).total)}<br><small style="color:var(--muted)">${ys.length} ครั้ง</small>` : '–'}</td>`; }).join('')}<td class="r num">${int(xs.length)}</td><td class="r num"><b>${money(colSum(xs).total)}</b></td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>รวมทั้งปี</td>${rs.map(r => `<td class="r num">${money(colSum(byR[r] || []).total)}</td>`).join('')}<td class="r num">${int(rows.length)}</td><td class="r num">${money(sum.total)}</td></tr></tfoot></table></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:10px 2px 0">แตะเดือนเพื่อดูรายการผู้ป่วยแยกตามสิทธิ์</p>`;
+  } else {
+    const q = (S.uq || '').trim().toLowerCase();
+    const groups = rs.filter(r => (byR[r] || []).length).map(r => {
+      let xs = [...byR[r]].sort((a, b) => String(a.date).localeCompare(String(b.date)) || a.period - b.period || num(a.seq) - num(b.seq));
+      if (q) xs = xs.filter(x => (x.hn + ' ' + x.name).toLowerCase().includes(q));
+      if (!xs.length) return '';
+      const s = colSum(xs), g = rGrad(r, rs);
+      return `<div class="rgrp">
+        <div class="rgrp-h"><span class="rd" style="background:linear-gradient(160deg,${g[0]},${g[1]})"></span><b>${esc(rl(r))}</b><span class="rg-m">HD ${int(xs.length)} ครั้ง · ผู้ป่วย ${int(new Set(xs.map(x => x.hn)).size)} ราย</span><span class="sp"></span><span class="rg-m">ค่าฟอกไต ${money(s.fee)}</span><span class="rg-t num">${money(s.total)} บาท</span></div>
+        <div class="rt-wrap m-hide"><table class="rt"><thead><tr><th>ลำดับ</th><th>ว/ด/ป HD</th><th>HN</th><th>ชื่อ-สกุล</th>${CK.map(k => `<th class="r">${COL_H[k]}</th>`).join('')}<th>งวด</th></tr></thead>
+          <tbody>${xs.map(x => `<tr data-act="rec" data-id="${esc(x.rid)}" title="แตะเพื่อดูบันทึกและภาพหลักฐาน"><td>${x.seq === '' ? '–' : x.seq}</td><td>${thShort(x.date) || '–'}</td><td>${esc(x.hn)}</td><td>${esc(x.name)}</td>${CK.map(k => `<td class="r num">${mz(x[k])}</td>`).join('')}<td>${x.period}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><td colspan="4">รวม${esc(rl(r))} ${int(xs.length)} ครั้ง</td>${CK.map(k => `<td class="r num">${money(s[k])}</td>`).join('')}<td></td></tr></tfoot></table></div>
+        <div class="rcards">${xs.map(x => `<div class="rc" data-act="rec" data-id="${esc(x.rid)}"><div class="a"><span><b>#${x.seq === '' ? '–' : x.seq}</b> · ${thShort(x.date) || '–'} · HN ${esc(x.hn)}</span><span>งวด ${x.period}</span></div><div class="n">${esc(x.name)}</div>
+          <div class="v"><span>ค่าฟอกไต ${money(x.fee)}${num(x.drug) ? ' · ยา ' + money(x.drug) : ''}${num(x.other) ? ' · อื่น ๆ ' + money(x.other) : ''}${num(x.filter) ? ' · ตัวกรอง ' + money(x.filter) : ''} · ได้รับ ${money(x.recvFee)}${num(x.recvInj) ? ' + ' + money(x.recvInj) : ''}</span><b>${money(x.total)}</b></div></div>`).join('')}
+          <div class="rc-sum"><span>รวม ${int(xs.length)} ครั้ง</span><span>${money(s.total)} บาท</span></div></div>
+      </div>`;
+    }).join('');
+    list = `<div class="toolbar no-print"><label class="search">${icon('search')}<input id="uq" type="search" placeholder="ค้นหา HN หรือชื่อ-สกุล…" value="${esc(S.uq || '')}"></label></div>
+      ${groups || `<div class="empty">${rows.length ? 'ไม่พบรายการที่ค้นหา' : `ยังไม่มีรายการของ${esc(u)} ใน${monthTitle()} — กด "ถ่ายภาพ / บันทึก" เพื่อเริ่ม`}</div>`}
+      ${rows.length && !q ? `<div class="grand-bar"><span>รวมทุกสิทธิ์ · HD ${int(rows.length)} ครั้ง</span>${CK.map(k => `<span><small>${COL_N[k]}</small><b class="num">${money(sum[k])}</b></span>`).join('')}</div>` : ''}`;
+  }
+  return head + top + cols + rights + `<div class="sec-title reveal"><span class="tag">PATIENTS</span><h3>${S.f.month ? 'รายการผู้ป่วยแยกตามสิทธิ์' : 'ยอดรายเดือนแยกตามสิทธิ์'}</h3><span class="line"></span></div>
+    <div class="frame panel unfold">${corners()}${list}</div>`;
 }
 
-/* ---------------- moon art ---------------- */
-function moonArt() {
-  const petals = Array.from({ length: 9 }, (_, i) => `<use href="#blossom" class="fall" width="${8 + (i % 3) * 3}" height="${8 + (i % 3) * 3}" x="${60 + (i * 23) % 170}" y="${30 + (i * 13) % 40}" style="--d:${6 + (i % 4)}s;--dl:${-i * .9}s;--dx:${(i % 2 ? 1 : -1) * (20 + i * 4)}px;transform-box:fill-box"/>`).join('');
-  return `<svg viewBox="0 0 300 300" role="img" aria-label="ภาพประตูวงพระจันทร์ หิมะและดอกซากุระ">
-    <defs>
-      <clipPath id="mc"><circle cx="150" cy="150" r="126"/></clipPath>
-      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c4d3"/><stop offset=".55" stop-color="#fde9ef"/><stop offset="1" stop-color="#fff8fa"/></linearGradient>
-      <radialGradient id="moonG"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    </defs>
-    <g clip-path="url(#mc)">
-      <rect width="300" height="300" fill="url(#skyG)"/>
-      <circle cx="205" cy="92" r="46" fill="url(#moonG)" opacity=".9"/><circle cx="205" cy="92" r="22" fill="#fff"/>
-      <path fill="#e8c2d0" d="M20 200c30-18 44-48 70-46s34 30 56 26 34-46 62-46 38 34 58 40 30-6 40-8v134H20z"/>
-      <path fill="#d7a5b9" d="M20 228c40-8 56-34 86-32s42 26 72 24 46-30 76-26 30 16 46 20v86H20z"/>
-      <g fill="#b98aa0" transform="translate(96 150)">
-        <path d="M-2 40h4V8h-4z"/><path d="M-16 12c8 1 24 1 32 0l-4-6h-24z"/><path d="M-13 2c6 1 20 1 26 0l-4-6h-18z"/><path d="M-10-7c5 1 15 1 20 0l-4-6h-12z"/><path d="M-1-19h2v6h-2z"/>
-        <path d="M-12 12v8h24v-8M-10 2v6h20V2M-8-7v5h16v-5" fill="#c99bb0"/>
-      </g>
-      <path fill="#fff" d="M20 256c50-14 110-18 160-10s70 10 120 2v52H20z"/>
-      <g fill="#fff" opacity=".9"><circle cx="70" cy="70" r="1.6"/><circle cx="120" cy="110" r="1.2"/><circle cx="250" cy="150" r="1.4"/><circle cx="180" cy="200" r="1.2"/><circle cx="60" cy="160" r="1.3"/><circle cx="230" cy="60" r="1.1"/></g>
-      ${petals}
-    </g>
-    <circle cx="150" cy="150" r="131" fill="none" stroke="url(#rg)" stroke-width="5"/>
-    <circle cx="150" cy="150" r="124" fill="none" stroke="url(#rg)" stroke-width="1.2" stroke-dasharray="2 5"/>
-    <g class="branch">
-      <path d="M-12 40C30 44 70 62 104 92s58 38 92 40" fill="none" stroke="#5b3446" stroke-width="7" stroke-linecap="round"/>
-      <path d="M58 60c10-18 26-28 44-30M118 102c4 18 0 34-10 46M150 122c18-6 30-18 36-34" fill="none" stroke="#5b3446" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M-10 35C34 39 72 56 104 86M60 56c10-16 24-26 42-28M150 118c16-5 28-16 34-31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
-      <use href="#blossom" x="26" y="30" width="22" height="22"/><use href="#blossom" x="62" y="44" width="18" height="18"/>
-      <use href="#blossom" x="90" y="22" width="20" height="20"/><use href="#blossom" x="96" y="74" width="24" height="24"/>
-      <use href="#blossom" x="128" y="96" width="18" height="18"/><use href="#blossom" x="104" y="136" width="20" height="20"/>
-      <use href="#blossom" x="166" y="110" width="22" height="22"/><use href="#blossom" x="178" y="78" width="16" height="16"/>
-      <use href="#blossom" x="196" y="124" width="14" height="14"/>
-      <g fill="#f19ab4"><circle cx="48" cy="58" r="3"/><circle cx="140" cy="88" r="2.6"/><circle cx="188" cy="102" r="2.4"/></g>
-    </g>
-    <g transform="translate(232 232) rotate(-8)"><rect x="-20" y="-20" width="40" height="40" rx="6" fill="#a8213f"/><rect x="-16" y="-16" width="32" height="32" rx="4" fill="none" stroke="#ffe7ee" stroke-width="1.2"/>
-      <text x="0" y="9" text-anchor="middle" font-family="Ma Shan Zheng, KaiTi, serif" font-size="26" fill="#ffeef2">财</text></g>
-  </svg>`;
-}
 /* ---------------- views: capture ---------------- */
 function newCap(unit) {
   const d = new Date(), day = d.getDate();
@@ -1481,7 +1620,7 @@ async function saveCap() {
     S._saving = ''; S.cap = null;
     toast(`บันทึก ${rec.unit} ${periodLabel(rec.period)} ยอด ${money(recTotal(rec))} บาท แล้ว`);
     S.f.month = rec.month; S.f.year = rec.year; S.hist.tab = 'rec';
-    location.hash = '#history';
+    location.hash = '#unit/' + Math.max(0, units().indexOf(rec.unit));
   } catch (e) { S._saving = ''; renderCap(); toast('บันทึกไม่สำเร็จ: ' + e.message, true); }
 }
 
@@ -1679,7 +1818,19 @@ document.addEventListener('click', async e => {
     case 'toggle-nav': document.body.classList.toggle('nav-open'); break;
     case 'sync': $('#syncBtn').classList.add('spinning'); await Store.load(); $('#syncBtn').classList.remove('spinning'); render(); toast(S.mode === 'live' ? 'ดึงข้อมูลล่าสุดแล้ว' : 'ยังเชื่อมต่อ Apps Script ไม่ได้ — ใช้โหมดตัวอย่าง', S.mode !== 'live'); break;
     case 'go-capture': e.preventDefault(); if (!S.cap || S.cap.id) S.cap = null; location.hash = '#capture'; break;
-    case 'cap-unit': e.preventDefault(); S.cap = newCap(t.dataset.u); location.hash = '#capture'; if (route() === 'capture') render(); break;
+    case 'go-unit': location.hash = '#unit/' + t.dataset.i; break;
+    case 'cap-unit': {
+      e.preventDefault(); document.body.classList.remove('nav-open');
+      const u = t.dataset.u, c = S.cap, dirty = c && (c.id || c.imgs.length || c.extra.length);
+      if (dirty && (c.id || (c.unit && c.unit !== u))) {
+        const msg = c.id ? `<p>กำลังแก้ไขบันทึกของ ${esc(c.unit)} อยู่ ต้องการออกจากการแก้ไขแล้วเริ่มบันทึกใหม่ของ ${esc(u)} หรือไม่</p>` : `<p>มีรูปหรือรายการของ ${esc(c.unit)} ที่ยังไม่บันทึก ต้องการล้างแล้วเริ่มบันทึกของ ${esc(u)} หรือไม่</p>`;
+        if (!(await confirmBox('เปลี่ยนหน่วยงาน?', msg, 'เริ่มใหม่', true))) break;
+        S.cap = newCap(u);
+      } else if (dirty) c.unit = u;
+      else S.cap = newCap(u);
+      if (route() === 'capture') { render(); window.scrollTo(0, 0); } else location.hash = '#capture';
+      break;
+    }
     case 'pick-unit': S.cap.unit = t.dataset.u; renderCap(); break;
     case 'cam': $('#fileCam').click(); break;
     case 'lib': $('#fileLib').click(); break;
@@ -1704,7 +1855,7 @@ document.addEventListener('click', async e => {
     }
     case 'cap-save': saveCap(); break;
     case 'cap-reset': if (await confirmBox('ล้างฟอร์ม?', '<p>รูปและตัวเลขที่ยังไม่บันทึกจะหายไป</p>', 'ล้าง', true)) { S.cap = newCap(S.cap.unit); renderCap(); } break;
-    case 'cap-cancel': S.cap = null; location.hash = '#history'; break;
+    case 'cap-cancel': { const u = S.cap && S.cap.unit; S.cap = null; location.hash = u && units().includes(u) ? '#unit/' + units().indexOf(u) : '#history'; break; }
     case 'rec': openRecord(t.dataset.id); break;
     case 'htab': S.hist.tab = t.dataset.k; S.hist.page = 1; S.hist.sort = 'date'; S.hist.dir = -1; S._quiet = true; render(); break;
     case 'sort': { const k = t.dataset.k; if (S.hist.sort === k) S.hist.dir *= -1; else { S.hist.sort = k; S.hist.dir = ['hn', 'name', 'unit', 'right'].includes(k) ? 1 : -1; } S._quiet = true; render(); break; }
@@ -1730,6 +1881,8 @@ document.addEventListener('input', e => {
     const k = el.dataset.cf; S.cap[k] = ['month', 'year', 'period'].includes(k) ? Number(el.value) : el.value;
     if (k === 'note') return;
     renderCap();
+  } else if (el.id === 'uq') {
+    clearTimeout(S._uq); S._uq = setTimeout(() => { S.uq = el.value; S._quiet = true; const y = scrollY; render(); window.scrollTo(0, y); const n = $('#uq'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 300);
   } else if (el.id === 'hq') {
     clearTimeout(S._hq); S._hq = setTimeout(() => { S.hist.q = el.value; S.hist.page = 1; S._quiet = true; render(); const n = $('#hq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 300);
   }
@@ -1738,6 +1891,8 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'fMonth') { S.f.month = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'fYear') { S.f.year = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
+  else if (el.id === 'pMonth') { S.f.month = Number(el.value); S._quiet = true; render(); }
+  else if (el.id === 'pYear') { S.f.year = Number(el.value); S._quiet = true; render(); }
   else if (el.id === 'hu') { S.hist.unit = el.value; S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'hs') { S.hist.size = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'fileCam' || el.id === 'fileLib') { addFiles(el.files); el.value = ''; }
@@ -1747,7 +1902,7 @@ document.addEventListener('change', e => {
 document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.add('over'); } });
 document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) d.classList.remove('over'); });
 document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.remove('over'); addFiles(e.dataTransfer.files); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-act=go-unit]')) { e.preventDefault(); location.hash = '#unit/' + e.target.dataset.i; return; } if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
 $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
 window.addEventListener('hashchange', () => { document.body.classList.remove('nav-open'); render(); window.scrollTo(0, 0); });
 
