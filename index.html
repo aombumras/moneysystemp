@@ -1,782 +1,1817 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Smart Hemo Audit 5/1 & 5/2 | หน่วยไตเทียม สถาบันบำราศนราดูร</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <script src="[https://cdn.jsdelivr.net/npm/sweetalert2@11](https://cdn.jsdelivr.net/npm/sweetalert2@11)"></script>
-  <link href="[https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap)" rel="stylesheet" />
-  <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css)" />
-  <style>
-    body {
-      font-family: 'Sarabun', sans-serif;
-      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 50%, #e0f2fe 100%);
-      min-height: 100vh;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(16, 185, 129, 0.2);
-      box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.08);
-    }
-    .mint-gradient {
-      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-    }
-    .navy-gradient {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6d7e1">
+<title>Money OCR · ระบบตรวจยอดเงินไตเทียม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Ma+Shan+Zheng&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#4a1f31; --ink-2:#6e3b50; --muted:#9a7584; --muted-2:#b99aa7;
+  --rose:#d6557c; --rose-d:#b23a62; --rose-l:#f4a3bb; --rose-xl:#ffd6e2; --blush:#fde7ee;
+  --crimson:#a8213f; --gold:#c9a065; --gold-l:#ecd3a6; --jade:#3fae8f; --amber:#e0973a;
+  --card:rgba(255,255,255,.68); --card-2:rgba(255,255,255,.84);
+  --line:rgba(214,85,124,.26); --line-2:rgba(214,85,124,.14);
+  --side:276px; --top:64px;
+  --f-th:'Sarabun','Leelawadee UI',Tahoma,sans-serif;
+  --f-brush:'Charm','Sarabun',serif;
+  --f-deco:'Cormorant Garamond','Charm',serif;
+  --f-cn:'Ma Shan Zheng','KaiTi','STKaiti',serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sh:0 18px 40px -22px rgba(150,60,95,.45);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-th);color:var(--ink);font-size:15.5px;line-height:1.6;min-height:100vh;
+  background:
+    radial-gradient(circle at 86% 7%,rgba(255,255,255,.95) 0,rgba(255,255,255,.65) 4.5%,rgba(255,240,245,0) 16%),
+    radial-gradient(900px 600px at 0% 0%,rgba(244,163,187,.35),transparent 60%),
+    radial-gradient(800px 600px at 100% 100%,rgba(220,170,200,.35),transparent 60%),
+    linear-gradient(180deg,#f5d5e0 0%,#fae6ed 32%,#fff5f8 68%,#f8e8ef 100%);
+  background-attachment:fixed}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:rgba(214,85,124,.22)}
+.hidden{display:none!important}
+
+/* ---------- background art ---------- */
+#sky{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
+.mountains{position:fixed;left:0;right:0;bottom:0;height:34vh;min-height:190px;pointer-events:none;z-index:0;opacity:.9}
+.mountains svg{width:100%;height:100%;display:block}
+
+/* ---------- icons ---------- */
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+.ico .fill{fill:currentColor;stroke:none}
+.ico .spin,.ico .pulse,.ico .twinkle,.ico .sway{transform-box:fill-box;transform-origin:center}
+.ico .spin{animation:spin 10s linear infinite}
+.ico .bounce{animation:bounceY 1.8s var(--ease) infinite}
+.ico .pulse{animation:pulseRing 2.2s ease-out infinite}
+.ico .twinkle{animation:twinkle 2.6s ease-in-out infinite}
+.ico .sway{transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
+.ico .draw{stroke-dasharray:1;animation:drawLoop 3.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounceY{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(1.8px)}}
+@keyframes pulseRing{0%{transform:scale(.55);opacity:1}80%,100%{transform:scale(1.25);opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.75) rotate(0);opacity:.7}50%{transform:scale(1.12) rotate(36deg);opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes drawLoop{0%{stroke-dashoffset:1}35%,100%{stroke-dashoffset:0}}
+
+/* ---------- ornaments ---------- */
+.corner{position:absolute;width:var(--cs,72px);height:var(--cs,72px);pointer-events:none;z-index:2}
+.corner.tl{left:-5px;top:-5px}.corner.tr{right:-5px;top:-5px;transform:scaleX(-1)}
+.corner.bl{left:-5px;bottom:-5px;transform:scaleY(-1)}.corner.br{right:-5px;bottom:-5px;transform:scale(-1,-1)}
+.orn-line path{stroke-dasharray:1;animation:ornDraw 2.2s var(--ease) both}
+@keyframes ornDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px auto 0;max-width:520px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.divider svg{width:min(240px,60vw);height:auto;flex:none}
+.seal{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:9px;background:radial-gradient(circle at 35% 30%,#c93a5a,#9d1d3a 70%);color:#ffeef2;
+  font-family:var(--f-cn);font-size:30px;line-height:1;box-shadow:inset 0 0 0 2px rgba(255,238,242,.65),inset 0 0 0 4px #a8213f,0 6px 14px -6px rgba(168,33,63,.6);transform:rotate(-6deg)}
+
+/* ---------- frames ---------- */
+.frame{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);
+  backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.45),inset 0 0 0 6px rgba(214,85,124,.10),var(--sh)}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.glow-run{--c1:#ff8fb3;--c2:#f3c97a}
+.glow-run::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--ang),transparent 0deg 40deg,var(--c1) 80deg,transparent 112deg 220deg,var(--c2) 262deg,transparent 292deg 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  filter:drop-shadow(0 0 4px var(--c1));animation:runAng 7s linear infinite}
+.glow-run.slow::before{animation-duration:11s}
+.glow-hover::before{opacity:0;transition:opacity .45s}
+.glow-hover:hover::before,.glow-hover:focus-within::before{opacity:1}
+@keyframes runAng{to{--ang:360deg}}
+.unfold{opacity:0;scale:.95 .2;transform-origin:50% 0;transition:opacity .55s ease,scale .9s cubic-bezier(.2,.9,.25,1.12);transition-delay:var(--ud,0s)}
+.unfold.in{opacity:1;scale:1 1}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .28s ease-out}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;transition:opacity .35s;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.55),rgba(255,255,255,0) 52%)}
+.tilt:hover .glare{opacity:1}
+.reveal{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- text ---------- */
+.rose-text{background:linear-gradient(100deg,#b23a62 0%,#e0708f 25%,#c98a6a 45%,#e86b93 62%,#a8213f 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 8s ease-in-out infinite}
+@keyframes shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.deco{font-family:var(--f-deco);letter-spacing:.3em;text-transform:uppercase;font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- layout ---------- */
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);z-index:60;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(255,247,250,.9),rgba(253,234,241,.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-right:1px solid var(--line);box-shadow:10px 0 34px -20px rgba(150,60,95,.5);transition:transform .45s var(--ease)}
+.side-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.brand{position:relative;margin:16px 14px 8px;padding:18px 12px 14px;text-align:center;--cs:48px}
+.brand .seal{margin-bottom:6px}
+.brand .b-kicker{font-family:var(--f-deco);font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--rose-d);line-height:1.1}
+.brand .b-title{font-family:var(--f-brush);font-weight:700;font-size:20px;line-height:1.35;margin-top:2px}
+.brand .b-sub{font-size:12.5px;color:var(--muted)}
+.nav-label{font-family:var(--f-deco);font-size:11px;letter-spacing:.3em;color:var(--gold);margin:14px 26px 6px;font-weight:700}
+.nav-item{display:flex;align-items:center;gap:12px;padding:8px 12px;margin:3px 12px;border-radius:14px;color:var(--ink-2);text-decoration:none;position:relative;overflow:hidden;cursor:pointer;border:0;background:none;width:calc(100% - 24px);text-align:left;transition:background .3s,color .3s}
+.nav-item::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);transition:left .6s var(--ease)}
+.nav-item:hover::after{left:120%}
+.nav-item:hover{background:rgba(214,85,124,.07)}
+.nav-ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:none;color:var(--rose-d);
+  background:radial-gradient(circle at 32% 28%,#fff,#fde3eb 72%);transition:box-shadow .3s}
+.nav-ico .ico{width:21px;height:21px}
+.nav-item .lbl{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.nav-item .lbl b{font-weight:600;font-size:15px}
+.nav-item .lbl small{font-family:var(--f-deco);font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:600;text-transform:uppercase}
+.nav-item.active{background:linear-gradient(90deg,rgba(214,85,124,.16),rgba(214,85,124,.02));color:var(--ink)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:linear-gradient(var(--rose-l),var(--rose))}
+.nav-item.active .nav-ico{border-color:var(--rose);box-shadow:0 0 0 3px rgba(214,85,124,.12),0 0 16px rgba(214,85,124,.3)}
+.side-foot{padding:12px 14px 16px;border-top:1px solid var(--line-2)}
+.conn{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:0 4px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted-2);flex:none}
+.dot.ok{background:var(--jade);box-shadow:0 0 0 3px rgba(63,174,143,.18)}
+.dot.bad{background:var(--rose);box-shadow:0 0 0 3px rgba(214,85,124,.18)}
+.dot.demo{background:var(--amber);box-shadow:0 0 0 3px rgba(224,151,58,.2)}
+.dot.busy{background:var(--amber);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.35}}
+.topbar{position:sticky;top:0;z-index:50;height:var(--top);margin-left:var(--side);display:flex;align-items:center;gap:10px;padding:0 20px;
+  background:rgba(255,246,249,.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line-2)}
+.tb-title{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1 1 auto}
+.tb-title small{font-family:var(--f-deco);font-size:11px;letter-spacing:.26em;color:var(--rose);font-weight:700;text-transform:uppercase}
+.tb-title b{font-family:var(--f-brush);font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filter-pill{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.75);box-shadow:0 6px 16px -10px rgba(150,60,95,.5)}
+.filter-pill select{border:0;outline:0;background:transparent;font-weight:600;color:var(--ink);padding:5px 6px;border-radius:999px;cursor:pointer}
+.filter-pill select:focus{background:var(--blush)}
+.filter-pill .ico{width:18px;height:18px;color:var(--rose);margin-left:6px}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--rose-d);cursor:pointer;transition:all .25s;flex:none}
+.icon-btn:hover{background:#fff;border-color:var(--rose);transform:translateY(-1px)}
+.icon-btn.spinning .ico{animation:spin 1s linear infinite}
+#menuBtn{display:none}
+.main{margin-left:var(--side);position:relative;z-index:2;padding:24px clamp(12px,3vw,34px) 100px;max-width:calc(1360px + var(--side))}
+.scrim{position:fixed;inset:0;background:rgba(74,31,49,.28);backdrop-filter:blur(2px);z-index:55;opacity:0;pointer-events:none;transition:opacity .35s}
+@media (max-width:1023px){
+  .sidebar{transform:translateX(-105%)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  .topbar,.main{margin-left:0}
+  #menuBtn{display:grid}
+}
+@media (max-width:560px){
+  .topbar{padding:0 10px;gap:6px}
+  .tb-title small{display:none}
+  .tb-title b{font-size:17px}
+  .filter-pill .ico{display:none}
+  .filter-pill select{padding:5px 2px;font-size:14px}
+}
+
+/* ---------- page head ---------- */
+.page-head{text-align:center;margin:4px 0 20px}
+.page-head .kicker{font-family:var(--f-deco);letter-spacing:.4em;color:var(--rose);font-size:13px;font-weight:700}
+.page-head h2{font-family:var(--f-brush);font-weight:700;font-size:clamp(28px,3.6vw,40px);margin:0;line-height:1.3}
+.page-head p{color:var(--muted);margin:4px 0 0}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;padding:26px clamp(18px,3vw,40px);margin-bottom:22px;--cs:84px;overflow:hidden}
+.hero .k{font-family:var(--f-deco);letter-spacing:.42em;color:var(--rose);font-size:14px;font-weight:700}
+.hero h1{font-family:var(--f-brush);font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.2;margin:4px 0 6px}
+.hero p{color:var(--ink-2);margin:0 0 16px;max-width:560px}
+.hero .cn{font-family:var(--f-cn);color:var(--crimson);opacity:.85;font-size:22px;letter-spacing:.2em}
+.unit-btns{display:flex;flex-wrap:wrap;gap:12px}
+.unit-btn{position:relative;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:18px;border:1px solid var(--line);cursor:pointer;text-decoration:none;color:var(--ink);
+  background:linear-gradient(180deg,#fff,#fff1f5);box-shadow:0 10px 22px -14px rgba(150,60,95,.6);transition:transform .25s,box-shadow .25s;min-width:210px;overflow:hidden}
+.unit-btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px rgba(150,60,95,.7)}
+.unit-btn .u-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#f6a0bb,#d6557c);box-shadow:0 6px 14px -6px rgba(214,85,124,.8)}
+.unit-btn .u-ic .ico{width:26px;height:26px}
+.unit-btn b{display:block;font-size:17px;line-height:1.2}
+.unit-btn small{color:var(--muted);font-size:12.5px}
+.unit-btn.u2 .u-ic{background:linear-gradient(160deg,#e9b98f,#c98a6a)}
+.moon{position:relative;justify-self:center;width:min(340px,100%);aspect-ratio:1}
+.moon svg{width:100%;height:100%;display:block;overflow:visible}
+.moon .branch{transform-origin:6% 10%;animation:branch 7s ease-in-out infinite}
+@keyframes branch{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.2deg)}}
+.moon .fall{animation:fall var(--d,7s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes fall{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(var(--dx,30px),260px) rotate(320deg);opacity:0}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero .moon{order:-1;width:min(240px,70vw)}.unit-btns{justify-content:center}.hero p{margin-left:auto;margin-right:auto}}
+
+/* ---------- stats ---------- */
+.stat-grid{display:grid;gap:16px;margin-bottom:16px}
+.stat-grid.top{grid-template-columns:1.1fr 1fr 1fr}
+.stat-grid.rights{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+@media (max-width:980px){.stat-grid.top{grid-template-columns:1fr 1fr}.stat-grid.top .grand{grid-column:1/-1}}
+@media (max-width:560px){.stat-grid.top{grid-template-columns:1fr}}
+.stat{padding:18px 18px 16px;--cs:46px;overflow:hidden}
+.stat .s-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.stat .s-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#f6a0bb,#d6557c);flex:none;box-shadow:0 6px 14px -6px rgba(214,85,124,.8)}
+.stat .s-ic .ico{width:24px;height:24px}
+.stat .s-lab{font-weight:700;font-size:16px;line-height:1.25}
+.stat .s-en{font-family:var(--f-deco);font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.stat .amt{font-family:var(--f-th);font-weight:800;font-size:clamp(24px,2.8vw,32px);line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat .amt small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:4px}
+.stat .sub{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13.5px;color:var(--ink-2)}
+.stat .sub b{color:var(--rose-d)}
+.stat.grand{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,226,236,.8))}
+.stat.grand .amt{font-size:clamp(30px,3.6vw,42px);background:linear-gradient(100deg,#a8213f,#d6557c 50%,#c98a6a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat.grand .cn-bg{position:absolute;right:-6px;bottom:-24px;font-family:var(--f-cn);font-size:130px;color:rgba(214,85,124,.08);line-height:1;pointer-events:none}
+.stat .u2 .s-ic,.stat.u2 .s-ic{background:linear-gradient(160deg,#e9b98f,#c98a6a)}
+.pchips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.7);color:var(--muted)}
+.pchip.ok{color:#22795f;border-color:rgba(63,174,143,.4);background:rgba(63,174,143,.1)}
+.pchip.warn{color:#a35d10;border-color:rgba(224,151,58,.45);background:rgba(224,151,58,.12)}
+.splitbar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:rgba(214,85,124,.1);margin-top:10px}
+.splitbar i{display:block;height:100%}
+.splitbar i:first-child{background:linear-gradient(90deg,#f6a0bb,#d6557c)}
+.splitbar i:last-child{background:linear-gradient(90deg,#ecc9a5,#c98a6a)}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.sec-title{display:flex;align-items:center;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.sec-title h3{margin:0;font-family:var(--f-brush);font-size:24px;font-weight:700}
+.sec-title .tag{font-family:var(--f-deco);letter-spacing:.24em;font-size:12px;font-weight:700;color:#fff;padding:4px 12px;border-radius:999px;background:linear-gradient(90deg,#e0708f,#c98a6a)}
+.sec-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);min-width:30px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:14px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:15px;line-height:1.2;position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s,background .3s;text-decoration:none;white-space:nowrap}
+.btn .ico{width:19px;height:19px}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-rose{color:#fff;background:linear-gradient(180deg,#f48fb1 0%,#e0668e 50%,#c9476f 100%);border-color:#f7b3c8;box-shadow:0 10px 22px -12px rgba(214,85,124,.9),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-rose::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-70%}100%{left:130%}}
+.btn-line{color:var(--rose-d);border-color:var(--line);background:rgba(255,255,255,.85)}
+.btn-line:hover{background:#fff;border-color:var(--rose)}
+.btn-gold{color:#fff;background:linear-gradient(180deg,#e9c592,#c98a6a);border-color:#f0d3b0;box-shadow:0 10px 22px -12px rgba(201,138,106,.9)}
+.btn-danger{color:#fff;background:linear-gradient(180deg,#e06a7f,#b23a52)}
+.btn-sm{padding:7px 12px;font-size:14px;border-radius:11px}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;display:inline-block}
+
+/* ---------- forms ---------- */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:13.5px;color:var(--ink-2);font-weight:600}
+.inp{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);outline:0;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(214,85,124,.15)}
+select.inp{appearance:auto}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.row3{grid-template-columns:1fr 1fr}.row3 .field:first-child{grid-column:1/-1}}
+.panel{padding:22px clamp(14px,2.4vw,26px) 20px;--cs:56px;margin-bottom:18px}
+.panel h3{margin:0 0 4px;font-family:var(--f-brush);font-size:23px;font-weight:700;display:flex;gap:10px;align-items:center}
+.panel h3 .ico{color:var(--rose)}
+.panel .hint{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- capture ---------- */
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 18px}
+.step{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line-2);font-size:14px;color:var(--muted)}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--rose-d);font-weight:700;font-size:13px}
+.step.on{color:var(--ink);border-color:var(--rose)}
+.step.on i{background:linear-gradient(160deg,#f6a0bb,#d6557c);color:#fff}
+.step.done i{background:var(--jade);color:#fff}
+.unit-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:6px}
+.unit-pick .unit-btn{min-width:0;padding:16px}
+.unit-pick .unit-btn.sel{border-color:var(--rose);box-shadow:0 0 0 3px rgba(214,85,124,.18),0 16px 30px -14px rgba(150,60,95,.7);background:linear-gradient(180deg,#fff,#ffe3ec)}
+.unit-pick .unit-btn.sel::after{content:'✓';position:absolute;right:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:700}
+.drop{border:2px dashed rgba(214,85,124,.35);border-radius:18px;padding:18px;text-align:center;background:rgba(255,255,255,.55);transition:all .25s}
+.drop.over{border-color:var(--rose);background:rgba(255,227,236,.7)}
+.drop .big{font-family:var(--f-brush);font-size:22px;font-weight:700}
+.drop .btn-row{justify-content:center;margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:14px}
+.thumb{position:relative;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line-2);aspect-ratio:3/4;box-shadow:0 8px 18px -12px rgba(150,60,95,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.thumb .t-no{position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:rgba(74,31,49,.75);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.thumb .t-del{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--crimson);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.thumb .t-del .ico{width:16px;height:16px}
+.thumb .t-st{position:absolute;left:6px;right:6px;bottom:6px;font-size:11.5px;font-weight:700;padding:3px 6px;border-radius:8px;text-align:center;background:rgba(255,255,255,.92);color:var(--muted)}
+.thumb .t-st.ok{color:#22795f}.thumb .t-st.run{color:var(--rose-d)}.thumb .t-st.warn{color:#a35d10}.thumb .t-st.bad{color:var(--crimson)}
+.thumb.scan::after{content:'';position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(180deg,transparent,rgba(214,85,124,.35),transparent);animation:scan 1.3s linear infinite}
+@keyframes scan{to{top:100%}}
+.progress{height:8px;border-radius:99px;background:rgba(214,85,124,.12);overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6a0bb,#d6557c,#c98a6a);transition:width .3s}
+.rv{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid var(--line-2);margin-bottom:12px}
+.rv img{width:100%;border-radius:12px;cursor:zoom-in;display:block;aspect-ratio:3/4;object-fit:cover}
+.rv h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lines{width:100%;border-collapse:separate;border-spacing:0 6px}
+.lines th{font-size:12.5px;color:var(--muted);text-align:left;font-weight:600;padding:0 6px}
+.lines td{padding:0 4px}
+.lines .inp{padding:8px 10px}
+.lines td.x{width:38px}
+.mini{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--crimson)}
+.mini .ico{width:16px;height:16px}
+.chk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:13.5px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.badge.ok{background:rgba(63,174,143,.14);color:#22795f}
+.badge.warn{background:rgba(224,151,58,.16);color:#a35d10}
+.badge.bad{background:rgba(214,85,124,.14);color:var(--crimson)}
+.badge.info{background:rgba(201,138,106,.16);color:#8a5b3f}
+.badge .ico{width:14px;height:14px}
+@media (max-width:640px){.rv{grid-template-columns:1fr}.rv img{max-height:240px;aspect-ratio:auto}}
+.sum-tbl{width:100%;border-collapse:collapse;font-size:15px}
+.sum-tbl th,.sum-tbl td{padding:9px 10px;border-bottom:1px solid var(--line-2);text-align:right}
+.sum-tbl th:first-child,.sum-tbl td:first-child{text-align:left}
+.sum-tbl thead th{font-size:13px;color:var(--muted);font-weight:600;background:rgba(253,231,238,.6)}
+.sum-tbl tfoot td{font-weight:800;color:var(--rose-d);border-bottom:0;border-top:2px solid var(--rose-l)}
+.baht-txt{margin-top:8px;padding:10px 14px;border-radius:12px;background:rgba(253,231,238,.7);font-weight:600;color:var(--ink-2)}
+.warns{display:grid;gap:8px;margin:12px 0}
+.warn-box{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:12px;font-size:14px;background:rgba(224,151,58,.12);border:1px solid rgba(224,151,58,.35);color:#7a4709}
+.warn-box.bad{background:rgba(214,85,124,.1);border-color:rgba(214,85,124,.35);color:var(--crimson)}
+.warn-box .ico{width:20px;height:20px;margin-top:1px}
+
+/* ---------- table ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.85);flex:1 1 220px}
+.search input{border:0;outline:0;background:none;flex:1;min-width:0}
+.search .ico{color:var(--rose)}
+.tbl-wrap{overflow:auto;border-radius:14px;border:1px solid var(--line-2);background:rgba(255,255,255,.75)}
+table.dt{border-collapse:collapse;width:100%;min-width:880px;font-size:14.5px}
+table.dt th,table.dt td{padding:10px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap;text-align:left}
+table.dt thead th{position:sticky;top:0;background:#fdeaf0;color:var(--ink-2);font-weight:700;font-size:13.5px;cursor:pointer;user-select:none;z-index:1}
+table.dt thead th.r,table.dt td.r{text-align:right}
+table.dt thead th .srt{opacity:.35;margin-left:4px}
+table.dt thead th.on .srt{opacity:1;color:var(--rose)}
+table.dt tbody tr{transition:background .2s;cursor:pointer}
+table.dt tbody tr:hover{background:rgba(253,231,238,.7)}
+table.dt tfoot td{font-weight:800;background:rgba(253,231,238,.85);color:var(--rose-d)}
+.u-tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(90deg,#f6a0bb,#d6557c)}
+.u-tag.u2{background:linear-gradient(90deg,#e9b98f,#c98a6a)}
+.pager{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+.pager button{min-width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink-2)}
+.pager button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.pager button:disabled{opacity:.4;cursor:default}
+.cards-m{display:none;gap:12px}
+.rec-card{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.8);border:1px solid var(--line-2);box-shadow:0 8px 18px -14px rgba(150,60,95,.6)}
+.rec-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rec-card .amt{font-weight:800;font-size:20px;color:var(--rose-d)}
+.rec-card .meta{font-size:13px;color:var(--muted);margin-top:4px}
+@media (max-width:760px){.tbl-wrap.desk{display:none}.cards-m{display:grid}}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+
+/* ---------- summary ---------- */
+.unit-sum{padding:20px clamp(14px,2.4vw,24px);--cs:56px;margin-bottom:18px}
+.unit-sum h3{margin:0 0 2px;font-family:var(--f-brush);font-size:26px;display:flex;align-items:center;gap:10px}
+.unit-sum .tot{font-weight:800;font-size:clamp(26px,3vw,34px);color:var(--rose-d)}
+.memo{font-size:14.5px;line-height:1.7;background:rgba(255,255,255,.85);border:1px dashed var(--rose-l);border-radius:12px;padding:12px 14px;margin-top:10px;white-space:pre-wrap}
+
+/* ---------- modal / lightbox ---------- */
+.modal-wrap{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(74,31,49,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .25s both}
+.modal-wrap.out{animation:fadeOut .22s both}
+@keyframes fadeIn{from{opacity:0}}@keyframes fadeOut{to{opacity:0}}
+.modal{position:relative;width:min(920px,100%);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);display:flex;flex-direction:column;border-radius:18px;--cs:64px;
+  background:linear-gradient(180deg,#fffafb,#fff0f4);border:1px solid var(--line);box-shadow:0 40px 80px -20px rgba(74,31,49,.55);animation:pop .35s var(--ease) both}
+.modal.sm{width:min(470px,100%)}
+@keyframes pop{from{transform:translateY(18px) scale(.97);opacity:0}}
+.m-head{padding:22px 26px 4px;text-align:center}
+.m-head .deco{font-size:12px;color:var(--rose)}
+.m-head h3{margin:2px 0 0;font-family:var(--f-brush);font-weight:700;font-size:25px}
+.m-body{padding:10px 24px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+.m-foot{padding:12px 24px 20px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line-2)}
+@media (max-width:640px){.modal-wrap{padding:0;align-items:stretch}.modal{max-height:100vh;max-height:100dvh;border-radius:0}.m-body{padding:8px 14px}.m-foot{padding:10px 14px calc(14px + env(safe-area-inset-bottom))}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;cursor:zoom-in;border:1px solid var(--line-2)}
+.lb{position:fixed;inset:0;z-index:160;background:rgba(40,12,24,.92);display:flex;flex-direction:column;animation:fadeIn .25s both}
+.lb-track{flex:1;display:flex;transition:transform .45s cubic-bezier(.22,.8,.2,1);touch-action:pan-y}
+.lb-slide{flex:0 0 100%;display:grid;place-items:center;padding:56px 12px 80px}
+.lb-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5);-webkit-user-drag:none;user-select:none}
+.lb-ui{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;align-items:center;color:#fff}
+.lb-ui button,.lb-x{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb-x{position:absolute;right:14px;top:14px}
+.lb-ui .ico,.lb-x .ico{width:22px;height:22px}
+
+/* ---------- toast / loader / banner ---------- */
+#toasts{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,480px);pointer-events:none}
+.toast{display:flex;gap:10px;align-items:center;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.96);border:1px solid var(--line);color:var(--ink);box-shadow:0 18px 40px -16px rgba(74,31,49,.6);animation:toastIn .4s var(--ease) both;font-size:14.5px}
+.toast .ico{color:var(--jade)}.toast.bad .ico{color:var(--crimson)}
+.toast.out{animation:toastOut .35s both}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px)}}
+#loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,#fff4f7,#f6d7e1 80%);transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .seal{width:84px;height:84px;font-size:56px;border-radius:16px;animation:breathe 2s ease-in-out infinite}
+@keyframes breathe{50%{transform:rotate(-6deg) scale(1.06)}}
+#loader p{font-family:var(--f-deco);letter-spacing:.32em;color:var(--rose-d);font-weight:700;margin:18px 0 2px;text-align:center}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:14px;border:1px solid rgba(224,151,58,.45);background:rgba(255,244,228,.85);margin-bottom:16px;font-size:14.5px;color:#7a4709}
+.banner .ico{color:var(--amber);margin-top:2px}
+.banner b{display:block}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;width:60px;height:60px;border-radius:50%;display:none;place-items:center;border:0;cursor:pointer;color:#fff;
+  background:linear-gradient(160deg,#f6a0bb,#d6557c);box-shadow:0 0 0 4px rgba(255,255,255,.8),0 12px 28px rgba(150,60,95,.6)}
+.fab .ico{width:28px;height:28px}
+@media (max-width:1023px){.fab.show{display:grid}}
+
+/* ---- เอกสารตามสิทธิ์ (ตรวจทานผลอ่าน) ---- */
+.nw{white-space:nowrap}
+.s-th{font-size:12.5px;color:var(--muted);line-height:1.35}
+.thumb .t-st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-grp{padding:16px;border-radius:16px;background:rgba(255,255,255,.74);border:1px solid var(--line-2);margin-bottom:16px;box-shadow:0 10px 24px -20px rgba(150,60,95,.6)}
+.doc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.dh-l{display:flex;gap:12px;align-items:center;min-width:0}
+.dh-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none;background:linear-gradient(160deg,#f6a0bb,#d6557c);box-shadow:0 6px 14px -6px rgba(214,85,124,.7)}
+.dh-t{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;flex-wrap:wrap}
+.dh-t select{width:auto;padding:6px 10px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(253,231,238,.9);color:var(--ink-2);border:1px solid var(--line-2)}
+.chip.warn{background:rgba(224,151,58,.14);color:#a35d10;border-color:rgba(224,151,58,.35)}
+.dh-r{text-align:right;margin-left:auto}
+.dh-r .v{font-size:24px;font-weight:800;color:var(--rose-d);line-height:1.1}
+.dh-r small{color:var(--muted)}
+.pages{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px}
+.pg{flex:none;width:118px;display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.pg img{width:118px;height:148px;object-fit:cover;border-radius:10px;border:1px solid var(--line-2);cursor:zoom-in;display:block;background:#fff}
+.pg span{min-height:2.8em;line-height:1.4}
+.pg select{padding:4px 6px;font-size:12px;border-radius:8px}
+.rt-wrap{overflow:auto;max-height:480px;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+table.rt{border-collapse:collapse;width:100%;min-width:1000px;font-size:13.5px}
+table.rt th,table.rt td{padding:7px 9px;border-bottom:1px solid var(--line-2);white-space:nowrap;text-align:left}
+table.rt thead th{position:sticky;top:0;background:#fdeaf0;color:var(--ink-2);font-size:12px;font-weight:700;z-index:1;line-height:1.3;vertical-align:bottom}
+table.rt .r{text-align:right}
+table.rt tbody tr[data-act]{cursor:pointer;transition:background .15s}
+table.rt tbody tr[data-act]:hover{background:rgba(253,231,238,.7)}
+table.rt td.bad{background:rgba(214,85,124,.14);color:var(--crimson);font-weight:700}
+table.rt tr.dup td{opacity:.42;text-decoration:line-through}
+table.rt .z{color:var(--muted-2);font-weight:400}
+table.rt .fill{color:var(--muted);font-style:italic}
+table.rt tfoot td{position:sticky;bottom:0;background:#fdeaf0;font-weight:800;color:var(--rose-d)}
+.rcards{display:none;gap:8px}
+.rc{padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line-2);font-size:13.5px;cursor:pointer}
+.rc.bad{border-color:rgba(214,85,124,.55);background:rgba(255,240,244,.96)}
+.rc.dup{opacity:.5}
+.rc .a{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.rc .a b{color:var(--ink)}
+.rc .n{font-weight:700;margin:2px 0}
+.rc .v{display:flex;justify-content:space-between;gap:8px;color:var(--ink-2);font-size:12.5px;align-items:flex-end}
+.rc .v b{color:var(--rose-d);font-size:15px}
+.rc .m{color:var(--crimson);font-size:12.5px;margin-top:3px;font-weight:600}
+.rc-sum{padding:10px 12px;border-radius:12px;background:#fdeaf0;font-weight:800;color:var(--rose-d);display:flex;justify-content:space-between}
+@media (max-width:760px){.rt-wrap.cap{display:none}.rcards{display:grid}.doc-grp{padding:12px}}
+.doc-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@media (max-width:1100px){.doc-foot{grid-template-columns:1fr}}
+.cmp{font-size:14px}.cmp th,.cmp td{padding:7px 9px}
+.cmp td:last-child,.cmp th:last-child{text-align:right}
+.checks{display:grid;gap:8px}
+.sum-tbl .sub-b{display:block;margin-top:3px}
+.sum-tbl .sub-b .badge{font-size:11.5px;padding:2px 8px}
+@media (max-width:560px){.hide-m{display:none}.cmp{font-size:13px}.cmp th,.cmp td{padding:6px 7px}.sum-tbl{font-size:14px}.sum-tbl th,.sum-tbl td{padding:8px 7px}}
+.warn-box.ok{background:rgba(63,174,143,.1);border-color:rgba(63,174,143,.35);color:#22795f}
+.warn-box > span{flex:1}
+.warn-box .fix{flex:none;align-self:center;padding:5px 10px;font-size:13px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(253,231,238,.9);border:1px solid var(--line-2);gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;font:inherit;font-weight:700;color:var(--ink-2);cursor:pointer;transition:background .25s,color .25s}
+.seg button.on{background:linear-gradient(160deg,#f6a0bb,#d6557c);color:#fff;box-shadow:0 6px 14px -8px rgba(214,85,124,.8)}
+.pt-foot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:flex-end;padding:10px 12px;margin-top:10px;border-radius:12px;background:rgba(253,231,238,.85);color:var(--ink-2);font-size:14px}
+.pt-foot b{color:var(--rose-d)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media (min-width:520px){.fgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fgrid .field label{font-size:12.5px}
+.od{padding:12px 14px;border-radius:14px;border:1px solid var(--line-2);background:rgba(255,255,255,.78);margin-bottom:10px}
+.od-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.od details{margin-top:8px}
+.od summary{cursor:pointer;color:var(--rose-d);font-weight:700;font-size:14px}
+.od .rt-wrap{margin-top:8px;max-height:320px}
+.od-total{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:6px}
+.od-total > div{padding:10px 12px;border-radius:12px;background:rgba(253,231,238,.75);display:flex;flex-direction:column}
+.od-total small{color:var(--muted);font-size:12.5px}
+.od-total b{font-size:20px;color:var(--rose-d)}
+.od-total span{font-size:12.5px;color:var(--ink-2)}
+@media (max-width:560px){.od-total{grid-template-columns:1fr 1fr}.od-total > div:first-child{grid-column:1/-1}}
+
+@media print{
+  body{background:#fff}
+  .sidebar,.topbar,#sky,.mountains,.fab,.no-print,#toasts,.banner{display:none!important}
+  .main{margin:0;padding:0}
+  .frame{box-shadow:none;background:#fff;backdrop-filter:none}
+  .corner,.glow-run::before{display:none}
+  .unfold{opacity:1;scale:1 1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .unfold{opacity:1;scale:1 1}
+}
+</style>
 </head>
-<body class="text-slate-800 pb-16">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="240" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9b98f"/><stop offset=".45" stop-color="#c98a6a"/><stop offset=".75" stop-color="#e7a2b4"/><stop offset="1" stop-color="#d6889c"/>
+    </linearGradient>
+    <symbol id="orn-corner" viewBox="0 0 120 120">
+      <g class="orn-line" fill="none" stroke="url(#rg)" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+        <path pathLength="1" d="M6 104V6h98"/>
+        <path pathLength="1" d="M14 78V14h64" stroke-width="1.3"/>
+        <path pathLength="1" d="M22 50V22h28v20H32V32h10"/>
+        <path pathLength="1" d="M104 6h8v10h-8" stroke-width="1.6"/>
+        <path pathLength="1" d="M6 104v8h10v-8" stroke-width="1.6"/>
+      </g>
+      <g class="orn-line" fill="none" stroke="url(#rg)" stroke-width="2" stroke-linecap="round">
+        <path pathLength="1" d="M78 14c6-1 11 2 11 7 0 4-4 6-7 4-2-1-2-4 0-5"/>
+        <path pathLength="1" d="M14 78c-1 6 2 11 7 11 4 0 6-4 4-7-1-2-4-2-5 0"/>
+        <path pathLength="1" d="M60 24c8-6 20-4 22 4 1 5-4 8-8 6-3-2-2-6 1-6" stroke-width="1.6"/>
+        <path pathLength="1" d="M24 60c-6 8-4 20 4 22 5 1 8-4 6-8-2-3-6-2-6 1" stroke-width="1.6"/>
+      </g>
+      <g transform="translate(14 14)">
+        <g fill="#f4a3bb" stroke="#d6557c" stroke-width=".6"><circle cx="0" cy="-4.2" r="3.4"/><circle cx="4" cy="-1.3" r="3.4"/><circle cx="2.5" cy="3.4" r="3.4"/><circle cx="-2.5" cy="3.4" r="3.4"/><circle cx="-4" cy="-1.3" r="3.4"/></g>
+        <circle r="1.8" fill="#f7d36b"/>
+      </g>
+    </symbol>
+    <symbol id="orn-divider" viewBox="0 0 240 40">
+      <g fill="none" stroke="url(#rg)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M4 20H86"/><path d="M154 20H236"/>
+        <path d="M86 20c8 0 12-7 7-11-3-3-8 0-6 3"/><path d="M154 20c-8 0-12-7-7-11 3-3 8 0 6 3"/>
+        <path d="M90 26c6 4 12 2 12-3"/><path d="M150 26c-6 4-12 2-12-3"/>
+      </g>
+      <g transform="translate(120 20)">
+        <g fill="#f4a3bb" stroke="#d6557c" stroke-width=".8">
+          <ellipse cx="0" cy="-8" rx="5.2" ry="6.4"/><ellipse cx="0" cy="-8" rx="5.2" ry="6.4" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="5.2" ry="6.4" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="5.2" ry="6.4" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="5.2" ry="6.4" transform="rotate(288)"/>
+        </g>
+        <circle r="3.2" fill="#f7d36b" stroke="#c98a6a" stroke-width=".6"/>
+        <g stroke="#c98a6a" stroke-width=".7"><path d="M0 0l0-5M0 0l4.8-1.5M0 0l3 4M0 0l-3 4M0 0l-4.8-1.5"/></g>
+      </g>
+    </symbol>
+    <symbol id="blossom" viewBox="-10 -10 20 20">
+      <g fill="#f8b4c8" stroke="#e07a98" stroke-width=".5">
+        <path d="M0-1.2C-1.6-3.6-1.2-7.2 0-8.2 1.2-7.2 1.6-3.6 0-1.2z" transform="scale(1.05)"/>
+        <path d="M0-1.2C-1.6-3.6-1.2-7.2 0-8.2 1.2-7.2 1.6-3.6 0-1.2z" transform="rotate(72) scale(1.05)"/>
+        <path d="M0-1.2C-1.6-3.6-1.2-7.2 0-8.2 1.2-7.2 1.6-3.6 0-1.2z" transform="rotate(144) scale(1.05)"/>
+        <path d="M0-1.2C-1.6-3.6-1.2-7.2 0-8.2 1.2-7.2 1.6-3.6 0-1.2z" transform="rotate(216) scale(1.05)"/>
+        <path d="M0-1.2C-1.6-3.6-1.2-7.2 0-8.2 1.2-7.2 1.6-3.6 0-1.2z" transform="rotate(288) scale(1.05)"/>
+      </g>
+      <circle r="1.7" fill="#fbe3a0"/><g fill="#c2506f"><circle cx="0" cy="-2.6" r=".5"/><circle cx="2.4" cy="-.8" r=".5"/><circle cx="1.5" cy="2.1" r=".5"/><circle cx="-1.5" cy="2.1" r=".5"/><circle cx="-2.4" cy="-.8" r=".5"/></g>
+    </symbol>
+  </defs>
+</svg>
 
-  <!-- Header -->
-  <header class="mint-gradient text-white shadow-lg sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shadow-inner">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
-        </div>
-        <div>
-          <h1 class="text-lg md:text-xl font-bold leading-tight">ระบบตรวจรับและสรุปยอดฟอกเลือด (5/1 & 5/2)</h1>
-          <p class="text-xs text-emerald-100">หน่วยไตเทียม สถาบันบำราศนราดูร • บันทึกหลักฐาน &amp; AI OCR อัตโนมัติ</p>
-        </div>
-      </div>
+<div class="mountains" aria-hidden="true">
+  <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b9c9" stop-opacity=".75"/><stop offset="1" stop-color="#f5dbe5" stop-opacity=".1"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a0b5" stop-opacity=".7"/><stop offset="1" stop-color="#f3d6e1" stop-opacity=".15"/></linearGradient>
+      <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#fbeaf0" stop-opacity=".9"/></linearGradient>
+    </defs>
+    <path fill="url(#m1)" d="M0 170C70 150 120 96 190 104s110 70 170 58 92-92 170-96 120 66 190 72 110-60 180-64 130 52 200 60 100-40 170-44 120 24 170 30V320H0z"/>
+    <path fill="url(#m2)" d="M0 220c80-10 120-66 200-62s110 52 180 50 120-74 200-70 110 58 180 60 140-46 220-44 120 40 190 42 110-24 170-22V320H0z"/>
+    <path fill="url(#m3)" d="M0 268c160-26 320-20 480-8s320 22 480 6 320-24 480-10V320H0z"/>
+    <g fill="#c995aa" opacity=".55">
+      <path d="M1040 236l14-34 14 34z"/><path d="M1060 240l12-28 12 28z"/><path d="M1080 238l10-24 10 24z"/>
+      <path d="M260 250l12-30 12 30z"/><path d="M280 252l10-22 10 22z"/>
+    </g>
+  </svg>
+</div>
+<canvas id="sky" aria-hidden="true"></canvas>
 
-      <div class="flex items-center gap-2">
-        <a href="[https://drive.google.com/drive/folders/1Aok6GI7evJ_aex_hKATtbbrKHw3GZeQJ](https://drive.google.com/drive/folders/1Aok6GI7evJ_aex_hKATtbbrKHw3GZeQJ)" target="_blank"
-           class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-medium flex items-center gap-1.5 transition">
-          <i class="fa-brands fa-google-drive"></i> โฟลเดอร์ Drive
-        </a>
-        <button onclick="openSettings()"
-                class="px-3 py-2 rounded-xl bg-amber-400 text-slate-900 hover:bg-amber-300 text-xs font-bold flex items-center gap-1.5 shadow transition">
-          <i class="fa-solid fa-key"></i> ตั้งค่า AI Key
-        </button>
-      </div>
+<div id="loader"><div style="text-align:center"><span class="seal">财</span><p>MONEY OCR</p><small style="color:#9a7584">กำลังเตรียมข้อมูล…</small></div></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-scroll">
+    <div class="brand frame glow-run slow">
+      <span class="seal">财</span>
+      <div class="b-kicker">Money OCR</div>
+      <div class="b-title">ระบบตรวจยอดเงิน<span class="nw">ไตเทียม</span></div>
+      <div class="b-sub">ถ่ายภาพ · AI อ่าน · รวมยอดตามสิทธิ์</div>
     </div>
-  </header>
+    <div class="nav-label">MENU · เมนู</div>
+    <nav id="nav"></nav>
+  </div>
+  <div class="side-foot">
+    <div class="conn"><span class="dot" id="connDot"></span><span id="connText">กำลังเชื่อมต่อ…</span></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
 
-  <main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="เปิดเมนู" data-act="toggle-nav"></button>
+  <div class="tb-title"><small id="tbKicker">OVERVIEW</small><b id="tbTitle">ภาพรวม</b></div>
+  <label class="filter-pill" title="ตัวกรองเดือนและปี"><span data-icon="calendar"></span>
+    <select id="fMonth" aria-label="เดือน"></select><select id="fYear" aria-label="ปี พ.ศ."></select></label>
+  <button class="icon-btn" id="syncBtn" data-act="sync" title="ดึงข้อมูลล่าสุด" aria-label="ซิงก์ข้อมูล"></button>
+</header>
 
-    <!-- Filter Bar & Quick Unit Action Buttons -->
-    <section class="glass-card rounded-3xl p-4 md:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-      <!-- Month & Year Filter -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="text-sm font-bold text-emerald-900 flex items-center gap-1.5">
-          <i class="fa-solid fa-filter text-emerald-600"></i> ตัวกรองงวดบัญชี:
-        </span>
-        <select id="filterMonth" onchange="renderDashboard()"
-                class="rounded-xl border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none">
-          <option value="0">ทุกเดือน (ทั้งปี)</option>
-          <option value="1">มกราคม</option>
-          <option value="2">กุมภาพันธ์</option>
-          <option value="3">มีนาคม</option>
-          <option value="4">เมษายน</option>
-          <option value="5">พฤษภาคม</option>
-          <option value="6">มิถุนายน</option>
-          <option value="7">กรกฎาคม</option>
-          <option value="8">สิงหาคม</option>
-          <option value="9">กันยายน</option>
-          <option value="10">ตุลาคม</option>
-          <option value="11">พฤศจิกายน</option>
-          <option value="12">ธันวาคม</option>
-        </select>
+<main class="main" id="view"></main>
+<button class="fab" id="fab" data-act="go-capture" aria-label="บันทึกข้อมูลใหม่"></button>
+<input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fileLib" accept="image/*" multiple hidden>
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+<script>
+'use strict';
+/* =========================================================
+   Money OCR · ระบบตรวจยอดเงินไตเทียม (หน้าเว็บ)
+   ---------------------------------------------------------
+   อ่าน "ใบแจ้งรายละเอียดการฟอกเลือด" ของบริษัทผู้ให้บริการ (1 ฉบับ = 1 สิทธิ์ · 1 ตึก · 1 เดือน หลายหน้าได้)
+   คอลัมน์: ลำดับที่ | ว/ด/ป HD | HN | ชื่อ-สกุล | ค่าฟอกไต | ค่ายา | รายการอื่น ๆ | ค่าตัวกรอง
+            | ไตเทียมได้รับค่าฟอกไต | ไตเทียมได้รับค่าฉีดยา | ยอดรวม   + แถวยอดรวมท้ายเอกสาร
 
-        <select id="filterYear" onchange="renderDashboard()"
-                class="rounded-xl border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none">
-          <option value="2568">พ.ศ. 2568</option>
-          <option value="2569" selected>พ.ศ. 2569</option>
-          <option value="2570">พ.ศ. 2570</option>
-        </select>
+   เชื่อม Apps Script (ส่งแบบ POST เป็น JSON: {action, data}) — Code.gs จะเขียนภายหลัง ต้องรองรับ:
+   - getAll                              → {ok, settings:{units:[], rights:[]}, records:[Record]}
+   - ocr {mime, data, units, rights}     → {ok, header:{company, unit, right, month, year, rate},
+                                             rows:[Row], printed:{fee,drug,other,filter,recvFee,recvInj,total} | null, note}
+       Row = {seq, date (ตามที่เขียน เช่น "13/11/69" ช่องว่างส่ง ""), hn, name,
+              fee, drug, other, filter, recvFee, recvInj, total}
+   - uploadImage {name, mime, data, unit, year, month, period} → {ok, id, url, thumb}
+   - saveRecord {record}  → {ok, ...getAll}   เขียนชีต "บันทึก" (1 แถว/บันทึก) และ "รายการผู้ป่วย" (1 แถว/ครั้งที่ฟอก)
+   - deleteRecord {id}    → {ok, ...getAll}
+   - saveSettings {units, rights} → {ok, ...getAll}
+   Record = {id, unit, year(พ.ศ.), month, period(1|2), date(วันที่ตรวจ), note,
+             images:[{id, url, thumb, name, hash}],
+             docs:[{right, rate, company, printed, imgs:[ลำดับรูป],
+                    rows:[{seq, date(ISO), dateRaw, hn, name, fee, drug, other, filter, recvFee, recvInj, total, img}]}],
+             lines:[{right, cases, amount(=ยอดรวม), fee(=ค่าฟอกไต)}], flags, docTotal, ocrTotal, createdAt, updatedAt}
+   ถ้ายังเชื่อมไม่ได้ จะเข้า "โหมดตัวอย่าง" เก็บข้อมูลในเครื่องนี้ชั่วคราว และผลอ่านเป็นผลจำลอง
+   ========================================================= */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwZ3F-P20PvaCeBttgHnynHqZ5cpo5Tg67choBOvhpFn0tM0j8CPC3TSFkoFBWDiH0JnA/exec';
+const DRIVE_URL = 'https://drive.google.com/drive/folders/1Aok6GI7evJ_aex_hKATtbbrKHw3GZeQJ';
+const LS_DEMO = 'mocr.demo.v2', LS_CACHE = 'mocr.cache.v1';
+const DEFAULT_SETTINGS = {
+  units: ['ไตเทียม 5/1', 'ไตเทียม 5/2'],
+  rights: ['เงินสด', 'บัตรทอง (UC)', 'ประกันสังคม', 'ข้าราชการ/เบิกได้', 'อปท.']
+};
+// คอลัมน์เงินในเอกสาร (เรียงตามเอกสารจริง)
+const CK = ['fee', 'drug', 'other', 'filter', 'recvFee', 'recvInj', 'total'];
+const COL_N = { fee: 'ค่าฟอกไต', drug: 'ค่ายา', other: 'รายการอื่น ๆ', filter: 'ค่าตัวกรอง', recvFee: 'ไตเทียมได้รับค่าฟอกไต', recvInj: 'ไตเทียมได้รับค่าฉีดยา', total: 'ยอดรวม' };
+const COL_H = { fee: 'ค่าฟอกไต', drug: 'ค่ายา', other: 'รายการ<br>อื่น ๆ', filter: 'ค่า<br>ตัวกรอง', recvFee: 'ไตเทียมได้รับ<br>ค่าฟอกไต', recvInj: 'ไตเทียมได้รับ<br>ค่าฉีดยา', total: 'ยอดรวม' };
+const TH_M = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+const TH_MS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const R_GRAD = [['#f6a0bb', '#d6557c'], ['#cfa3e0', '#9a5cbf'], ['#e9c592', '#c98a6a'], ['#97dcc6', '#3fae8f'], ['#f7b59a', '#e07a5f'], ['#a9c8f2', '#5b8fd1']];
 
-        <button onclick="fetchRecords()" class="p-2.5 rounded-xl bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition" title="รีเฟรชข้อมูล">
-          <i class="fa-solid fa-rotate"></i>
-        </button>
-      </div>
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const now = new Date();
+const S = {
+  mode: 'loading', data: null, err: '',
+  f: { month: now.getMonth() + 1, year: now.getFullYear() + 543 },
+  cap: null, hist: { tab: 'rec', q: '', unit: '', sort: 'date', dir: -1, page: 1, size: 10 }
+};
 
-      <!-- Quick Department Buttons -->
-      <div class="grid grid-cols-2 gap-3">
-        <button onclick="openAuditModal('ตึก 5/1')"
-                class="mint-gradient hover:opacity-95 text-white font-bold py-3 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 transition transform active:scale-95">
-          <i class="fa-solid fa-camera text-lg"></i>
-          <div class="text-left leading-tight">
-            <div class="text-sm">+ บันทึก ไตเทียม 5/1</div>
-            <div class="text-[11px] font-normal text-emerald-100">ถ่ายรูป/อัปโหลดหลักฐาน</div>
-          </div>
-        </button>
+/* ---------------- icons ---------------- */
+const I = {
+  home: '<path d="M3 10.5 12 4l9 6.5"/><path d="M2.5 10.5h19"/><path d="M5.5 10.5V20M18.5 10.5V20M3.5 20h17"/><path d="M9.5 20v-5.5h5V20"/><path class="sway" d="M12 4V2.4"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/><circle class="pulse" cx="12" cy="13.5" r="5.6"/>',
+  images: '<rect x="3" y="5" width="15" height="13" rx="2"/><path d="M7 21h12a2 2 0 0 0 2-2V8"/><circle cx="8" cy="9.5" r="1.4"/><path d="m3 16 4-4 4 4 3-3 4 4"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path class="fill twinkle" d="M12 7.5c.4 2.4 1.6 3.6 4 4-2.4.4-3.6 1.6-4 4-.4-2.4-1.6-3.6-4-4 2.4-.4 3.6-1.6 4-4z"/>',
+  doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="draw" pathLength="1" d="M8.5 13h7M8.5 16.5h5"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.8h18M9 4v16"/>',
+  gear: '<g class="spin"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.3"/></g>',
+  coins: '<ellipse cx="12" cy="6.5" rx="6.5" ry="2.5"/><path d="M5.5 6.5v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5"/><path d="M5.5 11.5v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5"/>',
+  hosp: '<path d="M4 7l8-3.5L20 7"/><rect x="5" y="7" width="14" height="14" rx="1.2"/><path d="M10 21v-4h4v4"/><path d="M12 9.2v4.6M9.7 11.5h4.6"/>',
+  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9" r="2.5"/><path d="M15.6 14.4c2.6-.3 4.5 1.4 5 4.6"/>',
+  blossom: '<g class="spin" style="animation-duration:16s"><circle cx="12" cy="6.6" r="3"/><circle cx="17.1" cy="10.3" r="3"/><circle cx="15.2" cy="16.4" r="3"/><circle cx="8.8" cy="16.4" r="3"/><circle cx="6.9" cy="10.3" r="3"/></g><circle class="fill" cx="12" cy="12" r="1.6"/>',
+  shield: '<path d="M12 3 19.5 6v5.6c0 4.6-3.2 8.3-7.5 9.6-4.3-1.3-7.5-5-7.5-9.6V6z"/><path class="draw" pathLength="1" d="m8.8 12.2 2.3 2.3 4.3-4.3"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  alert: '<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.2"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  trash: '<path d="M4 6.5h16M9.5 6.5V4.5h5v2"/><path d="M6 6.5l1 13a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4l1-13"/><path d="M10 10.5v6M14 10.5v6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  edit: '<path d="M4 20h4L19.2 8.8a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.6 6.4 4 4"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  sync: '<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3.5v3.8h-3.8M5.5 20.5v-3.8h3.8"/>',
+  left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
+  print: '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  save: '<path d="M5 3.5h11l3.5 3.5v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M8 3.5v5h7v-5M8 20.5v-6h8v6"/>',
+  upload: '<path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M5 20h14"/>'
+};
+const icon = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n] || ''}</svg>`;
+const corners = () => ['tl', 'tr', 'bl', 'br'].map(c => `<svg class="corner ${c}" viewBox="0 0 120 120" aria-hidden="true"><use href="#orn-corner"/></svg>`).join('');
+const divider = () => `<div class="divider"><svg viewBox="0 0 240 40" aria-hidden="true"><use href="#orn-divider"/></svg></div>`;
+function hydrateIcons(root = document) { root.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); el.removeAttribute('data-icon'); }); }
 
-        <button onclick="openAuditModal('ตึก 5/2')"
-                class="navy-gradient hover:opacity-95 text-white font-bold py-3 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 transition transform active:scale-95">
-          <i class="fa-solid fa-camera text-lg"></i>
-          <div class="text-left leading-tight">
-            <div class="text-sm">+ บันทึก ไตเทียม 5/2</div>
-            <div class="text-[11px] font-normal text-blue-100">ถ่ายรูป/อัปโหลดหลักฐาน</div>
-          </div>
-        </button>
-      </div>
-    </section>
+/* ---------------- utils ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => { if (v == null || v === '') return 0; if (typeof v === 'number') return isFinite(v) ? v : 0; const n = Number(String(v).replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; };
+const r2 = n => Math.round(num(n) * 100) / 100;
+const eq = (a, b) => Math.abs(num(a) - num(b)) < .5;
+const money = n => num(n).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const mz = n => num(n) ? money(n) : '<span class="z">0.00</span>';
+const int = n => num(n).toLocaleString('th-TH');
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad2 = n => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const thDate = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]} ${TH_MS[+m[2] - 1]} ${+m[1] + 543}` : (iso || ''); };
+const thShort = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]}/${+m[2]}/${String(+m[1] + 543).slice(-2)}` : ''; };
+const rl = r => 'สิทธิ' + (/\.$/.test(r) ? ' ' : '') + r;   // ชื่อสิทธิ์สำหรับแสดง เช่น สิทธิเงินสด · สิทธิ อปท.
+const periodLabel = p => p == 2 ? 'งวด 2 (16–สิ้นเดือน)' : 'งวด 1 (1–15)';
+const units = () => (S.data && S.data.settings && S.data.settings.units && S.data.settings.units.length) ? S.data.settings.units : DEFAULT_SETTINGS.units;
+const rights = () => (S.data && S.data.settings && S.data.settings.rights && S.data.settings.rights.length) ? S.data.settings.rights : DEFAULT_SETTINGS.rights;
+const uCls = u => units().indexOf(u) % 2 === 1 ? 'u2' : '';
+const recTotal = r => r2((r.lines || []).reduce((a, l) => a + num(l.amount), 0));
+const recCases = r => (r.lines || []).reduce((a, l) => a + num(l.cases), 0);
+const recFee = r => r2((r.lines || []).reduce((a, l) => a + num(l.fee), 0));
+const recFlag = r => num(r.flags) > 0 || (r.docTotal != null && r.docTotal !== '' && Math.abs(recTotal(r) - num(r.docTotal)) > .5);
+const colSum = rows => { const o = {}; CK.forEach(k => o[k] = r2(rows.reduce((a, x) => a + num(x[k]), 0))); return o; };
+// สิทธิ์ทั้งหมดที่ต้องแสดง = ในตั้งค่า + ที่พบในข้อมูล
+const rightsIn = recs => { const s = [...rights()]; (recs || []).forEach(r => (r.lines || []).forEach(l => { if (l.right && !s.includes(l.right)) s.push(l.right); })); return s; };
 
-    <!-- Top Statistical Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <!-- Grand Total Card -->
-      <div class="glass-card rounded-3xl p-5 border-l-8 border-amber-500 relative overflow-hidden">
-        <div class="flex justify-between items-start">
-          <div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
-              สรุปยอดเบิกจ่ายรวมทั้งหมด (ทำบันทึกพัสดุ)
-            </span>
-            <h2 id="statGrandTotal" class="text-3xl font-extrabold text-slate-900 mt-3">0.00 ฿</h2>
-            <p class="text-xs text-slate-500 mt-1">
-              จำนวนเคสรวม: <span id="statGrandCases" class="font-bold text-slate-800">0</span> ราย |
-              ยอดเรียกเก็บรวม: <span id="statGrandBilled" class="font-semibold">0.00</span> ฿
-            </p>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
-            <i class="fa-solid fa-sack-dollar"></i>
-          </div>
-        </div>
-      </div>
+// วันที่ที่เขียนในเอกสาร เช่น 13/11/69 · 13/11/2569 · 13 พ.ย. 69 · 2026-11-13 → ISO (ค.ศ.)
+function parseTD(s) {
+  s = String(s || '').trim().replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d));
+  if (!s) return '';
+  let d, mo, y, m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{2,4})$/))) { d = +m[1]; mo = +m[2]; y = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})\s*([ก-ฮะ-์.]+)\s*(\d{2,4})$/))) {
+    d = +m[1]; const k = m[2].replace(/\./g, '');
+    mo = TH_MS.findIndex(x => x.replace(/\./g, '') === k) + 1 || TH_M.indexOf(k) + 1; y = +m[3];
+  } else return '';
+  if (y < 100) y += 2500;           // 69 → 2569
+  if (y > 2400) y -= 543;           // พ.ศ. → ค.ศ.
+  if (!(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return '';
+  return `${y}-${pad2(mo)}-${pad2(d)}`;
+}
+const inPeriod = (iso, c) => { const [y, m, d] = iso.split('-').map(Number); return y + 543 == c.year && m == c.month && (c.period == 1 ? d <= 15 : d >= 16); };
+const unitNo = s => (String(s || '').match(/\d+\s*\/\s*\d+/) || [''])[0].replace(/\s/g, '');
+const matchUnit = s => { const n = unitNo(s); return units().find(u => u === s) || (n && units().find(u => unitNo(u) === n)) || ''; };
+function normRight(name) {
+  const rs = rights(), s = String(name || '').replace(/[()]/g, ' ').replace(/^\s*สิทธิ์?\s*/, '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (rs.includes(s)) return s;
+  const keys = [/เงินสด|ชำระเอง|จ่ายเอง|cash/i, /บัตรทอง|สปสช|\buc\b|30\s*บาท|หลักประกัน/i, /ประกันสังคม|สปส|sso/i, /ข้าราชการ|กรมบัญชีกลาง|จ่ายตรง|เบิกได้|csmbs/i, /อปท|ท้องถิ่น|lgo/i];
+  for (const re of keys) if (re.test(s)) { const hit = rs.find(r => re.test(r)); if (hit) return hit; }
+  const hit = rs.find(r => r.includes(s) || s.includes(r.split(/[ (\/]/)[0]));
+  return hit || s;                   // สิทธิ์ที่ไม่อยู่ในรายการ เก็บตามที่อ่านได้
+}
+const normRow = x => {
+  const o = { seq: x.seq === '' || x.seq == null || isNaN(num(x.seq)) ? '' : Math.round(num(x.seq)), date: String(x.date || '').trim(), hn: String(x.hn || '').replace(/\s/g, ''), name: String(x.name || '').replace(/\s+/g, ' ').trim() };
+  CK.forEach(k => o[k] = r2(x[k])); return o;
+};
 
-      <!-- Unit 5/1 Card -->
-      <div class="glass-card rounded-3xl p-5 border-l-8 border-emerald-500">
-        <div class="flex justify-between items-start">
-          <div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-              หน่วยไตเทียม ตึก 5/1 (10 เตียง)
-            </span>
-            <h2 id="statUnit51Total" class="text-3xl font-extrabold text-emerald-700 mt-3">0.00 ฿</h2>
-            <p class="text-xs text-slate-500 mt-1">
-              จำนวนเคส: <span id="statUnit51Cases" class="font-bold text-emerald-800">0</span> ราย |
-              อัปโหลดแล้ว: <span id="statUnit51Docs" class="font-semibold">0</span> ชุด
-            </p>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
-            <i class="fa-solid fa-hospital-user"></i>
-          </div>
-        </div>
-      </div>
+// อ่านจำนวนเงินเป็นตัวอักษร (บาทถ้วน)
+function bahtText(num) {
+  num = r2(num);
+  if (!num) return 'ศูนย์บาทถ้วน';
+  const D = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'], P = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+  const read = n => {
+    let s = ''; const str = String(n);
+    if (str.length > 6) return read(Number(str.slice(0, -6))) + 'ล้าน' + read(Number(str.slice(-6)));
+    const len = str.length;
+    for (let i = 0; i < len; i++) {
+      const d = +str[i], pos = len - i - 1;
+      if (!d) continue;
+      if (pos === 1 && d === 1) s += 'สิบ';
+      else if (pos === 1 && d === 2) s += 'ยี่สิบ';
+      else if (pos === 0 && d === 1 && len > 1) s += 'เอ็ด';
+      else s += D[d] + P[pos];
+    }
+    return s;
+  };
+  const neg = num < 0; num = Math.abs(num);
+  const baht = Math.floor(num), sat = Math.round((num - baht) * 100);
+  let t = (baht ? read(baht) + 'บาท' : '') + (sat ? read(sat) + 'สตางค์' : 'ถ้วน');
+  return (neg ? 'ลบ' : '') + t;
+}
+async function sha(buf) {
+  try { const h = await crypto.subtle.digest('SHA-256', buf); return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { let h = 0; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 7) h = (h * 31 + u[i]) | 0; return 'h' + (h >>> 0).toString(16) + u.length; }
+}
+// ย่อรูปก่อนส่ง (ประหยัดเน็ตและพื้นที่ Drive) ยังคมพอให้ AI อ่าน
+async function compress(file, max, q) {
+  let bmp = null;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { bmp = null; }
+  if (!bmp) {
+    bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('เปิดรูปไม่ได้')); im.src = URL.createObjectURL(file); });
+  }
+  const w = bmp.width, h = bmp.height, k = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q);
+}
 
-      <!-- Unit 5/2 Card -->
-      <div class="glass-card rounded-3xl p-5 border-l-8 border-blue-600">
-        <div class="flex justify-between items-start">
-          <div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
-              หน่วยไตเทียม ตึก 5/2 (8 เตียง)
-            </span>
-            <h2 id="statUnit52Total" class="text-3xl font-extrabold text-blue-700 mt-3">0.00 ฿</h2>
-            <p class="text-xs text-slate-500 mt-1">
-              จำนวนเคส: <span id="statUnit52Cases" class="font-bold text-blue-800">0</span> ราย |
-              อัปโหลดแล้ว: <span id="statUnit52Docs" class="font-semibold">0</span> ชุด
-            </p>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
-            <i class="fa-solid fa-bed-pulse"></i>
-          </div>
-        </div>
-      </div>
-    </section>
+/* ---------------- data layer: live (Apps Script) / demo (ในเครื่อง) ---------------- */
+async function api(action, data) {
+  const res = await fetch(API_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, data: data || {} }) });
+  const text = await res.text();
+  let j; try { j = JSON.parse(text); } catch (e) { throw new Error('Apps Script ยังไม่ได้ตอบกลับเป็นข้อมูลของระบบนี้ (ยังไม่ได้วาง Code.gs)'); }
+  if (!j.ok) throw new Error(j.error || 'เกิดข้อผิดพลาดจาก Apps Script');
+  return j;
+}
+const Demo = {
+  get() { try { return JSON.parse(lsGet(LS_DEMO)); } catch (e) { return null; } },
+  put(d) { lsSet(LS_DEMO, JSON.stringify(d)); },
+  ensure() { let d = this.get(); if (!d) { d = { settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), records: sampleRecords() }; this.put(d); } return d; }
+};
+const Store = {
+  async load() {
+    try {
+      const d = await api('getAll');
+      S.mode = 'live'; S.err = '';
+      S.data = { settings: d.settings || DEFAULT_SETTINGS, records: d.records || [] };
+      lsSet(LS_CACHE, JSON.stringify(S.data));
+    } catch (e) {
+      S.mode = 'demo'; S.err = e.message || String(e);
+      S.data = Demo.ensure();
+    }
+    S._si = null;
+  },
+  async ocr(img, k) {
+    if (S.mode === 'live') return api('ocr', { mime: 'image/jpeg', data: img.data.split(',')[1], units: units(), rights: rights() });
+    await new Promise(r => setTimeout(r, 900 + Math.random() * 700));
+    return fakeOcr(k);
+  },
+  async upload(img, rec) {
+    if (S.mode === 'live') return api('uploadImage', { name: img.name, mime: 'image/jpeg', data: img.data.split(',')[1], unit: rec.unit, year: rec.year, month: rec.month, period: rec.period });
+    return { id: uid('L'), url: img.thumb, thumb: img.thumb };
+  },
+  async saveRecord(rec) {
+    S._si = null;
+    if (S.mode === 'live') { const d = await api('saveRecord', { record: rec }); S.data = { settings: d.settings || S.data.settings, records: d.records || [] }; return; }
+    const d = Demo.ensure(), i = d.records.findIndex(x => x.id === rec.id);
+    if (i >= 0) d.records[i] = rec; else d.records.push(rec);
+    Demo.put(d); S.data = d;
+  },
+  async deleteRecord(id) {
+    S._si = null;
+    if (S.mode === 'live') { const d = await api('deleteRecord', { id }); S.data = { settings: d.settings || S.data.settings, records: d.records || [] }; return; }
+    const d = Demo.ensure(); d.records = d.records.filter(x => x.id !== id); Demo.put(d); S.data = d;
+  },
+  async saveSettings(st) {
+    if (S.mode === 'live') { const d = await api('saveSettings', st); S.data = { settings: d.settings || st, records: d.records || S.data.records }; return; }
+    const d = Demo.ensure(); d.settings = st; Demo.put(d); S.data = d;
+  }
+};
 
-    <!-- Breakdown by Benefit Scheme (แยกตามสิทธิ์การรักษา) -->
-    <section class="glass-card rounded-3xl p-5">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-bold text-emerald-950 flex items-center gap-2">
-          <i class="fa-solid fa-layer-group text-emerald-600"></i>
-          สรุปยอดแยกตามสิทธิ์การรักษา (เปรียบเทียบ ตึก 5/1 และ ตึก 5/2)
-        </h3>
-        <button onclick="copyMemoSummary()"
-                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
-          <i class="fa-solid fa-copy"></i> คัดลอกสรุปทำบันทึกข้อความพัสดุ
-        </button>
-      </div>
-      <div id="schemeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <!-- Populated dynamically -->
-      </div>
-    </section>
+/* ---------------- ข้อมูลจำลอง (เฉพาะโหมดตัวอย่าง ชื่อและ HN สมมติทั้งหมด) ---------------- */
+const DEMO_FN = ['นาง สมศรี', 'นาย ประยูร', 'นาง วิไล', 'นาย สุพจน์', 'นาง อำไพ', 'นาย ชาญชัย', 'นาย บุญมี', 'นาง ลำดวน', 'นาง ทองใบ', 'นาย สมพงษ์',
+  'นางสาว จันทร์เพ็ญ', 'นาย วิชัย', 'นาง นงนุช', 'นาย เกษม', 'นาง ประภา', 'นาย สุวิทย์', 'นาง มณี', 'นาย อุดม', 'นางสาว รัตนา', 'นาย ไพโรจน์',
+  'นาง บุญเรือน', 'นาย สมบัติ', 'นาง พเยาว์', 'นาย ธีระ', 'นาง สุนีย์', 'นาย กิตติ', 'นาง ละออ', 'นาย ประสิทธิ์', 'นางสาว วาสนา', 'นาย ชูชาติ',
+  'นาง อรุณี', 'นาย มานพ', 'นาง สำราญ', 'นาย เฉลิม', 'นาง จิราพร', 'นาย ปรีชา', 'นาง สมใจ', 'นาย วันชัย', 'นางสาว ปราณี', 'Mr. Thomas'];
+const DEMO_LN = ['ใจดี', 'ศรีสุข', 'ทองดี', 'มีสุข', 'แก้วมณี', 'บุญเรือง', 'พรหมมา', 'สุขสวัสดิ์', 'รักไทย', 'ชัยมงคล', 'Walker'];
+const demoPt = i => ({ hn: String(1400000 + i * 7919), name: DEMO_FN[i % 40] + ' ' + (i % 40 === 39 ? 'Walker' : DEMO_LN[(i * 3 + Math.floor(i / 40)) % 10]) });
+const DEMO_RATE = [[2000, 1650], [1500, 1350], [1700, 1500], [2000, 1650], [2000, 1650]];
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+// สร้างแถวแบบเอกสารจริง: วันที่เขียนเฉพาะแถวแรกของแต่ละวัน
+function demoRows(ri, n, y, m, p, seed, base) {
+  const R = rng(seed), [fee, recv] = DEMO_RATE[ri % DEMO_RATE.length], pool = [0, 1, 2, 3].map(k => base + ri * 4 + k);
+  const last = new Date(y - 543, m, 0).getDate(), d1 = p == 1 ? 15 : last;
+  const rows = []; let day = p == 1 ? 1 : 16;
+  while (rows.length < n && day <= d1) {
+    const left = n - rows.length, room = (d1 - day + 1) * 3;
+    if (room > left + 6 && R() < .3) { day++; continue; }
+    const k = Math.min(left, 2 + Math.floor(R() * 2)), used = [...pool].sort(() => R() - .5).slice(0, k);
+    used.forEach((pi, j) => { const pt = demoPt(pi); rows.push({ seq: rows.length + 1, date: j === 0 ? `${day}/${m}/${String(y).slice(-2)}` : '', hn: pt.hn, name: pt.name, fee, drug: 0, other: 0, filter: 0, recvFee: recv, recvInj: 0, total: recv }); });
+    day++;
+  }
+  return rows;
+}
+// ผลอ่านจำลองตามลำดับรูป: รูป 1–2 = เอกสารเงินสด 2 หน้า, รูปถัดไปคนละสิทธิ์ (รูปที่ 4 จำลองยอดท้ายเอกสารไม่ตรง)
+function fakeOcr(k) {
+  const c = S.cap || newCap(''), rs = rights();
+  const plan = [[0, 14, 0, 8, 0, 0], [0, 14, 8, 14, 1, 0], [2, 6, 0, 6, 1, 0], [1, 9, 0, 9, 1, 1], [3, 5, 0, 5, 1, 0], [4, 4, 0, 4, 1, 0]];
+  const [ri, n, a, b, tot, off] = plan[k % plan.length];
+  const all = demoRows(ri, n, c.year, c.month, c.period, 97 + ri * 31 + c.month * 7 + c.period, 40);
+  const printed = tot ? colSum(all) : null;
+  if (printed && off) { const [f, r] = DEMO_RATE[ri]; printed.fee += f; printed.recvFee += r; printed.total += r; }
+  return { ok: true, header: { company: 'บริษัทตัวอย่าง จำกัด', unit: 'ตึก ' + (unitNo(c.unit || units()[0]) || ''), right: 'สิทธิ' + (rs[ri % rs.length] || ''), month: c.month, year: c.year, rate: DEMO_RATE[ri][0] },
+    rows: all.slice(a, b), printed, note: 'ผลอ่านจำลอง' };
+}
+// รูปเอกสารตัวอย่าง (วาดขึ้นเอง)
+function sampleDoc(right, unit, n) {
+  const c = document.createElement('canvas'); c.width = 240; c.height = 320; const g = c.getContext('2d');
+  g.fillStyle = '#fffdf9'; g.fillRect(0, 0, 240, 320);
+  g.fillStyle = '#4a1f31'; g.font = '700 12px Sarabun, sans-serif'; g.fillText('ใบแจ้งรายละเอียดการฟอกเลือด', 16, 26);
+  g.font = '10px Sarabun, sans-serif'; g.fillStyle = '#6e3b50'; g.fillText(`สิทธิ${right} · ${unit} · ${n} ครั้ง`, 16, 42);
+  g.strokeStyle = '#d9b4c2'; g.lineWidth = 1; g.strokeRect(12, 52, 216, 176);
+  for (let i = 1; i < 11; i++) { g.beginPath(); g.moveTo(12, 52 + i * 16); g.lineTo(228, 52 + i * 16); g.stroke(); }
+  [34, 60, 120, 160, 196].forEach(x => { g.beginPath(); g.moveTo(x, 52); g.lineTo(x, 228); g.stroke(); });
+  g.fillStyle = '#b8a1ab'; for (let i = 0; i < 10; i++) { g.fillRect(64, 58 + i * 16, 40 + (i * 13 % 18), 4); g.fillRect(166, 58 + i * 16, 24, 4); g.fillRect(200, 58 + i * 16, 24, 4); }
+  g.fillStyle = '#f3d35a'; g.fillRect(120, 212, 108, 16);
+  g.strokeStyle = '#c93a5a'; g.lineWidth = 2; g.strokeRect(18, 250, 92, 50);
+  g.fillStyle = '#c93a5a'; g.font = '700 11px Sarabun, sans-serif'; g.fillText('ตรวจถูกต้องแล้ว', 24, 270);
+  return c.toDataURL('image/jpeg', .7);
+}
+function sampleRecords() {
+  const out = [], y = now.getFullYear() + 543, m0 = now.getMonth() + 1;
+  const pm = m0 === 1 ? 12 : m0 - 1, py = m0 === 1 ? y - 1 : y;
+  let k = 1;
+  [[py, pm, 1], [py, pm, 2], [y, m0, 1]].forEach(([yy, m, p]) => DEFAULT_SETTINGS.units.forEach((u, ui) => {
+    const docs = [], images = [], lines = [];
+    DEFAULT_SETTINGS.rights.forEach((rt, ri) => {
+      const n = [22, 9, 12, 5, 3][ri] - ui * 3 + (k * 5 + ri) % 4; if (n <= 0) return;
+      const rows = demoRows(ri, n, yy, m, p, 11 + k * 101 + ri * 13, ui * 20);
+      let last = ''; rows.forEach(x => { const d = parseTD(x.date); x.dateRaw = x.date; x.date = d || last; if (d) last = d; x.img = images.length; });
+      const t = sampleDoc(rt, u, n), sum = colSum(rows);
+      docs.push({ right: rt, rate: DEMO_RATE[ri][0], company: 'บริษัทตัวอย่าง จำกัด', printed: sum, imgs: [images.length], rows });
+      images.push({ id: uid('S'), url: t, thumb: t, name: 'ตัวอย่าง.jpg', hash: 'sample' + k + '-' + ri });
+      lines.push({ right: rt, cases: n, amount: sum.total, fee: sum.fee });
+    });
+    const d = p === 1 ? `${yy - 543}-${pad2(m)}-17` : `${m === 12 ? yy - 542 : yy - 543}-${pad2(m === 12 ? 1 : m + 1)}-02`;
+    const tot = r2(lines.reduce((a, l) => a + l.amount, 0));
+    out.push({ id: uid('R'), sample: true, unit: u, year: yy, month: m, period: p, date: d, note: 'ข้อมูลตัวอย่าง', images, docs, lines, flags: 0, docTotal: tot, ocrTotal: tot, createdAt: d, updatedAt: d });
+    k++;
+  }));
+  return out;
+}
 
-    <!-- Historical Data Table -->
-    <section class="glass-card rounded-3xl p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-          <i class="fa-solid fa-table-list text-emerald-600"></i>
-          ตารางประวัติการตรวจรับและหลักฐานภาพถ่ายย้อนหลัง
-        </h3>
-        <div class="flex gap-2">
-          <select id="filterUnitTable" onchange="renderDashboard()"
-                  class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold">
-            <option value="ALL">ทุกแผนก (5/1 & 5/2)</option>
-            <option value="ตึก 5/1">เฉพาะ ตึก 5/1</option>
-            <option value="ตึก 5/2">เฉพาะ ตึก 5/2</option>
-          </select>
-        </div>
-      </div>
+/* ---------------- stats ---------------- */
+function filtered(f = S.f, extra) {
+  return (S.data ? S.data.records : []).filter(r => r.year == f.year && (!f.month || r.month == f.month) && (!extra || extra(r)));
+}
+function stats(recs) {
+  const o = { amount: 0, cases: 0, fee: 0, n: recs.length, byRight: {}, byUnit: {} };
+  const U0 = () => ({ amount: 0, cases: 0, fee: 0, n: 0, periods: new Set(), flags: 0, byRight: {} });
+  rights().forEach(r => o.byRight[r] = { amount: 0, cases: 0, fee: 0, byUnit: {} });
+  units().forEach(u => o.byUnit[u] = U0());
+  recs.forEach(r => {
+    const U = o.byUnit[r.unit] || (o.byUnit[r.unit] = U0());
+    U.n++; U.periods.add(r.month + '-' + r.period); if (recFlag(r)) U.flags++;
+    (r.lines || []).forEach(l => {
+      const a = num(l.amount), c = num(l.cases), f = num(l.fee);
+      o.amount += a; o.cases += c; o.fee += f; U.amount += a; U.cases += c; U.fee += f;
+      const R = o.byRight[l.right] || (o.byRight[l.right] = { amount: 0, cases: 0, fee: 0, byUnit: {} });
+      R.amount += a; R.cases += c; R.fee += f; R.byUnit[r.unit] = (R.byUnit[r.unit] || 0) + a;
+      const UR = U.byRight[l.right] || (U.byRight[l.right] = { amount: 0, cases: 0, fee: 0 });
+      UR.amount += a; UR.cases += c; UR.fee += f;
+    });
+  });
+  return o;
+}
+// HN+วันที่ฟอก ที่เคยบันทึกแล้ว (ใช้กันการเบิกซ้ำข้ามบันทึก)
+function savedIndex(exId) {
+  const recs = (S.data && S.data.records) || [];
+  if (S._si && S._si.recs === recs && S._si.ex === exId) return S._si.idx;
+  const idx = {};
+  recs.forEach(r => { if (r.id === exId) return; (r.docs || []).forEach(d => (d.rows || []).forEach(x => { if (x.hn && x.date) idx[x.hn + '|' + x.date] = { r, right: d.right }; })); });
+  S._si = { recs, ex: exId, idx }; return idx;
+}
 
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="bg-emerald-50 text-emerald-950 border-b border-emerald-200 text-xs uppercase">
-              <th class="py-3 px-3">วันที่ตรวจ</th>
-              <th class="py-3 px-3">แผนก</th>
-              <th class="py-3 px-3">งวด</th>
-              <th class="py-3 px-3">สิทธิ์การรักษา</th>
-              <th class="py-3 px-3 text-center">จำนวนเคส</th>
-              <th class="py-3 px-3 text-right">ยอดเรียกเก็บ</th>
-              <th class="py-3 px-3 text-right">ยอดไตเทียมได้รับ</th>
-              <th class="py-3 px-3 text-center">หลักฐาน</th>
-              <th class="py-3 px-3 text-center">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody id="historyTableBody" class="divide-y divide-slate-100">
-            <tr>
-              <td colspan="9" class="py-8 text-center text-slate-400">กำลังโหลดข้อมูล...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+/* ---------------- toast / modal ---------------- */
+function toast(msg, bad) {
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : '');
+  t.innerHTML = icon(bad ? 'alert' : 'check') + `<span>${esc(msg)}</span>`;
+  $('#toasts').appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 380); }, bad ? 6000 : 3200);
+}
+function openModal(html, cls = '') {
+  const w = document.createElement('div'); w.className = 'modal-wrap';
+  w.innerHTML = `<div class="modal ${cls}" role="dialog" aria-modal="true">${corners()}${html}</div>`;
+  $('#modalRoot').appendChild(w); hydrateIcons(w); document.body.style.overflow = 'hidden';
+  w.addEventListener('mousedown', e => { if (e.target === w && !w.dataset.busy) closeModal(w); });
+  return w;
+}
+function closeModal(w) {
+  w = w || $('#modalRoot .modal-wrap:last-child'); if (!w) return;
+  w.classList.add('out'); setTimeout(() => { w.remove(); if (!$('#modalRoot .modal-wrap')) document.body.style.overflow = ''; }, 220);
+}
+function confirmBox(title, msg, ok = 'ยืนยัน', danger) {
+  return new Promise(res => {
+    const w = openModal(`<div class="m-head"><div class="deco">CONFIRM</div><h3>${esc(title)}</h3></div>${divider()}<div class="m-body" style="text-align:center">${msg}</div>
+      <div class="m-foot"><button class="btn btn-line" data-r="0">ยกเลิก</button><button class="btn ${danger ? 'btn-danger' : 'btn-rose'}" data-r="1">${ok}</button></div>`, 'sm');
+    w.dataset.busy = '1';
+    w.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { delete w.dataset.busy; closeModal(w); res(b.dataset.r === '1'); } });
+  });
+}
+// ดูรูปเต็มจอ ปัดซ้าย-ขวาได้
+function lightbox(urls, start = 0) {
+  if (!urls.length) return;
+  let i = start, drag = null;
+  const el = document.createElement('div'); el.className = 'lb';
+  el.innerHTML = `<div class="lb-track">${urls.map(u => `<div class="lb-slide"><img src="${esc(u)}" alt="" draggable="false"></div>`).join('')}</div>
+    <button class="lb-x" aria-label="ปิด">${icon('close')}</button>
+    <div class="lb-ui"><button data-l="-1" aria-label="ก่อนหน้า">${icon('left')}</button><span class="num" id="lbN"></span><button data-l="1" aria-label="ถัดไป">${icon('right')}</button></div>`;
+  document.body.appendChild(el);
+  const tr = $('.lb-track', el);
+  const go = k => { i = Math.max(0, Math.min(urls.length - 1, k)); tr.style.transition = ''; tr.style.transform = `translate3d(${-i * 100}%,0,0)`; $('#lbN', el).textContent = `${i + 1} / ${urls.length}`; };
+  const close = () => { el.remove(); document.removeEventListener('keydown', key, true); };
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); };
+  document.addEventListener('keydown', key, true);
+  el.addEventListener('click', e => { if (e.target.closest('.lb-x')) close(); const b = e.target.closest('[data-l]'); if (b) go(i + Number(b.dataset.l)); });
+  tr.addEventListener('pointerdown', e => { drag = { x: e.clientX, on: false, id: e.pointerId }; });
+  tr.addEventListener('pointermove', e => {
+    if (!drag) return; const dx = e.clientX - drag.x;
+    if (!drag.on && Math.abs(dx) > 8) { drag.on = true; tr.style.transition = 'none'; try { tr.setPointerCapture(drag.id); } catch (x) {} }
+    if (drag.on) tr.style.transform = `translate3d(calc(${-i * 100}% + ${dx}px),0,0)`;
+  });
+  const end = e => { if (!drag) return; const dx = e.clientX - drag.x, on = drag.on; drag = null; if (!on) return; if (dx < -60) go(i + 1); else if (dx > 60) go(i - 1); else go(i); };
+  tr.addEventListener('pointerup', end); tr.addEventListener('pointercancel', end);
+  go(start);
+}
 
-  </main>
+/* ---------------- routing / chrome ---------------- */
+const ROUTES = [
+  { id: 'home', th: 'ภาพรวม', en: 'Overview', ic: 'home' },
+  { id: 'capture', th: 'บันทึก / ถ่ายภาพ', en: 'Capture & AI', ic: 'camera' },
+  { id: 'summary', th: 'สรุปรายเดือน', en: 'Monthly Summary', ic: 'doc' },
+  { id: 'history', th: 'ข้อมูลย้อนหลัง', en: 'History', ic: 'table' },
+  { id: 'settings', th: 'ตั้งค่า', en: 'Settings', ic: 'gear' }
+];
+const route = () => { const id = (location.hash || '#home').slice(1).split('?')[0]; return ROUTES.some(r => r.id === id) ? id : 'home'; };
+function setConn() {
+  const d = $('#connDot'), t = $('#connText');
+  if (S.mode === 'live') { d.className = 'dot ok'; t.textContent = 'เชื่อมต่อ Google Sheet แล้ว'; }
+  else if (S.mode === 'demo') { d.className = 'dot demo'; t.textContent = 'โหมดตัวอย่าง (ยังไม่เชื่อม Code.gs)'; }
+  else { d.className = 'dot busy'; t.textContent = 'กำลังเชื่อมต่อ…'; }
+}
+function fillFilters() {
+  const ys = new Set([S.f.year, now.getFullYear() + 543, now.getFullYear() + 542]);
+  (S.data ? S.data.records : []).forEach(r => ys.add(Number(r.year)));
+  $('#fYear').innerHTML = [...ys].sort((a, b) => b - a).map(y => `<option value="${y}"${y == S.f.year ? ' selected' : ''}>${y}</option>`).join('');
+  $('#fMonth').innerHTML = `<option value="0"${!S.f.month ? ' selected' : ''}>ทั้งปี</option>` + TH_M.map((m, i) => `<option value="${i + 1}"${i + 1 == S.f.month ? ' selected' : ''}>${m}</option>`).join('');
+}
+function render() {
+  const id = route();
+  $('#nav').innerHTML = ROUTES.map(r => `<a class="nav-item${r.id === id ? ' active' : ''}" href="#${r.id}"><span class="nav-ico">${icon(r.ic)}</span><span class="lbl"><b>${r.th}</b><small>${r.en}</small></span></a>`).join('');
+  const rt = ROUTES.find(r => r.id === id); $('#tbTitle').textContent = rt.th; $('#tbKicker').textContent = rt.en;
+  $('#fab').classList.toggle('show', id !== 'capture');
+  fillFilters(); setConn();
+  const v = $('#view');
+  const html = id === 'capture' ? viewCapture() : id === 'summary' ? viewSummary() : id === 'history' ? viewHistory() : id === 'settings' ? viewSettings() : viewHome();
+  v.innerHTML = banner() + html;
+  hydrateIcons(v); observeUnfold(v, S._quiet); S._quiet = false;
+  if (id === 'capture') renderCap();
+}
+function banner() {
+  if (S.mode !== 'demo') return '';
+  return `<div class="banner no-print">${icon('alert')}<div><b>โหมดตัวอย่าง — ยังไม่ได้เชื่อม Code.gs กับ Apps Script</b>ตอนนี้ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น และผลที่ AI อ่านเป็นผลจำลอง (ชื่อและ HN สมมติ) เมื่อวาง Code.gs แล้ว ระบบจะให้ AI อ่านใบแจ้งยอดจริง บันทึกทุกแถวลง Google Sheet และเก็บรูปลง Google Drive ให้อัตโนมัติ</div></div>`;
+}
+const monthTitle = () => (S.f.month ? `${TH_M[S.f.month - 1]} ${S.f.year}` : `ทั้งปี ${S.f.year}`);
 
-  <!-- Audit & Multi-Photo Upload Modal -->
-  <div id="auditModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden flex items-center justify-center p-3 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 md:p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b pb-3 mb-4">
-        <h3 id="modalTitle" class="text-lg font-bold text-emerald-900 flex items-center gap-2">
-          <i class="fa-solid fa-file-circle-check text-emerald-600"></i> บันทึกตรวจรับยอดฟอกเลือด
-        </h3>
-        <button onclick="closeAuditModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <form id="auditForm" onsubmit="submitAuditForm(event)" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">แผนก / หน่วยงาน</label>
-            <select id="formUnit" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-emerald-800 bg-emerald-50/50">
-              <option value="ตึก 5/1">ไตเทียม ตึก 5/1</option>
-              <option value="ตึก 5/2">ไตเทียม ตึก 5/2</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">วันที่ตรวจรับเอกสาร</label>
-            <input type="date" id="formAuditDate" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ประจำเดือน</label>
-            <select id="formMonth" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-              <option value="1">มกราคม</option>
-              <option value="2">กุมภาพันธ์</option>
-              <option value="3">มีนาคม</option>
-              <option value="4">เมษายน</option>
-              <option value="5">พฤษภาคม</option>
-              <option value="6">มิถุนายน</option>
-              <option value="7">กรกฎาคม</option>
-              <option value="8">สิงหาคม</option>
-              <option value="9">กันยายน</option>
-              <option value="10">ตุลาคม</option>
-              <option value="11">พฤศจิกายน</option>
-              <option value="12">ธันวาคม</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ปี พ.ศ.</label>
-            <input type="number" id="formYear" value="2569" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">รอบการตรวจ (ครึ่งเดือน)</label>
-            <select id="formPeriod" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-              <option value="ครึ่งเดือนแรก (วันที่ 1-15)">ครึ่งเดือนแรก (วันที่ 1-15)</option>
-              <option value="ครึ่งเดือนหลัง (วันที่ 16-สิ้นเดือน)">ครึ่งเดือนหลัง (วันที่ 16-สิ้นเดือน)</option>
-              <option value="ทั้งเดือน">ทั้งเดือน</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Multi-Photo Upload Section -->
-        <div class="rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <label class="text-xs font-bold text-emerald-900">
-              <i class="fa-solid fa-images"></i> ถ่ายรูป / เลือกรูปใบแจ้งยอด (เพิ่มได้ไม่จำกัดจำนวนรูป)
-            </label>
-            <div class="flex gap-2">
-              <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
-                <i class="fa-solid fa-camera"></i> ถ่ายรูป / เพิ่มรูปภาพ
-                <input type="file" id="photoInput" accept="image/*" multiple class="hidden" onchange="handlePhotoSelect(event)" />
-              </label>
-              <button type="button" onclick="runAiOcr()" id="btnAiOcr"
-                      class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm flex items-center gap-1">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> ให้ AI อ่านและรวมยอด
-              </button>
-            </div>
-          </div>
-
-          <div id="photoPreviewGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2">
-            <div class="col-span-full text-center text-xs text-slate-400 py-3">
-              ยังไม่มีรูปภาพ (กดปุ่ม "ถ่ายรูป / เพิ่มรูปภาพ" เพื่อเพิ่มได้หลายหน้า)
-            </div>
-          </div>
-        </div>
-
-        <!-- Benefit Scheme & Financial Figures -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">สิทธิ์การรักษา</label>
-            <select id="formBenefitScheme" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
-              <option value="สิทธิเงินสด">สิทธิเงินสด</option>
-              <option value="จ่ายตรงกรมบัญชีกลาง">จ่ายตรงกรมบัญชีกลาง</option>
-              <option value="ประกันสังคม">ประกันสังคม</option>
-              <option value="บัตรทอง (สปสช.)">บัตรทอง (สปสช.)</option>
-              <option value="อื่นๆ">อื่นๆ</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">จำนวนเคส (ราย)</label>
-            <input type="number" id="formCaseCount" min="0" value="0" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-center" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">ยอดเรียกเก็บรวม (บาท)</label>
-            <input type="number" step="0.01" id="formTotalBilled" value="0" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-right font-semibold" />
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-emerald-700 mb-1">ไตเทียมได้รับค่าฟอกไต (บาท)</label>
-            <input type="number" step="0.01" id="formUnitShareHD" value="0" oninput="calcNetTotal()" required class="w-full rounded-xl border border-emerald-300 px-3 py-2 text-sm text-right font-bold text-emerald-800" />
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-emerald-700 mb-1">ไตเทียมได้รับค่าฉีดยา (บาท)</label>
-            <input type="number" step="0.01" id="formUnitShareMed" value="0" oninput="calcNetTotal()" required class="w-full rounded-xl border border-emerald-300 px-3 py-2 text-sm text-right font-bold text-emerald-800" />
-          </div>
-
-          <div class="col-span-full flex justify-between items-center pt-2 border-t border-slate-200">
-            <span class="text-xs font-bold text-slate-700">ยอดเงินสุทธิที่หน่วยไตเทียมได้รับ (รวมค่าฟอก+ค่ายา):</span>
-            <span id="formNetDisplay" class="text-lg font-extrabold text-emerald-700">0.00 บาท</span>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">หมายเหตุ / เลขลำดับเอกสาร</label>
-          <input type="text" id="formNote" placeholder="เช่น ลำดับที่ 27-36 วันที่ 13-14/11/69 ตรวจถูกต้องแล้ว"
-                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeAuditModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">
-            ยกเลิก
-          </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl mint-gradient text-white font-bold text-sm shadow-lg flex items-center gap-2">
-            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูลและอัปโหลดหลักฐาน
-          </button>
-        </div>
-      </form>
+/* ---------------- views: home ---------------- */
+function viewHome() {
+  const recs = filtered(), st = stats(recs), us = units(), rs = rightsIn(recs);
+  const unitCard = (u, i) => {
+    const U = st.byUnit[u] || { amount: 0, cases: 0, fee: 0, n: 0, periods: new Set(), flags: 0 };
+    const chips = S.f.month ? [1, 2].map(p => { const has = U.periods.has(S.f.month + '-' + p); return `<span class="pchip ${has ? 'ok' : 'warn'}">${has ? '✓' : '…'} งวด ${p}</span>`; }).join('') : `<span class="pchip">${U.n} รายการ</span>`;
+    return `<div class="frame stat unfold tilt glow-run ${i % 2 ? 'u2' : ''}">${corners()}<span class="glare"></span>
+      <div class="s-head"><span class="s-ic">${icon('hosp')}</span><div><div class="s-lab">${esc(u)}</div><div class="s-en">Unit total</div></div></div>
+      <div class="amt num">${money(U.amount)}<small>บาท</small></div>
+      <div class="sub"><span>${icon('users', 'ico-s')} <b>${int(U.cases)}</b> ครั้ง</span><span>ค่าฟอกไต <b>${money(U.fee)}</b></span>${U.flags ? `<span style="color:var(--crimson)"><b>${U.flags}</b> บันทึกมีจุดต้องตรวจ</span>` : ''}</div>
+      <div class="pchips">${chips}</div></div>`;
+  };
+  const rightCard = (r, i) => {
+    const R = st.byRight[r] || { amount: 0, cases: 0, fee: 0, byUnit: {} }, g = R_GRAD[i % R_GRAD.length];
+    const a1 = R.byUnit[us[0]] || 0, a2 = R.byUnit[us[1]] || 0, tot = a1 + a2 || 1;
+    return `<div class="frame stat unfold tilt glow-run glow-hover">${corners()}<span class="glare"></span>
+      <div class="s-head"><span class="s-ic" style="background:linear-gradient(160deg,${g[0]},${g[1]})">${icon('blossom')}</span><div><div class="s-lab">${esc(rl(r))}</div><div class="s-th">${int(R.cases)} ครั้ง · ค่าฟอกไต ${money(R.fee)}</div></div></div>
+      <div class="amt num" style="font-size:clamp(20px,2.2vw,26px)">${money(R.amount)}<small>บาท</small></div>
+      ${us.length >= 2 ? `<div class="splitbar"><i style="width:${a1 / tot * 100}%"></i><i style="width:${a2 / tot * 100}%"></i></div>
+      <div class="legend"><span>${esc(us[0])} ${money(a1)}</span><span>${esc(us[1])} ${money(a2)}</span></div>` : ''}</div>`;
+  };
+  const latest = [...(S.data.records || [])].sort((a, b) => String(b.updatedAt || b.date).localeCompare(String(a.updatedAt || a.date))).slice(0, 5);
+  return `
+  <section class="frame hero glow-run slow reveal">${corners()}
+    <div>
+      <div class="k">MONEY OCR</div>
+      <div class="cn">冬 · 雪 · 樱</div>
+      <h1 class="rose-text">ระบบตรวจยอดเงิน<span class="nw">ไตเทียม</span></h1>
+      <p>ถ่ายภาพใบแจ้งรายละเอียดการฟอกเลือดทุกครึ่งเดือน ให้ AI อ่านรายชื่อผู้ป่วยทีละแถว รวมยอดแยกตามสิทธิ์และหน่วยงาน เทียบกับแถวยอดรวมท้ายเอกสาร เก็บภาพเป็นหลักฐานและข้อมูลลง Google Sheet สรุปยอดรายเดือนเพื่อทำบันทึกข้อความเบิกจ่ายกับพัสดุ</p>
+      <div class="unit-btns">${us.map((u, i) => `<a class="unit-btn ${i % 2 ? 'u2' : ''}" href="#capture" data-act="cap-unit" data-u="${esc(u)}"><span class="u-ic">${icon('camera')}</span><span><b>${esc(u)}</b><small>แตะเพื่อบันทึกวันและเพิ่มรูป</small></span></a>`).join('')}</div>
     </div>
+    <div class="moon">${moonArt()}</div>
+  </section>
+
+  <div class="sec-title reveal"><span class="tag">SUMMARY</span><h3>สรุปยอด ${monthTitle()}</h3><span class="line"></span></div>
+  <section class="stat-grid top">
+    <div class="frame stat grand unfold tilt glow-run">${corners()}<span class="glare"></span><span class="cn-bg">财</span>
+      <div class="s-head"><span class="s-ic">${icon('coins')}</span><div><div class="s-lab">ยอดรวมทุกหน่วยงาน</div><div class="s-en">Grand total</div></div></div>
+      <div class="amt num">${money(st.amount)}<small>บาท</small></div>
+      <div class="sub"><span><b>${int(st.cases)}</b> ครั้ง</span><span>ค่าฟอกไตตามเอกสาร <b>${money(st.fee)}</b></span><span><b>${st.n}</b> บันทึก</span></div>
+      <div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(bahtText(st.amount))}</div>
+    </div>
+    ${us.map(unitCard).join('')}
+  </section>
+
+  <div class="sec-title reveal"><span class="tag">BY RIGHTS</span><h3>รวมแต่ละสิทธิ์การรักษา</h3><span class="line"></span></div>
+  <section class="stat-grid rights">${rs.map(rightCard).join('')}</section>
+
+  <div class="sec-title reveal"><span class="tag">LATEST</span><h3>บันทึกล่าสุด</h3><span class="line"></span><a class="btn btn-line btn-sm" href="#history">${icon('table')}ดูทั้งหมด</a></div>
+  <div class="frame panel unfold">${corners()}${latest.length ? recTable(latest, false) : '<div class="empty">ยังไม่มีข้อมูล — แตะปุ่มหน่วยงานด้านบนเพื่อเริ่มบันทึก</div>'}</div>`;
+}
+
+/* ---------------- moon art ---------------- */
+function moonArt() {
+  const petals = Array.from({ length: 9 }, (_, i) => `<use href="#blossom" class="fall" width="${8 + (i % 3) * 3}" height="${8 + (i % 3) * 3}" x="${60 + (i * 23) % 170}" y="${30 + (i * 13) % 40}" style="--d:${6 + (i % 4)}s;--dl:${-i * .9}s;--dx:${(i % 2 ? 1 : -1) * (20 + i * 4)}px;transform-box:fill-box"/>`).join('');
+  return `<svg viewBox="0 0 300 300" role="img" aria-label="ภาพประตูวงพระจันทร์ หิมะและดอกซากุระ">
+    <defs>
+      <clipPath id="mc"><circle cx="150" cy="150" r="126"/></clipPath>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c4d3"/><stop offset=".55" stop-color="#fde9ef"/><stop offset="1" stop-color="#fff8fa"/></linearGradient>
+      <radialGradient id="moonG"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g clip-path="url(#mc)">
+      <rect width="300" height="300" fill="url(#skyG)"/>
+      <circle cx="205" cy="92" r="46" fill="url(#moonG)" opacity=".9"/><circle cx="205" cy="92" r="22" fill="#fff"/>
+      <path fill="#e8c2d0" d="M20 200c30-18 44-48 70-46s34 30 56 26 34-46 62-46 38 34 58 40 30-6 40-8v134H20z"/>
+      <path fill="#d7a5b9" d="M20 228c40-8 56-34 86-32s42 26 72 24 46-30 76-26 30 16 46 20v86H20z"/>
+      <g fill="#b98aa0" transform="translate(96 150)">
+        <path d="M-2 40h4V8h-4z"/><path d="M-16 12c8 1 24 1 32 0l-4-6h-24z"/><path d="M-13 2c6 1 20 1 26 0l-4-6h-18z"/><path d="M-10-7c5 1 15 1 20 0l-4-6h-12z"/><path d="M-1-19h2v6h-2z"/>
+        <path d="M-12 12v8h24v-8M-10 2v6h20V2M-8-7v5h16v-5" fill="#c99bb0"/>
+      </g>
+      <path fill="#fff" d="M20 256c50-14 110-18 160-10s70 10 120 2v52H20z"/>
+      <g fill="#fff" opacity=".9"><circle cx="70" cy="70" r="1.6"/><circle cx="120" cy="110" r="1.2"/><circle cx="250" cy="150" r="1.4"/><circle cx="180" cy="200" r="1.2"/><circle cx="60" cy="160" r="1.3"/><circle cx="230" cy="60" r="1.1"/></g>
+      ${petals}
+    </g>
+    <circle cx="150" cy="150" r="131" fill="none" stroke="url(#rg)" stroke-width="5"/>
+    <circle cx="150" cy="150" r="124" fill="none" stroke="url(#rg)" stroke-width="1.2" stroke-dasharray="2 5"/>
+    <g class="branch">
+      <path d="M-12 40C30 44 70 62 104 92s58 38 92 40" fill="none" stroke="#5b3446" stroke-width="7" stroke-linecap="round"/>
+      <path d="M58 60c10-18 26-28 44-30M118 102c4 18 0 34-10 46M150 122c18-6 30-18 36-34" fill="none" stroke="#5b3446" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M-10 35C34 39 72 56 104 86M60 56c10-16 24-26 42-28M150 118c16-5 28-16 34-31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+      <use href="#blossom" x="26" y="30" width="22" height="22"/><use href="#blossom" x="62" y="44" width="18" height="18"/>
+      <use href="#blossom" x="90" y="22" width="20" height="20"/><use href="#blossom" x="96" y="74" width="24" height="24"/>
+      <use href="#blossom" x="128" y="96" width="18" height="18"/><use href="#blossom" x="104" y="136" width="20" height="20"/>
+      <use href="#blossom" x="166" y="110" width="22" height="22"/><use href="#blossom" x="178" y="78" width="16" height="16"/>
+      <use href="#blossom" x="196" y="124" width="14" height="14"/>
+      <g fill="#f19ab4"><circle cx="48" cy="58" r="3"/><circle cx="140" cy="88" r="2.6"/><circle cx="188" cy="102" r="2.4"/></g>
+    </g>
+    <g transform="translate(232 232) rotate(-8)"><rect x="-20" y="-20" width="40" height="40" rx="6" fill="#a8213f"/><rect x="-16" y="-16" width="32" height="32" rx="4" fill="none" stroke="#ffe7ee" stroke-width="1.2"/>
+      <text x="0" y="9" text-anchor="middle" font-family="Ma Shan Zheng, KaiTi, serif" font-size="26" fill="#ffeef2">财</text></g>
+  </svg>`;
+}
+/* ---------------- views: capture ---------------- */
+function newCap(unit) {
+  const d = new Date(), day = d.getDate();
+  let m = d.getMonth() + 1, y = d.getFullYear() + 543, p = 1;
+  if (day <= 15) { p = 2; m -= 1; if (m < 1) { m = 12; y -= 1; } }  // ตรวจต้นเดือน = ยอดงวด 2 ของเดือนก่อน
+  return { id: '', unit: unit || '', date: todayISO(), year: y, month: m, period: p, note: '', imgs: [], extra: [], docs: {}, createdAt: '' };
+}
+const isRead = im => im.status === 'read' || im.status === 'saved' || im.status === 'error';
+// สิทธิ์ของรูป: ถ้า AI ไม่เห็นหัวเอกสาร (หน้าต่อ) ใช้สิทธิ์ของรูปก่อนหน้า
+function imRight(c, i) {
+  for (let k = i; k >= 0; k--) if (c.imgs[k] && c.imgs[k].right) return c.imgs[k].right;
+  const f = c.imgs.find(im => im.right); return f ? f.right : rights()[0];
+}
+function capFromRecord(r) {
+  const imgs = (r.images || []).map(im => ({ key: uid('k'), name: im.name, thumb: im.thumb || im.url, data: null, hash: im.hash, saved: im, status: 'saved', right: '', header: null, rows: [], printed: null }));
+  const extra = [], docs = {};
+  (r.docs || []).forEach(d => {
+    (d.imgs || []).forEach(i => { if (imgs[i]) { imgs[i].right = d.right; imgs[i].header = { company: d.company || '', rate: d.rate || 0 }; } });
+    (d.rows || []).forEach(x => {
+      const row = normRow({ ...x, date: x.dateRaw != null ? x.dateRaw : thShort(x.date) });
+      if (x.img >= 0 && imgs[x.img] && imgs[x.img].right === d.right) imgs[x.img].rows.push(row); else extra.push({ ...row, right: d.right });
+    });
+    docs[d.right] = { printed: d.printed || null, rate: d.rate || 0 };
+  });
+  return { id: r.id, unit: r.unit, date: r.date, year: r.year, month: r.month, period: r.period, note: r.note || '', imgs, extra, docs, createdAt: r.createdAt };
+}
+function viewCapture() {
+  if (!S.cap) S.cap = newCap(S._presetUnit || '');
+  S._presetUnit = '';
+  return `<section class="page-head reveal"><div class="kicker">CAPTURE · AI READ</div><h2 class="rose-text">${S.cap.id ? 'แก้ไข / เพิ่มรูปในบันทึก' : 'บันทึกยอดจากใบแจ้งยอด'}</h2><p>เลือกหน่วยงาน → ถ่ายใบแจ้งรายละเอียดการฟอกเลือดทุกหน้า (ไม่จำกัดจำนวน) → ให้ AI อ่าน → ตรวจทานแล้วบันทึก</p>${divider()}</section>
+    <div id="capBody"></div>`;
+}
+
+/* รวมรูปเป็น "เอกสาร" ตามสิทธิ์ → เรียงลำดับ ตัดแถวซ้ำ เติมวันที่ แล้วตรวจความถูกต้อง */
+function capDocs(c) {
+  const order = [], map = {};
+  const grp = r => map[r] || (order.push(r), map[r] = { right: r, imgs: [], raw: [] });
+  c.imgs.forEach((im, i) => { if (!isRead(im)) return; const g = grp(imRight(c, i)); g.imgs.push(i); (im.rows || []).forEach((x, j) => g.raw.push({ ...x, src: `i${i}:${j}`, img: i })); });
+  c.extra.forEach((x, j) => grp(x.right).raw.push({ ...x, src: `m:${j}`, img: -1 }));
+  return order.map(r => buildDoc(c, map[r]));
+}
+function buildDoc(c, g) {
+  const D = { right: g.right, imgs: g.imgs, checks: [], diff: [] };
+  const raw = g.raw.map((x, o) => ({ ...x, _o: o }));
+  raw.sort((a, b) => (a.seq === '' ? 1e9 : a.seq) - (b.seq === '' ? 1e9 : b.seq) || a._o - b._o);
+  const bySeq = {};
+  raw.forEach(x => {
+    if (x.seq === '') return; const p = bySeq[x.seq];
+    if (!p) { bySeq[x.seq] = x; return; }
+    if (p.hn === x.hn && eq(p.total, x.total)) x.dup = true; else { x.clash = p.clash = true; }
+  });
+  let last = '';
+  raw.forEach(x => { if (x.dup) return; const d = parseTD(x.date); x.eff = d || last; if (d) last = d; });
+  const live = raw.filter(x => !x.dup);
+  D.rows = raw; D.live = live; D.sum = colSum(live); D.cases = live.length;
+
+  const ov = c.docs[g.right] || {}, hs = g.imgs.map(i => c.imgs[i].header || {});
+  const pick = k => (hs.find(h => h[k]) || {})[k] || '';
+  D.hdr = { company: pick('company'), unit: pick('unit'), month: num(pick('month')), year: num(pick('year')) };
+  D.rate = ov.rate != null && ov.rate !== '' ? num(ov.rate) : num(pick('rate'));
+  const prs = g.imgs.map(i => c.imgs[i].printed).filter(Boolean);
+  D.printed = ov.printed !== undefined ? ov.printed : (prs[prs.length - 1] || null);
+
+  const C = D.checks, flag = (x, k, m) => { (x.bad = x.bad || {})[k] = m; };
+  // 1) ลำดับที่ขาดหาย = ถ่ายไม่ครบหน้า
+  const seqs = live.map(x => x.seq).filter(s => s !== '').sort((a, b) => a - b);
+  if (seqs.length) {
+    const miss = []; let ex = 1;
+    seqs.forEach(s => { if (s > ex) miss.push(s - 1 === ex ? `${ex}` : `${ex}–${s - 1}`); ex = Math.max(ex, s + 1); });
+    if (miss.length) C.push(['bad', `ไม่พบลำดับที่ ${miss.join(', ')} — อาจถ่ายไม่ครบทุกหน้า หรือ AI อ่านข้ามแถว`]);
+  }
+  const dupN = raw.filter(x => x.dup).length;
+  if (dupN) C.push(['warn', `พบแถวซ้ำ ${dupN} แถว (ลำดับที่และข้อมูลเหมือนกัน อาจถ่ายหน้าเดิมซ้ำ) ระบบไม่นับซ้ำให้แล้ว`]);
+  const clash = [...new Set(raw.filter(x => x.clash).map(x => x.seq))];
+  if (clash.length) { raw.filter(x => x.clash).forEach(x => flag(x, 'seq', 'ลำดับที่ซ้ำแต่ข้อมูลต่างกัน')); C.push(['bad', `ลำดับที่ ${clash.join(', ')} ซ้ำกันแต่ข้อมูลต่างกัน — ตรวจสอบ`]); }
+  // 2) บวกเลขในแถว: ยอดรวม = ไตเทียมได้รับค่าฟอกไต + ไตเทียมได้รับค่าฉีดยา
+  const ar = live.filter(x => !eq(x.total, num(x.recvFee) + num(x.recvInj)));
+  ar.forEach(x => flag(x, 'total', 'ยอดรวม ≠ ได้รับค่าฟอกไต + ได้รับค่าฉีดยา'));
+  if (ar.length) C.push(['warn', `${ar.length} แถว ยอดรวมไม่เท่ากับ ไตเทียมได้รับค่าฟอกไต + ไตเทียมได้รับค่าฉีดยา (ลำดับที่ ${ar.slice(0, 6).map(x => x.seq || '–').join(', ')}${ar.length > 6 ? ' …' : ''})`]);
+  // 3) ราคาต่อครั้งตามหัวเอกสาร
+  if (D.rate) {
+    const off = live.filter(x => num(x.fee) && !eq(x.fee, D.rate));
+    off.forEach(x => flag(x, 'fee', `ค่าฟอกไตไม่ตรงราคา ${money(D.rate)}`));
+    if (off.length) C.push(['warn', `${off.length} แถว ค่าฟอกไตไม่ตรงกับราคาที่หัวเอกสาร (${money(D.rate)} บาท)`]);
+  }
+  // 4) ราคาเดียวกันควรได้รับเท่ากัน
+  const cnt = {}; live.forEach(x => { const k = num(x.fee) + '|' + num(x.recvFee); cnt[k] = (cnt[k] || 0) + 1; });
+  const best = {}; Object.entries(cnt).forEach(([k, n]) => { const f = k.split('|')[0]; if (!best[f] || n > best[f][1]) best[f] = [k, n]; });
+  const odd = live.filter(x => { const f = String(num(x.fee)), b = best[f]; return b && b[1] >= 2 && b[0] !== f + '|' + num(x.recvFee); });
+  odd.forEach(x => flag(x, 'recvFee', `ต่างจากแถวอื่นที่ราคาเดียวกัน (ส่วนใหญ่ ${money(best[String(num(x.fee))][0].split('|')[1])})`));
+  if (odd.length) C.push(['warn', `${odd.length} แถว ยอดที่ไตเทียมได้รับต่างจากแถวอื่นที่ค่าฟอกไตเท่ากัน`]);
+  // 5) เทียบกับแถวยอดรวมท้ายเอกสาร
+  if (D.printed) {
+    D.diff = CK.filter(k => !eq(D.sum[k], D.printed[k]));
+    if (D.diff.length) {
+      const k0 = D.diff.includes('total') ? 'total' : D.diff[0], less = num(D.sum[k0]) < num(D.printed[k0]);
+      C.push(['bad', `ยอดรวมจากรายการไม่ตรงกับแถวยอดรวมท้ายเอกสาร: ${D.diff.map(k => `${COL_N[k]} ${num(D.sum[k]) > num(D.printed[k]) ? 'เกิน' : 'ขาด'} ${money(Math.abs(D.sum[k] - num(D.printed[k])))}`).join(' · ')} — ${less ? 'อาจมีแถวที่ถ่ายหรืออ่านไม่ครบ' : 'อาจมีแถวเกิน/ซ้ำ หรือเอกสารบวกเลขผิด'}`]);
+    }
+  } else if (live.length) C.push(['warn', 'ไม่พบแถวยอดรวมท้ายเอกสาร — ถ่ายหน้าสุดท้ายให้ครบ หรือกด "ราคา / ยอดท้ายเอกสาร" เพื่อกรอกเอง']);
+  // 6) HN เดียวกัน ฟอกซ้ำวันเดียวกัน
+  const hd = {}; live.forEach(x => { if (x.hn && x.eff) (hd[x.hn + '|' + x.eff] = hd[x.hn + '|' + x.eff] || []).push(x); });
+  const dd = Object.values(hd).filter(a => a.length > 1);
+  dd.forEach(a => a.forEach(x => flag(x, 'hn', 'HN เดียวกันมีรายการซ้ำวันเดียวกัน')));
+  if (dd.length) C.push(['bad', `HN เดียวกันมีรายการซ้ำในวันเดียวกัน ${dd.length} ราย (${dd.slice(0, 4).map(a => `HN ${esc(a[0].hn)} ${thShort(a[0].eff)}`).join(', ')}) — เสี่ยงเรียกเก็บซ้ำ`]);
+  // 7) วันที่อยู่นอกงวดที่เลือก
+  const out = live.filter(x => x.eff && !inPeriod(x.eff, c));
+  out.forEach(x => flag(x, 'date', 'วันที่ไม่อยู่ในงวดที่เลือก'));
+  if (out.length) C.push(['warn', `${out.length} แถว วันที่ไม่อยู่ใน${periodLabel(c.period)} เดือน${TH_M[c.month - 1]} ${c.year}`]);
+  // 8) ข้อมูลไม่ครบ
+  const inc = live.filter(x => !x.hn || !x.name);
+  inc.forEach(x => flag(x, x.hn ? 'name' : 'hn', 'ข้อมูลไม่ครบ'));
+  if (inc.length) C.push(['warn', `${inc.length} แถว ไม่มี HN หรือชื่อ-สกุล`]);
+  return D;
+}
+function capWarnings(c, docs) {
+  const w = [];
+  const dupIn = c.imgs.filter(im => im.dup);
+  if (dupIn.length) w.push(['bad', `มีรูปซ้ำ ${dupIn.length} รูป (เคยอัปโหลดแล้ว หรือเลือกซ้ำ) — ตรวจสอบเพื่อไม่ให้นับเงินซ้ำ`]);
+  const same = (S.data.records || []).filter(r => r.id !== c.id && r.unit === c.unit && r.year == c.year && r.month == c.month && r.period == c.period);
+  if (c.unit && same.length) w.push(['warn', `${esc(c.unit)} ${periodLabel(c.period)} เดือน${TH_M[c.month - 1]} ${c.year} มีบันทึกแล้ว ${same.length} รายการ (ยอด ${money(same.reduce((a, r) => a + recTotal(r), 0))} บาท) — ตรวจสอบไม่ให้ซ้ำ`]);
+  const unread = c.imgs.filter(im => im.status === 'new' || im.status === 'error');
+  if (unread.length) w.push(['warn', `ยังไม่ได้ให้ AI อ่าน หรืออ่านไม่สำเร็จ ${unread.length} รูป`]);
+  // หัวเอกสารไม่ตรงกับที่เลือก
+  const seenU = new Set(), seenM = new Set();
+  docs.forEach(D => {
+    const h = D.hdr, hu = h.unit ? matchUnit(h.unit) : '';
+    if (c.unit && h.unit && hu !== c.unit && !seenU.has(h.unit)) { seenU.add(h.unit); w.push(['warn', `เอกสาร${esc(rl(D.right))} ระบุ "${esc(h.unit)}" แต่เลือก ${esc(c.unit)}`, hu ? { k: 'unit', v: hu } : null]); }
+    if (h.month >= 1 && h.month <= 12 && (h.month != c.month || (h.year && h.year != c.year)) && !seenM.has(h.month + '-' + h.year)) { seenM.add(h.month + '-' + h.year); w.push(['warn', `เอกสาร${esc(rl(D.right))} เป็นของเดือน${TH_M[h.month - 1]} ${h.year || ''} แต่เลือกเดือน${TH_M[c.month - 1]} ${c.year}`, { k: 'month', v: h.month, y: h.year || c.year }]); }
+  });
+  const effs = docs.flatMap(D => D.live.map(x => x.eff)).filter(Boolean);
+  if (effs.length) {
+    const p1 = effs.filter(d => +d.slice(8) <= 15).length, p2 = effs.length - p1, sug = p1 >= p2 ? 1 : 2;
+    if (sug != c.period && Math.max(p1, p2) >= effs.length * .6) w.push(['warn', `วันที่ฟอกส่วนใหญ่ในเอกสารอยู่ใน${periodLabel(sug)} แต่เลือก${periodLabel(c.period)}`, { k: 'period', v: sug }]);
+  }
+  // HN+วันที่ เดียวกันอยู่คนละสิทธิ์ในชุดนี้
+  const idx = {}; docs.forEach(D => D.live.forEach(x => { if (x.hn && x.eff) { const k = x.hn + '|' + x.eff; (idx[k] = idx[k] || []).push([D, x]); } }));
+  const cross = Object.values(idx).filter(a => new Set(a.map(p => p[0].right)).size > 1);
+  cross.forEach(a => a.forEach(([, x]) => { (x.bad = x.bad || {}).hn = 'HN เดียวกันวันเดียวกันอยู่คนละสิทธิ์'; }));
+  if (cross.length) w.push(['bad', `HN เดียวกันวันเดียวกันอยู่คนละสิทธิ์ ${cross.length} ราย (${cross.slice(0, 3).map(a => `HN ${esc(a[0][1].hn)} ${thShort(a[0][1].eff)}`).join(', ')}) — ตรวจสอบการเรียกเก็บซ้ำซ้อน`]);
+  // เคยบันทึกแล้วในบันทึกอื่น
+  const saved = savedIndex(c.id), hits = [];
+  docs.forEach(D => D.live.forEach(x => { const s = x.hn && x.eff && saved[x.hn + '|' + x.eff]; if (s) { hits.push([x, s]); (x.bad = x.bad || {}).hn = `เคยบันทึกแล้ว: ${s.r.unit} ${TH_MS[s.r.month - 1]} ${s.r.year} งวด ${s.r.period}`; } }));
+  if (hits.length) w.push(['bad', `${hits.length} แถว (HN + วันที่ฟอก) เคยบันทึกแล้วในบันทึกอื่น เช่น ${hits.slice(0, 3).map(([x, s]) => `HN ${esc(x.hn)} ${thShort(x.eff)} → ${esc(s.r.unit)} งวด ${s.r.period}`).join(', ')} — เสี่ยงเบิกซ้ำ`]);
+  return w;
+}
+const wbox = ([k, m, fx]) => `<div class="warn-box ${k === 'bad' ? 'bad' : ''}">${icon('alert')}<span>${m}</span>${fx ? `<button class="btn btn-line btn-sm fix" data-act="fix" data-k="${fx.k}" data-v="${esc(fx.v)}" data-y="${fx.y || ''}">ปรับตามเอกสาร</button>` : ''}</div>`;
+const rOpts = sel => (rights().includes(sel) ? rights() : [...rights(), sel]).map(r => `<option${r === sel ? ' selected' : ''}>${esc(r)}</option>`).join('');
+
+function docBlock(c, D) {
+  const h = D.hdr;
+  const chips = [h.company && `<span class="chip">${esc(h.company)}</span>`,
+    h.unit && `<span class="chip ${c.unit && matchUnit(h.unit) !== c.unit ? 'warn' : ''}">${esc(h.unit)}</span>`,
+    h.month >= 1 && h.month <= 12 && `<span class="chip ${h.month != c.month || (h.year && h.year != c.year) ? 'warn' : ''}">${TH_M[h.month - 1]} ${h.year || ''}</span>`,
+    D.rate && `<span class="chip">ราคา ${money(D.rate)} บาท/ครั้ง</span>`,
+    `<span class="chip">${D.imgs.length} หน้า · ${int(D.cases)} ครั้ง</span>`].filter(Boolean).join('');
+  const badT = x => x.bad ? Object.values(x.bad).join(' · ') : '';
+  const td = (x, k, v, cls = '') => `<td class="${cls}${x.bad && x.bad[k] ? ' bad' : ''}">${v}</td>`;
+  const dateTxt = x => x.date ? esc(x.date) : x.eff ? `<span class="fill" title="ใช้วันที่ของแถวก่อนหน้า">${thShort(x.eff)}</span>` : '–';
+  const table = `<div class="rt-wrap cap"><table class="rt"><thead><tr><th>ลำดับ</th><th>ว/ด/ป HD</th><th>HN</th><th>ชื่อ-สกุล</th>${CK.map(k => `<th class="r">${COL_H[k]}</th>`).join('')}<th class="r">รูป</th></tr></thead>
+    <tbody>${D.rows.map(x => `<tr class="${x.dup ? 'dup' : ''}" data-act="r-edit" data-src="${x.src}" title="${esc(x.dup ? 'แถวซ้ำ (ไม่นับ)' : badT(x) || 'แตะเพื่อแก้ไข')}">
+      ${td(x, 'seq', x.seq === '' ? '–' : x.seq)}${td(x, 'date', dateTxt(x))}${td(x, 'hn', esc(x.hn) || '–')}${td(x, 'name', esc(x.name) || '–')}
+      ${CK.map(k => td(x, k, mz(x[k]), 'r num')).join('')}<td class="r">${x.img >= 0 ? x.img + 1 : '<span class="z">เพิ่มเอง</span>'}</td></tr>`).join('') || `<tr><td colspan="${CK.length + 5}" class="empty">ยังไม่มีแถวรายการ</td></tr>`}</tbody>
+    <tfoot><tr><td colspan="4">รวม ${int(D.cases)} ครั้ง</td>${CK.map(k => `<td class="r num">${money(D.sum[k])}</td>`).join('')}<td></td></tr></tfoot></table></div>`;
+  const cards = `<div class="rcards">${D.rows.map(x => `<div class="rc ${x.dup ? 'dup' : ''} ${x.bad && !x.dup ? 'bad' : ''}" data-act="r-edit" data-src="${x.src}">
+      <div class="a"><span><b>#${x.seq === '' ? '–' : x.seq}</b> · ${x.date ? esc(x.date) : (thShort(x.eff) || '–')} · HN ${esc(x.hn) || '–'}</span><span>รูป ${x.img >= 0 ? x.img + 1 : '–'}</span></div>
+      <div class="n">${esc(x.name) || '–'}</div>
+      <div class="v"><span>ค่าฟอกไต ${money(x.fee)}${num(x.drug) ? ' · ยา ' + money(x.drug) : ''}${num(x.other) ? ' · อื่น ๆ ' + money(x.other) : ''}${num(x.filter) ? ' · ตัวกรอง ' + money(x.filter) : ''} · ได้รับ ${money(x.recvFee)}${num(x.recvInj) ? ' + ' + money(x.recvInj) : ''}</span><b>${money(x.total)}</b></div>
+      ${x.dup ? '<div class="m">แถวซ้ำ — ไม่นับ</div>' : x.bad ? `<div class="m">${esc(badT(x))}</div>` : ''}</div>`).join('')}
+    <div class="rc-sum"><span>รวม ${int(D.cases)} ครั้ง</span><span>${money(D.sum.total)} บาท</span></div></div>`;
+  const P = D.printed, showK = CK.filter(k => num(D.sum[k]) || (P && num(P[k])) || k === 'fee' || k === 'total');
+  const cmp = `<table class="sum-tbl cmp"><thead><tr><th>เทียบท้ายเอกสาร</th><th>รวมจากแถว</th><th>ท้ายเอกสาร</th><th>ผล</th></tr></thead><tbody>
+    ${showK.map(k => `<tr><td>${COL_N[k]}</td><td class="num">${money(D.sum[k])}</td><td class="num">${P ? money(P[k]) : '–'}</td><td>${!P ? '<span class="badge info">ไม่มี</span>' : eq(D.sum[k], P[k]) ? `<span class="badge ok">${icon('check')}ตรง</span>` : `<span class="badge bad">${icon('alert')}${num(D.sum[k]) > num(P[k]) ? '+' : '−'}${money(Math.abs(D.sum[k] - num(P[k])))}</span>`}</td></tr>`).join('')}</tbody></table>`;
+  const checks = D.checks.length ? D.checks.map(wbox).join('') : `<div class="warn-box ok">${icon('check')}<span>ตรวจแล้วไม่พบจุดผิดปกติในเอกสารนี้</span></div>`;
+  return `<div class="doc-grp">
+    <div class="doc-head"><div class="dh-l"><span class="dh-ic">${icon('doc')}</span><div><div class="dh-t">สิทธิ <select class="inp" data-docr="${esc(D.right)}" title="เปลี่ยนสิทธิ์ของเอกสารนี้">${rOpts(D.right)}</select></div><div class="chips">${chips}</div></div></div>
+      <div class="dh-r"><div class="v num">${money(D.sum.total)}</div><small>ยอดรวม (บาท)</small></div></div>
+    <div class="pages">${D.imgs.map(i => { const im = c.imgs[i]; return `<div class="pg"><img src="${esc(im.thumb)}" alt="รูปที่ ${i + 1}" data-act="zoom" data-i="${i}"><span>รูปที่ ${i + 1} · ${im.status === 'error' ? `<b style="color:var(--crimson)" title="${esc(im.err || '')}">อ่านไม่สำเร็จ</b>` : `${(im.rows || []).length} แถว${im.printed ? ' · มียอดท้าย' : ''}`}</span><select class="inp" data-imr="${i}" title="ย้ายรูปนี้ไปเอกสารสิทธิ์อื่น">${rOpts(imRight(c, i))}</select></div>`; }).join('')}</div>
+    ${table}${cards}
+    <div class="doc-foot"><div class="tbl-wrap">${cmp}</div><div class="checks">${checks}</div></div>
+    <div class="btn-row" style="justify-content:flex-start;margin-top:12px"><button class="btn btn-line btn-sm" data-act="r-add" data-r="${esc(D.right)}">${icon('plus')}เพิ่มแถว</button><button class="btn btn-line btn-sm" data-act="doc-meta" data-r="${esc(D.right)}">${icon('edit')}ราคา / ยอดท้ายเอกสาร</button></div>
+  </div>`;
+}
+
+function renderCap() {
+  const box = $('#capBody'); if (!box) return;
+  const c = S.cap, us = units(), docs = capDocs(c), warns = capWarnings(c, docs);
+  const stepN = !c.unit ? 1 : !c.imgs.length ? 2 : c.imgs.some(im => im.status === 'new' || im.status === 'reading') ? 3 : 4;
+  const years = [...new Set([c.year - 1, c.year, c.year + 1, now.getFullYear() + 543])].sort();
+  const reading = c.imgs.filter(im => im.status === 'reading').length, readable = c.imgs.filter(im => im.status === 'new' || im.status === 'error').length;
+  const T = { cases: 0, fee: 0, total: 0 }; docs.forEach(D => { T.cases += D.cases; T.fee += D.sum.fee; T.total += D.sum.total; });
+  const docBad = docs.flatMap(D => D.checks.filter(x => x[0] === 'bad').map(x => ['bad', `${esc(rl(D.right))}: ${x[1]}`]));
+  const allW = [...warns, ...docBad];
+  const stTxt = { new: 'รอ AI อ่าน', reading: 'กำลังอ่าน…', read: 'อ่านแล้ว', saved: 'บันทึกแล้ว', error: 'อ่านไม่สำเร็จ' };
+  box.innerHTML = `
+  <div class="steps">${['เลือกหน่วยงาน', 'ถ่าย/เลือกรูป', 'AI อ่าน', 'ตรวจทานและบันทึก'].map((s, i) => `<span class="step ${i + 1 === stepN ? 'on' : i + 1 < stepN ? 'done' : ''}"><i>${i + 1 < stepN ? '✓' : i + 1}</i>${s}</span>`).join('')}</div>
+  <div class="frame panel">${corners()}
+    <h3>${icon('hosp')}1. หน่วยงาน และวันที่ตรวจ</h3><p class="hint">แตะปุ่มหน่วยงาน ระบบบันทึกวันที่ตรวจให้ แก้ไขเดือน/งวดของยอดได้</p>
+    <div class="unit-pick">${us.map((u, i) => `<button class="unit-btn ${i % 2 ? 'u2' : ''} ${c.unit === u ? 'sel' : ''}" data-act="pick-unit" data-u="${esc(u)}"><span class="u-ic">${icon('hosp')}</span><span><b>${esc(u)}</b><small>${c.unit === u ? 'เลือกแล้ว' : 'แตะเพื่อเลือก'}</small></span></button>`).join('')}</div>
+    <div class="row3" style="margin-top:14px">
+      <div class="field"><label>วันที่ตรวจ/บันทึก</label><input class="inp" type="date" data-cf="date" value="${esc(c.date)}"></div>
+      <div class="field"><label>ยอดของเดือน</label><select class="inp" data-cf="month">${TH_M.map((m, i) => `<option value="${i + 1}"${i + 1 == c.month ? ' selected' : ''}>${m}</option>`).join('')}</select></div>
+      <div class="field"><label>ปี พ.ศ.</label><select class="inp" data-cf="year">${years.map(y => `<option${y == c.year ? ' selected' : ''}>${y}</option>`).join('')}</select></div>
+    </div>
+    <div class="row2"><div class="field"><label>งวด</label><select class="inp" data-cf="period"><option value="1"${c.period == 1 ? ' selected' : ''}>${periodLabel(1)}</option><option value="2"${c.period == 2 ? ' selected' : ''}>${periodLabel(2)}</option></select></div>
+      <div class="field"><label>หมายเหตุ</label><input class="inp" data-cf="note" value="${esc(c.note)}" placeholder="ถ้ามี"></div></div>
   </div>
 
-  <script>
-    const GAS_URL = '[https://script.google.com/macros/s/AKfycbwZ3F-P20PvaCeBttgHnynHqZ5cpo5Tg67choBOvhpFn0tM0j8CPC3TSFkoFBWDiH0JnA/exec](https://script.google.com/macros/s/AKfycbwZ3F-P20PvaCeBttgHnynHqZ5cpo5Tg67choBOvhpFn0tM0j8CPC3TSFkoFBWDiH0JnA/exec)';
-    const SCHEMES = ['สิทธิเงินสด', 'จ่ายตรงกรมบัญชีกลาง', 'ประกันสังคม', 'บัตรทอง (สปสช.)', 'อื่นๆ'];
-    const MONTH_NAMES = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  <div class="frame panel">${corners()}
+    <h3>${icon('images')}2. ภาพใบแจ้งยอด <small style="font-family:var(--f-th);font-size:14px;color:var(--muted);font-weight:500">(${c.imgs.length} รูป · ไม่จำกัดจำนวน)</small></h3>
+    <p class="hint">ถ่ายทุกหน้าของทุกสิทธิ์ได้ในครั้งเดียว ระบบจะรวมหน้าที่เป็นสิทธิ์เดียวกันให้เอง ควรถ่ายให้เห็นแถวยอดรวมท้ายเอกสารด้วย</p>
+    <div class="drop" id="drop">
+      <div class="big">ถ่ายภาพ หรือเลือกรูปเอกสาร</div>
+      <div style="color:var(--muted);font-size:14px">ลากไฟล์มาวางได้บนคอมพิวเตอร์ · เลือกได้หลายรูปพร้อมกัน</div>
+      <div class="btn-row"><button class="btn btn-rose" data-act="cam">${icon('camera')}ถ่ายรูป</button><button class="btn btn-line" data-act="lib">${icon('images')}เลือกจากคลังภาพ</button></div>
+    </div>
+    ${c.imgs.length ? `<div class="thumbs">${c.imgs.map((im, i) => `<div class="thumb ${im.status === 'reading' ? 'scan' : ''}"><img src="${esc(im.thumb)}" alt="รูปที่ ${i + 1}" data-act="zoom" data-i="${i}"><span class="t-no">${i + 1}</span>
+      <button class="t-del" data-act="img-del" data-i="${i}" title="นำรูปออก">${icon('close')}</button>
+      <span class="t-st ${im.dup ? 'bad' : im.status === 'read' || im.status === 'saved' ? 'ok' : im.status === 'reading' ? 'run' : im.status === 'error' ? 'bad' : 'warn'}">${im.dup ? 'รูปซ้ำ' : stTxt[im.status]}${isRead(im) && im.status !== 'error' ? ' · ' + esc(imRight(c, i)) : ''}</span></div>`).join('')}</div>` : ''}
+    ${c.imgs.length ? `<div class="btn-row" style="justify-content:center;margin-top:14px"><button class="btn btn-gold" data-act="ocr-all" ${!readable || reading ? 'disabled' : ''}>${reading ? '<span class="spinner"></span>กำลังอ่าน…' : icon('scan') + `ให้ AI อ่าน ${readable ? readable + ' รูป' : '(อ่านครบแล้ว)'}`}</button></div>
+    ${reading || S._ocrTotal ? `<div class="progress"><i style="width:${S._ocrTotal ? (S._ocrDone / S._ocrTotal * 100) : 0}%"></i></div>` : ''}` : ''}
+  </div>
 
-    let allRecords = [];
-    let selectedPhotos = []; // { base64, mimeType, name }
+  ${docs.length ? `<div class="frame panel">${corners()}
+    <h3>${icon('shield')}3. ตรวจทานผลที่ AI อ่าน <small style="font-family:var(--f-th);font-size:14px;color:var(--muted);font-weight:500">(${docs.length} เอกสาร)</small></h3>
+    <p class="hint">รวมหน้าของสิทธิ์เดียวกัน เรียงตามลำดับที่ ตัดแถวซ้ำ เติมวันที่ที่เว้นว่างตามแถวก่อนหน้า แล้วเทียบกับแถวยอดรวมท้ายเอกสาร · ช่องสีแดง = ต้องตรวจ · แตะแถวเพื่อแก้ไข</p>
+    ${docs.map(D => docBlock(c, D)).join('')}
+  </div>` : ''}
 
-    // Init
-    window.addEventListener('DOMContentLoaded', () => {
-      const now = new Date();
-      document.getElementById('filterMonth').value = String(now.getMonth() + 1);
-      document.getElementById('filterYear').value = String(now.getFullYear() + 543);
-      fetchRecords();
-    });
-
-    function formatMoney(num) {
-      return Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    async function fetchRecords() {
+  <div class="frame panel glow-run slow">${corners()}
+    <h3>${icon('coins')}4. สรุปยอดที่จะบันทึก</h3>
+    <p class="hint">${c.unit ? esc(c.unit) : 'ยังไม่ได้เลือกหน่วยงาน'} · ${periodLabel(c.period)} · เดือน${TH_M[c.month - 1]} ${c.year} · ตรวจเมื่อ ${thDate(c.date)}</p>
+    <div class="tbl-wrap"><table class="sum-tbl"><thead><tr><th>สิทธิ์การรักษา</th><th>ครั้ง</th><th class="hide-m">ค่าฟอกไต</th><th>ยอดรวม (บาท)</th></tr></thead>
+      <tbody>${docs.map(D => `<tr><td>${esc(rl(D.right))}<span class="sub-b">${!D.printed ? '<span class="badge info">ไม่มียอดท้ายเอกสาร</span>' : D.diff.length ? `<span class="badge bad">${icon('alert')}ไม่ตรงท้ายเอกสาร</span>` : `<span class="badge ok">${icon('check')}ตรงท้ายเอกสาร</span>`}</span></td><td class="num">${int(D.cases)}</td><td class="num hide-m">${money(D.sum.fee)}</td><td class="num">${money(D.sum.total)}</td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">ยังไม่มีรายการ — ถ่ายรูปแล้วกด "ให้ AI อ่าน"</td></tr>'}</tbody>
+      <tfoot><tr><td>รวมทั้งสิ้น</td><td class="num">${int(T.cases)}</td><td class="num hide-m">${money(T.fee)}</td><td class="num">${money(T.total)}</td></tr></tfoot></table></div>
+    <div class="baht-txt">(${bahtText(T.total)})</div>
+    <div class="warns">${allW.length ? allW.map(wbox).join('') : `<div class="warn-box ok">${icon('check')}<span>ตรวจแล้วไม่พบจุดผิดปกติ</span></div>`}</div>
+    <div class="btn-row">
+      ${c.id ? `<button class="btn btn-line" data-act="cap-cancel">ยกเลิกการแก้ไข</button>` : `<button class="btn btn-line" data-act="cap-reset">ล้างฟอร์ม</button>`}
+      <button class="btn btn-rose" data-act="cap-save" ${S._saving ? 'disabled' : ''}>${S._saving ? `<span class="spinner"></span>${esc(S._saving)}` : icon('save') + 'บันทึก'}</button>
+    </div>
+  </div>`;
+  hydrateIcons(box);
+}
+async function addFiles(files) {
+  const c = S.cap; if (!c) return;
+  files = [...files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|heic|webp)$/i.test(f.name));
+  if (!files.length) return;
+  const knownHash = new Set((S.data.records || []).filter(r => r.id !== c.id).flatMap(r => (r.images || []).map(i => i.hash)).filter(Boolean));
+  toast(`กำลังเตรียม ${files.length} รูป…`);
+  for (const f of files) {
+    try {
+      const buf = await f.arrayBuffer(), hash = await sha(buf);
+      const data = await compress(f, 2000, .86), thumb = await compress(f, 420, .75);
+      const dup = knownHash.has(hash) || c.imgs.some(im => im.hash === hash);
+      c.imgs.push({ key: uid('k'), name: f.name || 'photo.jpg', data, thumb, hash, dup, status: 'new', right: '', header: null, rows: [], printed: null });
+    } catch (e) { toast('เปิดรูป ' + (f.name || '') + ' ไม่ได้: ' + e.message, true); }
+  }
+  renderCap();
+}
+async function ocrAll() {
+  const c = S.cap, todo = c.imgs.filter(im => im.status === 'new' || im.status === 'error');
+  if (!todo.length) return;
+  S._ocrTotal = todo.length; S._ocrDone = 0;
+  todo.forEach(im => { im.status = 'reading'; im.err = ''; }); renderCap();
+  const q = [...todo];
+  const worker = async () => {
+    while (q.length) {
+      const im = q.shift();
       try {
-        const res = await fetch(`${GAS_URL}?action=getData`);
-        const data = await res.json();
-        if (data.status === 'success') {
-          allRecords = data.records || [];
-          renderDashboard();
-        }
-      } catch (err) {
-        console.error(err);
-        Swal.fire('แจ้งเตือน', 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบการ Deploy Apps Script', 'warning');
+        const res = await Store.ocr(im, c.imgs.indexOf(im)), h = res.header || {};
+        const mo = typeof h.month === 'string' && isNaN(h.month) ? TH_M.findIndex(x => h.month.includes(x)) + 1 : num(h.month);
+        let yr = num(h.year); if (yr > 1900 && yr < 2400) yr += 543;
+        im.header = { company: String(h.company || ''), unit: String(h.unit || ''), right: String(h.right || ''), month: mo || 0, year: yr || 0, rate: r2(h.rate) };
+        im.right = normRight(h.right) || im.right || '';
+        im.rows = (res.rows || []).map(normRow).filter(x => x.hn || x.name || CK.some(k => x[k]));
+        im.printed = res.printed && CK.some(k => num(res.printed[k])) ? Object.fromEntries(CK.map(k => [k, r2(res.printed[k])])) : null;
+        im.note = res.note || ''; im.status = 'read';
+      } catch (e) { im.status = 'error'; im.err = e.message; }
+      S._ocrDone++; renderCap();
+    }
+  };
+  await Promise.all([worker(), worker()]);
+  S._ocrTotal = 0;
+  if (!c.unit) { const hu = c.imgs.map(im => im.header && matchUnit(im.header.unit)).find(Boolean); if (hu) c.unit = hu; }
+  const bad = c.imgs.filter(im => im.status === 'error').length;
+  toast(bad ? `อ่านไม่สำเร็จ ${bad} รูป — ลองใหม่ หรือเพิ่มแถวเองได้` : 'AI อ่านครบทุกรูปแล้ว ตรวจทานตัวเลขก่อนบันทึก', !!bad);
+  renderCap();
+}
+function rowRef(src) {
+  const c = S.cap;
+  if (src[0] === 'i') { const [i, j] = src.slice(1).split(':').map(Number); return { arr: c.imgs[i].rows, j, right: imRight(c, i) }; }
+  const j = Number(src.slice(2)); return { arr: c.extra, j, right: c.extra[j].right };
+}
+function rowModal(src, newRight) {
+  const c = S.cap; let row, ref = null, right = newRight;
+  if (newRight != null) {
+    const D = capDocs(c).find(d => d.right === newRight), live = D ? D.live : [], L = live[live.length - 1] || {};
+    row = { seq: live.length ? Math.max(0, ...live.map(x => num(x.seq))) + 1 : 1, date: '', hn: '', name: '', fee: L.fee ?? (D && D.rate) ?? '', drug: 0, other: 0, filter: 0, recvFee: L.recvFee ?? '', recvInj: 0, total: L.total ?? '' };
+  } else { ref = rowRef(src); row = ref.arr[ref.j]; right = ref.right; }
+  const fld = (k, lab, type, ph = '') => `<div class="field"><label>${lab}</label><input class="inp${type === 'number' ? ' num' : ''}" data-f="${k}" type="${type}"${type === 'number' ? ' inputmode="decimal" step="0.01"' : ''} placeholder="${ph}" value="${esc(row[k] ?? '')}"></div>`;
+  const w = openModal(`<div class="m-head"><div class="deco">ROW</div><h3>${ref ? 'แก้ไขแถว' : 'เพิ่มแถว'} · ${esc(rl(right))}</h3></div>${divider()}
+    <div class="m-body"><div class="fgrid">${fld('seq', 'ลำดับที่', 'number')}${fld('date', 'ว/ด/ป HD', 'text', 'เช่น 13/11/69')}${fld('hn', 'HN', 'text')}${fld('name', 'ชื่อ-สกุล', 'text')}</div>
+      <p style="margin:-4px 0 12px;color:var(--muted);font-size:13px">เว้นวันที่ว่างได้ ระบบใช้วันที่ของแถวก่อนหน้าเหมือนในเอกสาร</p>
+      <div class="fgrid three">${CK.map(k => fld(k, COL_N[k], 'number')).join('')}</div></div>
+    <div class="m-foot">${ref ? `<button class="btn btn-danger" data-r="del">${icon('trash')}ลบแถว</button><span style="flex:1"></span>` : ''}<button class="btn btn-line" data-r="x">ยกเลิก</button><button class="btn btn-rose" data-r="ok">${icon('save')}ตกลง</button></div>`, 'sm');
+  w.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    if (b.dataset.r === 'ok') {
+      const v = k => $(`[data-f="${k}"]`, w).value;
+      const o = normRow(Object.fromEntries(['seq', 'date', 'hn', 'name', ...CK].map(k => [k, v(k)])));
+      if (ref) Object.assign(ref.arr[ref.j], o); else c.extra.push({ ...o, right });
+    } else if (b.dataset.r === 'del') ref.arr.splice(ref.j, 1);
+    closeModal(w); renderCap();
+  });
+}
+function metaModal(right) {
+  const c = S.cap, D = capDocs(c).find(d => d.right === right); if (!D) return;
+  const P = D.printed;
+  const fld = (k, lab, v) => `<div class="field"><label>${lab}</label><input class="inp num" type="number" inputmode="decimal" step="0.01" data-f="${k}" value="${v === '' || v == null ? '' : v}"></div>`;
+  const w = openModal(`<div class="m-head"><div class="deco">DOCUMENT</div><h3>${esc(rl(right))} · ราคาและยอดท้ายเอกสาร</h3></div>${divider()}
+    <div class="m-body"><div class="fgrid">${fld('rate', 'ราคาต่อครั้งตามหัวเอกสาร (บาท)', D.rate || '')}</div>
+      <p style="margin:4px 0 8px;font-weight:700;color:var(--ink-2)">แถวยอดรวมท้ายเอกสาร (กรอกตามตัวเลขที่พิมพ์ในเอกสาร)</p>
+      <div class="fgrid three">${CK.map(k => fld(k, COL_N[k], P ? P[k] : '')).join('')}</div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:4px;font-size:14px"><input type="checkbox" data-f="none" ${P ? '' : 'checked'}> เอกสารนี้ไม่มีแถวยอดรวมท้ายเอกสาร</label></div>
+    <div class="m-foot"><button class="btn btn-line" data-r="x">ยกเลิก</button><button class="btn btn-rose" data-r="ok">${icon('save')}ตกลง</button></div>`, 'sm');
+  w.addEventListener('input', e => { const f = e.target.dataset.f; if (f && f !== 'none' && f !== 'rate') $('[data-f="none"]', w).checked = false; });
+  w.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    if (b.dataset.r === 'ok') {
+      const v = k => $(`[data-f="${k}"]`, w).value, none = $('[data-f="none"]', w).checked;
+      c.docs[right] = { rate: v('rate') === '' ? 0 : r2(v('rate')), printed: none ? null : Object.fromEntries(CK.map(k => [k, r2(v(k))])) };
+    }
+    closeModal(w); renderCap();
+  });
+}
+function moveDoc(from, to) {
+  const c = S.cap; if (!to || from === to) return;
+  const idx = c.imgs.map((im, i) => isRead(im) && imRight(c, i) === from ? i : -1).filter(i => i >= 0);
+  idx.forEach(i => c.imgs[i].right = to);
+  c.extra.forEach(x => { if (x.right === from) x.right = to; });
+  if (c.docs[from]) { if (!c.docs[to]) c.docs[to] = c.docs[from]; delete c.docs[from]; }
+  renderCap();
+}
+async function saveCap() {
+  const c = S.cap;
+  if (!c.unit) { toast('กรุณาเลือกหน่วยงาน', true); return; }
+  if (!c.imgs.length) { toast('กรุณาแนบภาพหลักฐานอย่างน้อย 1 รูป', true); return; }
+  const docs = capDocs(c), warns = capWarnings(c, docs);
+  if (!docs.some(D => D.cases)) { toast('ยังไม่มีรายการ — ให้ AI อ่าน หรือเพิ่มแถวเองก่อน', true); return; }
+  const bads = [...warns.filter(w => w[0] === 'bad').map(w => w[1]), ...docs.flatMap(D => D.checks.filter(x => x[0] === 'bad').map(x => `${esc(rl(D.right))}: ${x[1]}`))];
+  if (bads.length && !(await confirmBox('พบจุดที่ต้องตรวจสอบ', `<div style="text-align:left">${bads.map(m => `<p style="margin:0 0 6px">• ${m}</p>`).join('')}</div><p style="margin:10px 0 0;color:var(--muted)">ต้องการบันทึกต่อหรือไม่ (จะติดป้าย "มีจุดต้องตรวจ" ไว้ในข้อมูลย้อนหลัง)</p>`, 'บันทึกต่อ'))) return;
+  const rec = { id: c.id || uid('R'), unit: c.unit, year: Number(c.year), month: Number(c.month), period: Number(c.period), date: c.date, note: c.note, images: [], docs: [], lines: [], createdAt: c.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() };
+  try {
+    for (let i = 0; i < c.imgs.length; i++) {
+      const im = c.imgs[i];
+      if (!im.saved) { S._saving = `อัปโหลดรูป ${i + 1}/${c.imgs.length}…`; renderCap(); im.saved = await Store.upload(im, rec); }
+      rec.images.push({ id: im.saved.id, url: im.saved.url, thumb: im.saved.thumb || im.thumb, name: im.name, hash: im.hash });
+    }
+    rec.docs = docs.map(D => ({ right: D.right, rate: D.rate || 0, company: D.hdr.company || '', printed: D.printed || null, imgs: D.imgs,
+      rows: D.live.map(x => { const o = { seq: x.seq, date: x.eff || '', dateRaw: x.date, hn: x.hn, name: x.name }; CK.forEach(k => o[k] = r2(x[k])); o.img = x.img; return o; }) }));
+    rec.lines = docs.map(D => ({ right: D.right, cases: D.cases, amount: D.sum.total, fee: D.sum.fee })).filter(l => l.cases || l.amount);
+    rec.flags = bads.length;
+    rec.docTotal = docs.every(D => D.printed) ? r2(docs.reduce((a, D) => a + num(D.printed.total), 0)) : null;
+    rec.ocrTotal = recTotal(rec);
+    S._saving = 'กำลังบันทึก…'; renderCap();
+    await Store.saveRecord(rec);
+    S._saving = ''; S.cap = null;
+    toast(`บันทึก ${rec.unit} ${periodLabel(rec.period)} ยอด ${money(recTotal(rec))} บาท แล้ว`);
+    S.f.month = rec.month; S.f.year = rec.year; S.hist.tab = 'rec';
+    location.hash = '#history';
+  } catch (e) { S._saving = ''; renderCap(); toast('บันทึกไม่สำเร็จ: ' + e.message, true); }
+}
+
+/* ---------------- views: summary ---------------- */
+function viewSummary() {
+  const us = units();
+  if (!S.f.month) {
+    const rows = TH_M.map((m, i) => ({ m, st: stats(filtered({ year: S.f.year, month: i + 1 })) }));
+    const tot = stats(filtered({ year: S.f.year, month: 0 }));
+    return `<section class="page-head reveal"><div class="kicker">MONTHLY SUMMARY</div><h2 class="rose-text">สรุปรายเดือน ปี ${S.f.year}</h2><p>แตะเดือนเพื่อดูรายละเอียดแยกสิทธิ์และข้อความสำหรับบันทึกข้อความ</p>${divider()}</section>
+    <div class="frame panel unfold">${corners()}<div class="tbl-wrap"><table class="dt" style="min-width:640px"><thead><tr><th>เดือน</th>${us.map(u => `<th class="r">${esc(u)}</th>`).join('')}<th class="r">ยอดรวม (บาท)</th><th class="r">ครั้ง</th></tr></thead>
+      <tbody>${rows.map(({ m, st }, i) => `<tr data-act="pick-month" data-m="${i + 1}"><td>${m}</td>${us.map(u => `<td class="r num">${money((st.byUnit[u] || {}).amount)}</td>`).join('')}<td class="r num"><b>${money(st.amount)}</b></td><td class="r num">${int(st.cases)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>รวมทั้งปี</td>${us.map(u => `<td class="r num">${money((tot.byUnit[u] || {}).amount)}</td>`).join('')}<td class="r num">${money(tot.amount)}</td><td class="r num">${int(tot.cases)}</td></tr></tfoot></table></div></div>`;
+  }
+  const recs = filtered(), st = stats(recs), mName = TH_M[S.f.month - 1], rs = rightsIn(recs);
+  const unitBlock = (u, ui) => {
+    const ur = recs.filter(r => r.unit === u);
+    const per = p => stats(ur.filter(r => r.period == p));
+    const p1 = per(1), p2 = per(2), U = st.byUnit[u] || { amount: 0, cases: 0, fee: 0, byRight: {}, flags: 0 };
+    const has1 = ur.some(r => r.period == 1), has2 = ur.some(r => r.period == 2);
+    const memo = `สรุปยอดค่าบริการฟอกเลือด ${u} ประจำเดือน${mName} พ.ศ. ${S.f.year}\n` +
+      rs.filter(r => (U.byRight[r] || {}).amount).map(r => `- ${rl(r)} จำนวน ${int(U.byRight[r].cases)} ครั้ง เป็นเงิน ${money(U.byRight[r].amount)} บาท`).join('\n') +
+      `\nรวมทั้งสิ้น ${int(U.cases)} ครั้ง เป็นเงิน ${money(U.amount)} บาท (${bahtText(U.amount)})`;
+    return `<section class="frame unit-sum unfold glow-run slow">${corners()}
+      <h3><span class="u-tag ${ui % 2 ? 'u2' : ''}" style="font-family:var(--f-th);font-size:14px">${esc(u)}</span> เดือน${mName} ${S.f.year}</h3>
+      <div class="pchips"><span class="pchip ${has1 ? 'ok' : 'warn'}">${has1 ? '✓' : '…'} งวด 1</span><span class="pchip ${has2 ? 'ok' : 'warn'}">${has2 ? '✓' : '…'} งวด 2</span>${U.flags ? `<span class="pchip warn">มีจุดต้องตรวจ ${U.flags} บันทึก</span>` : ''}</div>
+      <div class="tbl-wrap" style="margin-top:12px"><table class="sum-tbl"><thead><tr><th>สิทธิ์การรักษา</th><th>งวด 1 (ครั้ง)</th><th>งวด 1 (บาท)</th><th>งวด 2 (ครั้ง)</th><th>งวด 2 (บาท)</th><th>รวม (ครั้ง)</th><th>รวม (บาท)</th></tr></thead>
+        <tbody>${rs.map(r => { const a = p1.byRight[r] || {}, b = p2.byRight[r] || {}, c = U.byRight[r] || {};
+          return `<tr><td>${esc(rl(r))}</td><td class="num">${int(a.cases)}</td><td class="num">${money(a.amount)}</td><td class="num">${int(b.cases)}</td><td class="num">${money(b.amount)}</td><td class="num"><b>${int(c.cases)}</b></td><td class="num"><b>${money(c.amount)}</b></td></tr>`; }).join('')}</tbody>
+        <tfoot><tr><td>รวม</td><td class="num">${int(p1.cases)}</td><td class="num">${money(p1.amount)}</td><td class="num">${int(p2.cases)}</td><td class="num">${money(p2.amount)}</td><td class="num">${int(U.cases)}</td><td class="num">${money(U.amount)}</td></tr></tfoot></table></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <div><div style="color:var(--muted);font-size:13px">ยอดรวมเบิกจ่ายเดือนนี้ (ค่าฟอกไตตามเอกสาร ${money(U.fee)} บาท)</div><div class="tot num">${money(U.amount)} บาท</div><div style="color:var(--ink-2);font-weight:600">(${bahtText(U.amount)})</div></div>
+        <button class="btn btn-line no-print" data-act="copy-memo" data-u="${esc(u)}">${icon('copy')}คัดลอกข้อความสำหรับบันทึกข้อความ</button>
+      </div>
+      <div class="memo" id="memo-${ui}">${esc(memo)}</div>
+    </section>`;
+  };
+  return `<section class="page-head reveal"><div class="kicker">MONTHLY SUMMARY</div><h2 class="rose-text">สรุปยอดเดือน${mName} ${S.f.year}</h2><p>รวมงวด 1 และงวด 2 แยกหน่วยงานและสิทธิ์การรักษา ใช้ "ยอดรวม" ตามใบแจ้งยอด สำหรับทำบันทึกข้อความเบิกจ่ายกับพัสดุ</p>${divider()}</section>
+    <div class="btn-row no-print" style="justify-content:center;margin-bottom:16px"><button class="btn btn-gold" data-act="print">${icon('print')}พิมพ์สรุป / บันทึกเป็น PDF</button></div>
+    ${us.map(unitBlock).join('')}
+    <section class="frame stat grand unfold glow-run" style="text-align:center">${corners()}<span class="cn-bg">财</span>
+      <div class="s-en">Grand total</div><div class="s-lab">รวมทุกหน่วยงาน · เดือน${mName} ${S.f.year}</div>
+      <div class="amt num">${money(st.amount)}<small>บาท</small></div><div class="sub" style="justify-content:center">${int(st.cases)} ครั้ง · (${bahtText(st.amount)})</div>
+    </section>`;
+}
+
+/* ---------------- views: history ---------------- */
+const sortTh = (k, t, cls = '') => `<th data-act="sort" data-k="${k}" class="${cls} ${S.hist.sort === k ? 'on' : ''}">${t}<span class="srt">${S.hist.sort === k ? (S.hist.dir > 0 ? '▲' : '▼') : '↕'}</span></th>`;
+function recTable(rows, foot = true) {
+  const rs = rightsIn(rows);
+  const desk = `<div class="tbl-wrap desk"><table class="dt"><thead><tr>
+      ${sortTh('date', 'วันที่ตรวจ')}${sortTh('ym', 'เดือน/ปี')}${sortTh('period', 'งวด')}${sortTh('unit', 'หน่วยงาน')}
+      ${rs.map(r => `<th class="r">${esc(r)}</th>`).join('')}
+      ${sortTh('cases', 'ครั้ง', 'r')}${sortTh('amount', 'ยอดรวม (บาท)', 'r')}<th class="r">รูป</th><th>ตรวจสอบ</th></tr></thead>
+    <tbody>${rows.map(r => { const by = {}; (r.lines || []).forEach(l => by[l.right] = (by[l.right] || 0) + num(l.amount));
+      return `<tr data-act="rec" data-id="${esc(r.id)}"><td>${thDate(r.date)}</td><td>${TH_MS[r.month - 1]} ${r.year}</td><td>งวด ${r.period}</td><td><span class="u-tag ${uCls(r.unit)}">${esc(r.unit)}</span></td>
+        ${rs.map(x => `<td class="r num">${by[x] ? money(by[x]) : '–'}</td>`).join('')}
+        <td class="r num">${int(recCases(r))}</td><td class="r num"><b>${money(recTotal(r))}</b></td><td class="r">${(r.images || []).length}</td>
+        <td>${recFlag(r) ? `<span class="badge bad">${icon('alert')}มีจุดต้องตรวจ</span>` : `<span class="badge ok">${icon('check')}ผ่าน</span>`}${r.sample ? ' <span class="badge info">ตัวอย่าง</span>' : ''}</td></tr>`; }).join('')}</tbody>
+    ${foot ? (() => { const st = stats(rows); return `<tfoot><tr><td colspan="4">รวม ${rows.length} บันทึก</td>${rs.map(x => `<td class="r num">${money((st.byRight[x] || {}).amount)}</td>`).join('')}<td class="r num">${int(st.cases)}</td><td class="r num">${money(st.amount)}</td><td colspan="2"></td></tr></tfoot>`; })() : ''}
+    </table></div>`;
+  const mob = `<div class="cards-m">${rows.map(r => `<div class="rec-card" data-act="rec" data-id="${esc(r.id)}"><div class="top"><span class="u-tag ${uCls(r.unit)}">${esc(r.unit)}</span><span class="amt num">${money(recTotal(r))}</span></div>
+      <div class="meta">${TH_M[r.month - 1]} ${r.year} · งวด ${r.period} · ตรวจ ${thDate(r.date)} · ${int(recCases(r))} ครั้ง · ${(r.images || []).length} รูป${recFlag(r) ? ' · <b style="color:var(--crimson)">มีจุดต้องตรวจ</b>' : ''}</div></div>`).join('')}</div>`;
+  return desk + mob;
+}
+function ptTable(rows) {
+  const desk = `<div class="tbl-wrap desk"><table class="dt"><thead><tr>
+      ${sortTh('date', 'ว/ด/ป HD')}${sortTh('unit', 'หน่วยงาน')}${sortTh('right', 'สิทธิ์')}${sortTh('hn', 'HN')}${sortTh('name', 'ชื่อ-สกุล')}
+      ${sortTh('fee', 'ค่าฟอกไต', 'r')}<th class="r">ค่ายา/อื่น ๆ/ตัวกรอง</th><th class="r">ได้รับค่าฟอกไต</th>${sortTh('amount', 'ยอดรวม', 'r')}<th>งวด</th></tr></thead>
+    <tbody>${rows.map(x => `<tr data-act="rec" data-id="${esc(x.rid)}"><td>${thShort(x.date) || '–'}</td><td><span class="u-tag ${uCls(x.unit)}">${esc(x.unit)}</span></td><td>${esc(x.right)}</td><td class="num">${esc(x.hn)}</td><td>${esc(x.name)}</td>
+      <td class="r num">${money(x.fee)}</td><td class="r num">${money(num(x.drug) + num(x.other) + num(x.filter))}</td><td class="r num">${money(x.recvFee)}</td><td class="r num"><b>${money(x.total)}</b></td><td>${TH_MS[x.month - 1]} ${String(x.year).slice(-2)} · ${x.period}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+  const mob = `<div class="cards-m">${rows.map(x => `<div class="rec-card" data-act="rec" data-id="${esc(x.rid)}"><div class="top"><span><b>${esc(x.name)}</b></span><span class="amt num" style="font-size:17px">${money(x.total)}</span></div>
+      <div class="meta">HN ${esc(x.hn)} · ${thShort(x.date) || '–'} · ${esc(x.unit)} · ${esc(rl(x.right))} · ค่าฟอกไต ${money(x.fee)}</div></div>`).join('')}</div>`;
+  return desk + mob;
+}
+const pager = (page, pages) => pages > 1 ? `<div class="pager"><span>หน้า ${page}/${pages}</span><button data-act="pg" data-p="${page - 1}" ${page <= 1 ? 'disabled' : ''}>‹</button>${Array.from({ length: pages }, (_, i) => i + 1).filter(p => Math.abs(p - page) < 3 || p === 1 || p === pages).map(p => `<button data-act="pg" data-p="${p}" class="${p === page ? 'on' : ''}">${p}</button>`).join('')}<button data-act="pg" data-p="${page + 1}" ${page >= pages ? 'disabled' : ''}>›</button></div>` : '';
+function viewHistory() {
+  const h = S.hist, q = h.q.trim().toLowerCase();
+  const recs = filtered(S.f, r => !h.unit || r.unit === h.unit);
+  const cmp = key => (a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * h.dir; };
+  let body, info;
+  if (h.tab === 'pt') {
+    let rows = recs.flatMap(r => (r.docs || []).flatMap(d => (d.rows || []).map(x => ({ ...x, unit: r.unit, right: d.right, rid: r.id, period: r.period, month: r.month, year: r.year }))));
+    if (q) rows = rows.filter(x => [x.hn, x.name, x.right, x.unit].join(' ').toLowerCase().includes(q));
+    const key = { date: x => x.date + String(x.seq).padStart(4, '0'), unit: x => x.unit, right: x => x.right, hn: x => x.hn, name: x => x.name, fee: x => num(x.fee), amount: x => num(x.total) }[h.sort] || (x => x.date);
+    rows.sort(cmp(key));
+    const pages = Math.max(1, Math.ceil(rows.length / h.size)); h.page = Math.min(h.page, pages);
+    const sum = colSum(rows), pts = new Set(rows.map(x => x.hn).filter(Boolean)).size;
+    info = `${monthTitle()} · ${int(rows.length)} ครั้ง · ผู้ป่วย ${int(pts)} ราย (นับตาม HN) · ยอดรวม ${money(sum.total)} บาท`;
+    body = rows.length ? ptTable(rows.slice((h.page - 1) * h.size, h.page * h.size)) +
+      `<div class="pt-foot"><span>รวม ${int(rows.length)} ครั้ง · ${int(pts)} ราย</span><span>ค่าฟอกไต <b class="num">${money(sum.fee)}</b></span><span>ได้รับค่าฟอกไต <b class="num">${money(sum.recvFee)}</b></span><span>ยอดรวม <b class="num">${money(sum.total)}</b></span></div>` + pager(h.page, pages)
+      : '<div class="empty">ไม่พบรายการผู้ป่วยในช่วงที่เลือก</div>';
+  } else {
+    let rows = recs.filter(r => !q || [r.unit, r.note, r.date, ...(r.docs || []).flatMap(d => [d.right, ...(d.rows || []).map(x => x.hn + ' ' + x.name)])].join(' ').toLowerCase().includes(q));
+    const key = { date: r => r.date, ym: r => r.year * 100 + r.month * 1 + r.period / 10, period: r => r.period, unit: r => r.unit, amount: r => recTotal(r), cases: r => recCases(r) }[h.sort] || (r => r.date);
+    rows.sort(cmp(key));
+    const pages = Math.max(1, Math.ceil(rows.length / h.size)); h.page = Math.min(h.page, pages);
+    info = `${monthTitle()} · ${rows.length} บันทึก · ยอดรวม ${money(stats(rows).amount)} บาท`;
+    body = rows.length ? recTable(rows.slice((h.page - 1) * h.size, h.page * h.size), true) + pager(h.page, pages) : '<div class="empty">ไม่พบข้อมูลในช่วงที่เลือก — ลองเปลี่ยนเดือน/ปีที่ตัวกรองด้านบน</div>';
+  }
+  return `<section class="page-head reveal"><div class="kicker">HISTORY</div><h2 class="rose-text">ข้อมูลย้อนหลัง</h2><p>${info}</p>${divider()}</section>
+  <div class="frame panel unfold">${corners()}
+    <div class="seg">${[['rec', 'รายการบันทึก'], ['pt', 'รายผู้ป่วย (ทุกครั้งที่ฟอก)']].map(([k, t]) => `<button class="${h.tab === k ? 'on' : ''}" data-act="htab" data-k="${k}">${t}</button>`).join('')}</div>
+    <div class="toolbar">
+      <label class="search">${icon('search')}<input id="hq" type="search" placeholder="${h.tab === 'pt' ? 'ค้นหา HN ชื่อ-สกุล สิทธิ์…' : 'ค้นหา หน่วยงาน สิทธิ์ HN ชื่อ หมายเหตุ…'}" value="${esc(h.q)}"></label>
+      <select class="inp" style="width:auto" id="hu"><option value="">ทุกหน่วยงาน</option>${units().map(u => `<option${u === h.unit ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select>
+      <select class="inp" style="width:auto" id="hs" title="จำนวนแถวต่อหน้า">${[10, 25, 50, 100].map(n => `<option${n === h.size ? ' selected' : ''}>${n}</option>`).join('')}</select>
+      <a class="btn btn-rose" href="#capture" data-act="go-capture">${icon('plus')}บันทึกใหม่</a>
+    </div>
+    ${body}
+  </div>`;
+}
+function openRecord(id) {
+  const r = (S.data.records || []).find(x => x.id === id); if (!r) return;
+  const tot = recTotal(r), urls = (r.images || []).map(i => i.url || i.thumb);
+  const docHtml = (r.docs || []).map(d => {
+    const sum = colSum(d.rows || []), P = d.printed, ok = P && CK.every(k => eq(sum[k], P[k]));
+    return `<div class="od"><div class="od-h"><b>${esc(rl(d.right))}</b><span>${int((d.rows || []).length)} ครั้ง</span><span>ค่าฟอกไต ${money(sum.fee)}</span><span>ยอดรวม <b class="num" style="color:var(--rose-d)">${money(sum.total)}</b></span>
+      ${!P ? '<span class="badge info">ไม่มียอดท้ายเอกสาร</span>' : ok ? `<span class="badge ok">${icon('check')}ตรงกับท้ายเอกสาร</span>` : `<span class="badge bad">${icon('alert')}ท้ายเอกสาร ${money(P.total)} ต่าง ${money(sum.total - num(P.total))}</span>`}</div>
+      <details><summary>ดูรายชื่อ ${int((d.rows || []).length)} แถว</summary><div class="rt-wrap"><table class="rt"><thead><tr><th>ลำดับ</th><th>ว/ด/ป HD</th><th>HN</th><th>ชื่อ-สกุล</th>${CK.map(k => `<th class="r">${COL_H[k]}</th>`).join('')}</tr></thead>
+        <tbody>${(d.rows || []).map(x => `<tr><td>${x.seq === '' ? '–' : x.seq}</td><td>${thShort(x.date) || '–'}</td><td>${esc(x.hn)}</td><td>${esc(x.name)}</td>${CK.map(k => `<td class="r num">${mz(x[k])}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tfoot><tr><td colspan="4">รวม</td>${CK.map(k => `<td class="r num">${money(sum[k])}</td>`).join('')}</tr></tfoot></table></div></details></div>`;
+  }).join('');
+  const w = openModal(`<div class="m-head"><div class="deco">RECORD</div><h3>${esc(r.unit)} · ${periodLabel(r.period)}</h3><div style="color:var(--muted)">เดือน${TH_M[r.month - 1]} ${r.year} · ตรวจเมื่อ ${thDate(r.date)}</div></div>${divider()}
+    <div class="m-body">
+      <div class="od-total"><div><small>ยอดรวมทั้งบันทึก</small><b class="num">${money(tot)} บาท</b><span>(${bahtText(tot)})</span></div><div><small>จำนวนครั้ง</small><b class="num">${int(recCases(r))}</b></div><div><small>ค่าฟอกไต</small><b class="num">${money(recFee(r))}</b></div></div>
+      <div class="chk" style="margin:6px 0 12px">${recFlag(r) ? `<span class="badge bad">${icon('alert')}ตอนบันทึกพบจุดต้องตรวจ ${int(r.flags || 1)} จุด</span>` : `<span class="badge ok">${icon('check')}ผ่านการตรวจ</span>`}${r.note ? `<span class="badge info">${esc(r.note)}</span>` : ''}</div>
+      ${docHtml || '<div class="empty">ไม่มีรายการ</div>'}
+      <h4 style="margin:14px 0 8px">ภาพหลักฐาน ${urls.length} รูป</h4>
+      <div class="gal">${(r.images || []).map((im, i) => `<img src="${esc(im.thumb || im.url)}" alt="รูปที่ ${i + 1}" data-z="${i}">`).join('') || '<div class="empty">ไม่มีรูป</div>'}</div>
+      ${S.mode === 'live' ? `<p style="margin:12px 0 0"><a class="btn btn-line btn-sm" href="${DRIVE_URL}" target="_blank" rel="noopener">${icon('folder')}เปิดโฟลเดอร์ Google Drive</a></p>` : ''}
+    </div>
+    <div class="m-foot"><button class="btn btn-danger" data-r="del">${icon('trash')}ลบ</button><span style="flex:1"></span><button class="btn btn-line" data-r="close">ปิด</button><button class="btn btn-rose" data-r="edit">${icon('edit')}แก้ไข / เพิ่มรูป</button></div>`);
+  w.addEventListener('click', async e => {
+    const z = e.target.closest('[data-z]'); if (z) { lightbox(urls, Number(z.dataset.z)); return; }
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    if (b.dataset.r === 'close') closeModal(w);
+    if (b.dataset.r === 'edit') { closeModal(w); S.cap = capFromRecord(r); location.hash = '#capture'; if (route() === 'capture') render(); }
+    if (b.dataset.r === 'del') {
+      if (!(await confirmBox('ลบบันทึกนี้?', `<p>${esc(r.unit)} ${periodLabel(r.period)} เดือน${TH_M[r.month - 1]} ${r.year}<br>ยอด <b>${money(tot)}</b> บาท</p>`, 'ลบ', true))) return;
+      try { await Store.deleteRecord(r.id); closeModal(w); toast('ลบบันทึกแล้ว'); S._quiet = true; render(); } catch (x) { toast(x.message, true); }
+    }
+  });
+}
+
+/* ---------------- views: settings ---------------- */
+function viewSettings() {
+  const st = S.data.settings || DEFAULT_SETTINGS;
+  const listEd = (id, arr, ph) => `<div class="list-ed" id="${id}">${arr.map(v => `<div style="display:flex;gap:8px;margin-bottom:8px"><input class="inp" value="${esc(v)}" placeholder="${ph}"><button class="mini" data-act="row-del" title="ลบ">${icon('trash')}</button></div>`).join('')}</div>`;
+  return `<section class="page-head reveal"><div class="kicker">SETTINGS</div><h2 class="rose-text">ตั้งค่า</h2><p>หน่วยงาน สิทธิ์การรักษา และการเชื่อมต่อ</p>${divider()}</section>
+  <div class="row2" style="align-items:start">
+    <div class="frame panel unfold">${corners()}<h3>${icon('hosp')}หน่วยงาน</h3><p class="hint">แต่ละหน่วยงานมีปุ่มและการ์ดสถิติแยกกัน ระบบจับคู่กับหัวเอกสารด้วยเลขตึก เช่น "ตึก 5/2" ↔ "ไตเทียม 5/2"</p>${listEd('edUnits', st.units, 'ชื่อหน่วยงาน')}
+      <div class="btn-row"><button class="btn btn-line btn-sm" data-act="set-add" data-t="edUnits">${icon('plus')}เพิ่ม</button></div></div>
+    <div class="frame panel unfold">${corners()}<h3>${icon('blossom')}สิทธิ์การรักษา</h3><p class="hint">ใช้ชื่อตามที่เขียนในเอกสาร (ไม่ต้องมีคำว่า "สิทธิ") เช่น เงินสด · AI จะจัดเอกสารเข้าสิทธิ์ตามรายการนี้</p>${listEd('edRights', st.rights, 'ชื่อสิทธิ์')}
+      <div class="btn-row"><button class="btn btn-line btn-sm" data-act="set-add" data-t="edRights">${icon('plus')}เพิ่ม</button></div></div>
+  </div>
+  <div class="btn-row" style="justify-content:center;margin-bottom:18px"><button class="btn btn-rose" data-act="save-settings">${icon('save')}บันทึกการตั้งค่า</button></div>
+  <div class="frame panel unfold">${corners()}<h3>${icon('folder')}การเชื่อมต่อ</h3>
+    <div class="conn" style="margin:4px 0 12px"><span class="dot ${S.mode === 'live' ? 'ok' : 'demo'}"></span><span>${S.mode === 'live' ? 'เชื่อมต่อ Apps Script แล้ว' : 'โหมดตัวอย่าง: ' + esc(S.err)}</span></div>
+    <div class="field"><label>Apps Script Web App</label><input class="inp" readonly value="${esc(API_URL)}" style="font-size:12.5px"></div>
+    <div class="btn-row" style="justify-content:flex-start">
+      <a class="btn btn-line" href="${DRIVE_URL}" target="_blank" rel="noopener">${icon('folder')}เปิดโฟลเดอร์เก็บรูป (Google Drive)</a>
+      <button class="btn btn-line" data-act="sync">${icon('sync')}เชื่อมต่ออีกครั้ง</button>
+      ${S.mode === 'demo' ? `<button class="btn btn-line" data-act="demo-reset">${icon('trash')}ล้างข้อมูลในโหมดตัวอย่าง</button>` : ''}
+    </div></div>`;
+}
+
+/* ---------------- unfold + tilt ---------------- */
+let unfoldObs = null;
+function observeUnfold(root, quiet) {
+  const els = $$('.unfold:not(.in)', root);
+  if (quiet || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  if (!unfoldObs) unfoldObs = new IntersectionObserver(es => { let k = 0; es.forEach(en => { if (!en.isIntersecting) return; en.target.style.setProperty('--ud', (k++ * .08).toFixed(2) + 's'); en.target.classList.add('in'); unfoldObs.unobserve(en.target); }); }, { rootMargin: '0px 0px 4% 0px', threshold: .02 });
+  els.forEach(e => unfoldObs.observe(e));
+}
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  let tEl = null;
+  document.addEventListener('pointermove', e => {
+    const el = e.target.closest ? e.target.closest('.tilt') : null;
+    if (tEl && tEl !== el) { tEl.style.setProperty('--rx', '0deg'); tEl.style.setProperty('--ry', '0deg'); }
+    tEl = el; if (!el) return;
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--ry', ((px - .5) * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((.5 - py) * 7).toFixed(2) + 'deg');
+    el.style.setProperty('--gx', (px * 100).toFixed(1) + '%'); el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+  }, { passive: true });
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) { if (e.target.closest('.nav-item')) document.body.classList.remove('nav-open'); return; }
+  const a = t.dataset.act;
+  switch (a) {
+    case 'toggle-nav': document.body.classList.toggle('nav-open'); break;
+    case 'sync': $('#syncBtn').classList.add('spinning'); await Store.load(); $('#syncBtn').classList.remove('spinning'); render(); toast(S.mode === 'live' ? 'ดึงข้อมูลล่าสุดแล้ว' : 'ยังเชื่อมต่อ Apps Script ไม่ได้ — ใช้โหมดตัวอย่าง', S.mode !== 'live'); break;
+    case 'go-capture': e.preventDefault(); if (!S.cap || S.cap.id) S.cap = null; location.hash = '#capture'; break;
+    case 'cap-unit': e.preventDefault(); S.cap = newCap(t.dataset.u); location.hash = '#capture'; if (route() === 'capture') render(); break;
+    case 'pick-unit': S.cap.unit = t.dataset.u; renderCap(); break;
+    case 'cam': $('#fileCam').click(); break;
+    case 'lib': $('#fileLib').click(); break;
+    case 'img-del': {
+      const i = Number(t.dataset.i), im = S.cap.imgs[i];
+      if ((im.saved || (im.rows || []).length) && !(await confirmBox('นำรูปนี้ออก?', '<p>รูปและแถวที่อ่านจากรูปนี้จะถูกนำออก</p>', 'นำออก', true))) break;
+      // แถวที่เพิ่มเองไม่ผูกกับรูป จึงไม่กระทบ · ถ้ารูปถัดไปอาศัยสิทธิ์จากรูปนี้ ให้คงสิทธิ์เดิมไว้
+      const nx = S.cap.imgs[i + 1]; if (nx && !nx.right && isRead(nx)) nx.right = imRight(S.cap, i);
+      S.cap.imgs.splice(i, 1); renderCap(); break;
+    }
+    case 'zoom': lightbox(S.cap.imgs.map(im => im.data || im.saved && im.saved.url || im.thumb), Number(t.dataset.i)); break;
+    case 'ocr-all': ocrAll(); break;
+    case 'r-edit': rowModal(t.dataset.src); break;
+    case 'r-add': rowModal('', t.dataset.r); break;
+    case 'doc-meta': metaModal(t.dataset.r); break;
+    case 'fix': {
+      const k = t.dataset.k, v = t.dataset.v;
+      if (k === 'unit') S.cap.unit = v;
+      else if (k === 'month') { S.cap.month = Number(v); if (t.dataset.y) S.cap.year = Number(t.dataset.y); }
+      else if (k === 'period') S.cap.period = Number(v);
+      renderCap(); toast('ปรับตามเอกสารแล้ว'); break;
+    }
+    case 'cap-save': saveCap(); break;
+    case 'cap-reset': if (await confirmBox('ล้างฟอร์ม?', '<p>รูปและตัวเลขที่ยังไม่บันทึกจะหายไป</p>', 'ล้าง', true)) { S.cap = newCap(S.cap.unit); renderCap(); } break;
+    case 'cap-cancel': S.cap = null; location.hash = '#history'; break;
+    case 'rec': openRecord(t.dataset.id); break;
+    case 'htab': S.hist.tab = t.dataset.k; S.hist.page = 1; S.hist.sort = 'date'; S.hist.dir = -1; S._quiet = true; render(); break;
+    case 'sort': { const k = t.dataset.k; if (S.hist.sort === k) S.hist.dir *= -1; else { S.hist.sort = k; S.hist.dir = ['hn', 'name', 'unit', 'right'].includes(k) ? 1 : -1; } S._quiet = true; render(); break; }
+    case 'pg': S.hist.page = Number(t.dataset.p); S._quiet = true; render(); break;
+    case 'pick-month': S.f.month = Number(t.dataset.m); S._quiet = true; render(); break;
+    case 'print': window.print(); break;
+    case 'copy-memo': { const i = units().indexOf(t.dataset.u), txt = $('#memo-' + i).textContent; try { await navigator.clipboard.writeText(txt); toast('คัดลอกข้อความแล้ว นำไปวางในบันทึกข้อความได้เลย'); } catch (x) { const r = document.createRange(); r.selectNodeContents($('#memo-' + i)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('เลือกข้อความให้แล้ว กดคัดลอกได้เลย'); } break; }
+    case 'set-add': { const l = $('#' + t.dataset.t); l.insertAdjacentHTML('beforeend', `<div style="display:flex;gap:8px;margin-bottom:8px"><input class="inp"><button class="mini" data-act="row-del">${icon('trash')}</button></div>`); l.lastElementChild.querySelector('input').focus(); break; }
+    case 'row-del': t.parentElement.remove(); break;
+    case 'save-settings': {
+      const get = id => $$('#' + id + ' input').map(i => i.value.trim()).filter(Boolean);
+      const st = { units: get('edUnits'), rights: get('edRights') };
+      if (!st.units.length || !st.rights.length) { toast('ต้องมีหน่วยงานและสิทธิ์อย่างน้อยอย่างละ 1 รายการ', true); break; }
+      try { await Store.saveSettings(st); toast('บันทึกการตั้งค่าแล้ว'); S._quiet = true; render(); } catch (x) { toast(x.message, true); }
+      break;
+    }
+    case 'demo-reset': if (await confirmBox('ล้างข้อมูลโหมดตัวอย่าง?', '<p>ข้อมูลที่ทดลองบันทึกในเครื่องนี้จะถูกลบ และเติมข้อมูลตัวอย่างใหม่</p>', 'ล้าง', true)) { lsSet(LS_DEMO, null); await Store.load(); render(); } break;
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.cf) {
+    const k = el.dataset.cf; S.cap[k] = ['month', 'year', 'period'].includes(k) ? Number(el.value) : el.value;
+    if (k === 'note') return;
+    renderCap();
+  } else if (el.id === 'hq') {
+    clearTimeout(S._hq); S._hq = setTimeout(() => { S.hist.q = el.value; S.hist.page = 1; S._quiet = true; render(); const n = $('#hq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 300);
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'fMonth') { S.f.month = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
+  else if (el.id === 'fYear') { S.f.year = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
+  else if (el.id === 'hu') { S.hist.unit = el.value; S.hist.page = 1; S._quiet = true; render(); }
+  else if (el.id === 'hs') { S.hist.size = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
+  else if (el.id === 'fileCam' || el.id === 'fileLib') { addFiles(el.files); el.value = ''; }
+  else if (el.dataset.imr !== undefined) { const i = Number(el.dataset.imr), c = S.cap, nx = c.imgs[i + 1]; if (nx && !nx.right && isRead(nx)) nx.right = imRight(c, i); c.imgs[i].right = el.value; renderCap(); }
+  else if (el.dataset.docr !== undefined) moveDoc(el.dataset.docr, el.value);
+});
+document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) d.classList.remove('over'); });
+document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.remove('over'); addFiles(e.dataTransfer.files); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
+$('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
+window.addEventListener('hashchange', () => { document.body.classList.remove('nav-open'); render(); window.scrollTo(0, 0); });
+
+/* ---------------- หิมะและกลีบซากุระโปรยปราย ---------------- */
+const Sky = (() => {
+  const cv = $('#sky'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!cv || !cv.getContext) return { start() {} };
+  const g = cv.getContext('2d');
+  let W = 0, H = 0, D = 1, P = [], last = 0, acc = 0;
+  const sprite = (draw, s = 48) => { const o = document.createElement('canvas'); o.width = o.height = s; draw(o.getContext('2d'), s); return o; };
+  const snowS = sprite((c, s) => { const r = c.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.75)'); r.addColorStop(.7, 'rgba(214,150,175,.18)'); r.addColorStop(1, 'rgba(214,150,175,0)'); c.fillStyle = r; c.fillRect(0, 0, s, s); });
+  const petalS = ['#f9b8cb', '#f48fb1', '#ffd3df', '#f7a5c0'].map(col => sprite((c, s) => {
+    c.translate(s / 2, s / 2); const k = s * .42;
+    c.beginPath(); c.moveTo(0, -k * .62); c.quadraticCurveTo(-k * .14, -k * .98, -k * .34, -k * .96);
+    c.bezierCurveTo(-k * .9, -k * .6, -k * .7, k * .55, 0, k); c.bezierCurveTo(k * .7, k * .55, k * .9, -k * .6, k * .34, -k * .96);
+    c.quadraticCurveTo(k * .14, -k * .98, 0, -k * .62); c.closePath();
+    const gr = c.createLinearGradient(0, -k, 0, k); gr.addColorStop(0, '#fff3f6'); gr.addColorStop(.55, col); gr.addColorStop(1, col);
+    c.fillStyle = gr; c.fill(); c.strokeStyle = 'rgba(200,80,120,.25)'; c.lineWidth = 1; c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.moveTo(0, k * .8); c.lineTo(0, -k * .4); c.stroke();
+  }));
+  const mk = (top, kind) => ({
+    kind, x: Math.random() * W, y: top ? -20 - Math.random() * 60 : Math.random() * H,
+    s: kind ? 9 + Math.random() * 9 : 1.4 + Math.pow(Math.random(), 2) * 3.2,
+    vy: kind ? 22 + Math.random() * 26 : 14 + Math.random() * 24, vx: kind ? 10 + Math.random() * 20 : 0,
+    ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.4, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 2.4,
+    a: kind ? .55 + Math.random() * .4 : .45 + Math.random() * .45, c: Math.floor(Math.random() * petalS.length)
+  });
+  function resize() {
+    D = Math.min(window.devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    const area = W * H, ns = Math.round(Math.min(110, Math.max(36, area / 15000))), np = Math.round(Math.min(42, Math.max(14, area / 42000)));
+    P = [...Array.from({ length: ns }, () => mk(false, 0)), ...Array.from({ length: np }, () => mk(false, 1))];
+  }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { last = t; return; }
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; acc += dt; if (acc < 1 / 45) return; const st = acc; acc = 0;
+    g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
+    const tt = t / 1000;
+    for (const p of P) {
+      p.y += p.vy * st; p.x += (p.vx + Math.sin(tt * p.sp + p.ph) * (p.kind ? 26 : 12)) * st; p.rot += p.vr * st;
+      if (p.y > H + 30 || p.x > W + 40) Object.assign(p, mk(true, p.kind), { x: Math.random() * (W + 200) - 200 });
+      if (p.kind) {
+        const flip = Math.cos(tt * p.sp * 1.6 + p.ph);
+        g.setTransform(D * Math.cos(p.rot) * flip, D * Math.sin(p.rot) * flip, -D * Math.sin(p.rot), D * Math.cos(p.rot), p.x * D, p.y * D);
+        g.globalAlpha = p.a; g.drawImage(petalS[p.c], -p.s / 2, -p.s / 2, p.s, p.s);
+      } else {
+        g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = p.a; const s = p.s * 4; g.drawImage(snowS, p.x - s / 2, p.y - s / 2, s, s);
       }
     }
+    g.globalAlpha = 1;
+  }
+  return { start() { resize(); addEventListener('resize', resize); if (reduce) { frame(performance.now()); return; } requestAnimationFrame(frame); } };
+})();
 
-    function getFilteredRecords() {
-      const m = Number(document.getElementById('filterMonth').value);
-      const y = Number(document.getElementById('filterYear').value);
-      return allRecords.filter(r => {
-        const matchYear = r.year === y;
-        const matchMonth = (m === 0) ? true : (r.month === m);
-        return matchYear && matchMonth;
-      });
-    }
-
-    function renderDashboard() {
-      const filtered = getFilteredRecords();
-      const unitFilter = document.getElementById('filterUnitTable').value;
-
-      // 1. Top Summary Cards
-      let grandTotal = 0, grandCases = 0, grandBilled = 0;
-      let u51Total = 0, u51Cases = 0, u51Docs = 0;
-      let u52Total = 0, u52Cases = 0, u52Docs = 0;
-
-      const schemeMap = {};
-      SCHEMES.forEach(s => {
-        schemeMap[s] = { total: 0, cases: 0, u51: 0, u52: 0 };
-      });
-
-      filtered.forEach(r => {
-        grandTotal += r.netReceivable;
-        grandCases += r.caseCount;
-        grandBilled += r.totalBilled;
-
-        if (r.unit === 'ตึก 5/1') {
-          u51Total += r.netReceivable;
-          u51Cases += r.caseCount;
-          u51Docs += 1;
-        } else if (r.unit === 'ตึก 5/2') {
-          u52Total += r.netReceivable;
-          u52Cases += r.caseCount;
-          u52Docs += 1;
-        }
-
-        const key = schemeMap[r.benefitScheme] ? r.benefitScheme : 'อื่นๆ';
-        schemeMap[key].total += r.netReceivable;
-        schemeMap[key].cases += r.caseCount;
-        if (r.unit === 'ตึก 5/1') schemeMap[key].u51 += r.netReceivable;
-        if (r.unit === 'ตึก 5/2') schemeMap[key].u52 += r.netReceivable;
-      });
-
-      document.getElementById('statGrandTotal').textContent = `${formatMoney(grandTotal)} ฿`;
-      document.getElementById('statGrandCases').textContent = grandCases.toLocaleString();
-      document.getElementById('statGrandBilled').textContent = formatMoney(grandBilled);
-
-      document.getElementById('statUnit51Total').textContent = `${formatMoney(u51Total)} ฿`;
-      document.getElementById('statUnit51Cases').textContent = u51Cases.toLocaleString();
-      document.getElementById('statUnit51Docs').textContent = u51Docs;
-
-      document.getElementById('statUnit52Total').textContent = `${formatMoney(u52Total)} ฿`;
-      document.getElementById('statUnit52Cases').textContent = u52Cases.toLocaleString();
-      document.getElementById('statUnit52Docs').textContent = u52Docs;
-
-      // 2. Render Benefit Scheme Cards
-      const schemeGrid = document.getElementById('schemeCardsGrid');
-      schemeGrid.innerHTML = SCHEMES.map(s => {
-        const item = schemeMap[s];
-        return `
-          <div class="rounded-2xl bg-white border border-emerald-100 p-3.5 shadow-sm">
-            <div class="text-xs font-bold text-slate-600 truncate">${s}</div>
-            <div class="text-lg font-extrabold text-emerald-800 mt-1">${formatMoney(item.total)} ฿</div>
-            <div class="text-[11px] text-slate-500 mt-1 flex justify-between">
-              <span>5/1: <b>${formatMoney(item.u51)}</b></span>
-              <span>5/2: <b>${formatMoney(item.u52)}</b></span>
-            </div>
-            <div class="text-[11px] text-amber-700 font-semibold mt-0.5">รวม ${item.cases} เคส</div>
-          </div>
-        `;
-      }).join('');
-
-      // 3. Render History Table
-      const tableRows = filtered.filter(r => unitFilter === 'ALL' ? true : r.unit === unitFilter);
-      const tbody = document.getElementById('historyTableBody');
-
-      if (tableRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">ยังไม่มีข้อมูลในงวดที่เลือก</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = tableRows.map(r => {
-        const badgeColor = r.unit === 'ตึก 5/1'
-          ? 'bg-emerald-100 text-emerald-800'
-          : 'bg-blue-100 text-blue-800';
-
-        const imgLinks = r.imageUrls.map((url, i) =>
-          `<a href="${url}" target="_blank" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold mr-1 mb-1">
-            <i class="fa-solid fa-image"></i> หน้า ${i + 1}
-          </a>`
-        ).join('');
-
-        return `
-          <tr class="hover:bg-emerald-50/40 transition">
-            <td class="py-3 px-3 whitespace-nowrap font-medium">${r.auditDate}</td>
-            <td class="py-3 px-3 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeColor}">${r.unit}</span>
-            </td>
-            <td class="py-3 px-3 text-xs text-slate-600">${r.period}</td>
-            <td class="py-3 px-3 font-semibold text-slate-700">${r.benefitScheme}</td>
-            <td class="py-3 px-3 text-center font-bold">${r.caseCount}</td>
-            <td class="py-3 px-3 text-right text-slate-600">${formatMoney(r.totalBilled)}</td>
-            <td class="py-3 px-3 text-right font-extrabold text-emerald-700">${formatMoney(r.netReceivable)}</td>
-            <td class="py-3 px-3 text-center">${imgLinks || '<span class="text-xs text-slate-400">-</span>'}</td>
-            <td class="py-3 px-3 text-center">
-              <button onclick="deleteItem('${r.id}')" class="text-rose-500 hover:text-rose-700 p-1.5" title="ลบรายการ">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // Modal & Photo Handling
-    function openAuditModal(unitName) {
-      selectedPhotos = [];
-      renderPhotoPreviews();
-      document.getElementById('auditForm').reset();
-      document.getElementById('formUnit').value = unitName;
-      document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-file-circle-check text-emerald-600"></i> บันทึกตรวจรับยอด (${unitName})`;
-
-      const today = new Date().toISOString().split('T')[0];
-      document.getElementById('formAuditDate').value = today;
-      document.getElementById('formMonth').value = document.getElementById('filterMonth').value !== '0'
-        ? document.getElementById('filterMonth').value
-        : String(new Date().getMonth() + 1);
-      document.getElementById('formYear').value = document.getElementById('filterYear').value;
-      calcNetTotal();
-
-      document.getElementById('auditModal').classList.remove('hidden');
-    }
-
-    function closeAuditModal() {
-      document.getElementById('auditModal').classList.add('hidden');
-    }
-
-    function handlePhotoSelect(event) {
-      const files = Array.from(event.target.files);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          compressImage(e.target.result, (compressedBase64) => {
-            selectedPhotos.push({
-              base64: compressedBase64,
-              mimeType: 'image/jpeg',
-              name: file.name
-            });
-            renderPhotoPreviews();
-          });
-        };
-        reader.readAsDataURL(file);
-      });
-      event.target.value = '';
-    }
-
-    function compressImage(dataUrl, callback) {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const maxDim = 1600;
-        let w = img.width, h = img.height;
-        if (w > maxDim || h > maxDim) {
-          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-          else { w = Math.round(w * maxDim / h); h = maxDim; }
-        }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        callback(canvas.toDataURL('image/jpeg', 0.82));
-      };
-      img.src = dataUrl;
-    }
-
-    function renderPhotoPreviews() {
-      const grid = document.getElementById('photoPreviewGrid');
-      if (selectedPhotos.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-3">ยังไม่มีรูปภาพ (เพิ่มได้ไม่จำกัดจำนวนรูป)</div>`;
-        return;
-      }
-      grid.innerHTML = selectedPhotos.map((p, idx) => `
-        <div class="relative rounded-xl overflow-hidden border border-emerald-200 aspect-[3/4] bg-slate-100 group">
-          <img src="${p.base64}" class="w-full h-full object-cover" />
-          <span class="absolute bottom-1 left-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded">หน้า ${idx + 1}</span>
-          <button type="button" onclick="removePhoto(${idx})"
-                  class="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center shadow">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function removePhoto(idx) {
-      selectedPhotos.splice(idx, 1);
-      renderPhotoPreviews();
-    }
-
-    function calcNetTotal() {
-      const hd = parseFloat(document.getElementById('formUnitShareHD').value) || 0;
-      const med = parseFloat(document.getElementById('formUnitShareMed').value) || 0;
-      document.getElementById('formNetDisplay').textContent = `${formatMoney(hd + med)} บาท`;
-    }
-
-    async function runAiOcr() {
-      if (selectedPhotos.length === 0) {
-        Swal.fire('กรุณาเพิ่มรูปภาพ', 'โปรดถ่ายรูปหรืออัปโหลดเอกสารอย่างน้อย 1 รูปก่อนให้ AI อ่านข้อมูล', 'info');
-        return;
-      }
-      const apiKey = localStorage.getItem('GEMINI_API_KEY') || '';
-      Swal.fire({
-        title: 'AI กำลังอ่านตัวเลขจากเอกสาร...',
-        text: `กำลังประมวลผล ${selectedPhotos.length} รูปภาพ และรวมยอดตามสิทธิ์`,
-        allowOutsideClick: false,
-        didOpen: () => Swal.showLoading()
-      });
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'analyzeImages',
-            images: selectedPhotos,
-            apiKey: apiKey
-          })
-        });
-        const result = await res.json();
-        Swal.close();
-
-        if (result.status === 'success' && result.data) {
-          const d = result.data;
-          if (d.unit && (d.unit === 'ตึก 5/1' || d.unit === 'ตึก 5/2')) {
-            document.getElementById('formUnit').value = d.unit;
-          }
-          if (d.benefitScheme) document.getElementById('formBenefitScheme').value = d.benefitScheme;
-          if (d.month) document.getElementById('formMonth').value = String(d.month);
-          if (d.year) document.getElementById('formYear').value = d.year;
-          if (d.caseCount !== undefined) document.getElementById('formCaseCount').value = d.caseCount;
-          if (d.totalBilled !== undefined) document.getElementById('formTotalBilled').value = d.totalBilled;
-          if (d.unitShareHD !== undefined) document.getElementById('formUnitShareHD').value = d.unitShareHD;
-          if (d.unitShareMed !== undefined) document.getElementById('formUnitShareMed').value = d.unitShareMed;
-          if (d.summaryNote) document.getElementById('formNote').value = d.summaryNote;
-          calcNetTotal();
-
-          Swal.fire('อ่านข้อมูลสำเร็จ!', 'กรุณาตรวจสอบความถูกต้องของตัวเลขก่อนกดบันทึก', 'success');
-        } else {
-          Swal.fire('เกิดข้อผิดพลาด', result.message || 'ไม่สามารถอ่านรูปภาพได้', 'error');
-        }
-      } catch (err) {
-        Swal.close();
-        Swal.fire('เชื่อมต่อขัดข้อง', err.toString(), 'error');
-      }
-    }
-
-    async function submitAuditForm(e) {
-      e.preventDefault();
-      Swal.fire({
-        title: 'กำลังบันทึกและอัปโหลดขึ้น Google Drive...',
-        text: 'ระบบกำลังจัดเก็บหลักฐานภาพถ่ายและบันทึกยอดลงฐานข้อมูล',
-        allowOutsideClick: false,
-        didOpen: () => Swal.showLoading()
-      });
-
-      const payload = {
-        action: 'saveRecord',
-        data: {
-          unit: document.getElementById('formUnit').value,
-          auditDate: document.getElementById('formAuditDate').value,
-          month: document.getElementById('formMonth').value,
-          year: document.getElementById('formYear').value,
-          period: document.getElementById('formPeriod').value,
-          benefitScheme: document.getElementById('formBenefitScheme').value,
-          caseCount: document.getElementById('formCaseCount').value,
-          totalBilled: document.getElementById('formTotalBilled').value,
-          unitShareHD: document.getElementById('formUnitShareHD').value,
-          unitShareMed: document.getElementById('formUnitShareMed').value,
-          note: document.getElementById('formNote').value,
-          images: selectedPhotos
-        }
-      };
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify(payload)
-        });
-        const result = await res.json();
-        if (result.status === 'success') {
-          closeAuditModal();
-          await fetchRecords();
-          Swal.fire('บันทึกสำเร็จ!', 'อัปโหลดรูปภาพเข้า Google Drive และสรุปยอดเรียบร้อยแล้ว', 'success');
-        } else {
-          Swal.fire('ผิดพลาด', result.message, 'error');
-        }
-      } catch (err) {
-        Swal.fire('ผิดพลาด', err.toString(), 'error');
-      }
-    }
-
-    async function deleteItem(id) {
-      const confirm = await Swal.fire({
-        title: 'ยืนยันการลบรายการนี้?',
-        text: 'ข้อมูลตัวเลขจะถูกลบออกจากตารางสรุปยอด',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#e11d48',
-        confirmButtonText: 'ลบรายการ',
-        cancelButtonText: 'ยกเลิก'
-      });
-      if (!confirm.isConfirmed) return;
-
-      Swal.showLoading();
-      await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'deleteRecord', id: id })
-      });
-      await fetchRecords();
-      Swal.fire('ลบเรียบร้อย', '', 'success');
-    }
-
-    function openSettings() {
-      const currentKey = localStorage.getItem('GEMINI_API_KEY') || '';
-      Swal.fire({
-        title: 'ตั้งค่า Gemini API Key',
-        input: 'password',
-        inputValue: currentKey,
-        inputPlaceholder: 'วาง Gemini API Key (AIzaSy...)',
-        showCancelButton: true,
-        confirmButtonText: 'บันทึก Key',
-        cancelButtonText: 'ปิด'
-      }).then(res => {
-        if (res.isConfirmed) {
-          localStorage.setItem('GEMINI_API_KEY', res.value.trim());
-          Swal.fire('บันทึกเรียบร้อย', 'พร้อมใช้งาน AI อ่านใบแจ้งยอดอัตโนมัติ', 'success');
-        }
-      });
-    }
-
-    function copyMemoSummary() {
-      const m = Number(document.getElementById('filterMonth').value);
-      const y = Number(document.getElementById('filterYear').value);
-      const monthLabel = m === 0 ? `ทั้งปี พ.ศ. ${y}` : `เดือน${MONTH_NAMES[m]} พ.ศ. ${y}`;
-      const filtered = getFilteredRecords();
-
-      let u51 = 0, u51Cases = 0, u52 = 0, u52Cases = 0;
-      filtered.forEach(r => {
-        if (r.unit === 'ตึก 5/1') { u51 += r.netReceivable; u51Cases += r.caseCount; }
-        if (r.unit === 'ตึก 5/2') { u52 += r.netReceivable; u52Cases += r.caseCount; }
-      });
-
-      const text = `สรุปยอดตรวจรับค่าบริการฟอกเลือด (Outsource) ประจำ${monthLabel}\n` +
-        `1. หน่วยไตเทียม ตึก 5/1: จำนวน ${u51Cases} ราย เป็นเงิน ${formatMoney(u51)} บาท\n` +
-        `2. หน่วยไตเทียม ตึก 5/2: จำนวน ${u52Cases} ราย เป็นเงิน ${formatMoney(u52)} บาท\n` +
-        `รวมทั้งสิ้น จำนวน ${u51Cases + u52Cases} ราย เป็นเงินทั้งสิ้น ${formatMoney(u51 + u52)} บาท`;
-
-      navigator.clipboard.writeText(text);
-      Swal.fire('คัดลอกข้อความสรุปแล้ว!', 'สามารถนำไปวางในบันทึกข้อความส่งงานพัสดุได้ทันที', 'success');
-    }
-  </script>
+/* ---------------- boot ---------------- */
+(async function boot() {
+  hydrateIcons();
+  $('#menuBtn').innerHTML = icon('menu'); $('#syncBtn').innerHTML = icon('sync'); $('#fab').innerHTML = icon('camera');
+  $('.brand').insertAdjacentHTML('afterbegin', corners());
+  Sky.start();
+  await Store.load();
+  render();
+  $('#loader').classList.add('hide');
+})();
+</script>
 </body>
 </html>
