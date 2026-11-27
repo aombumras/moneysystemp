@@ -737,6 +737,73 @@ table.lt select.kind{max-width:96px}
 table.lt select.kind.hiv{color:#5b36a3;border-color:rgba(122,79,201,.45);background:#f6f0ff}
 @media (prefers-reduced-motion:reduce){.cg-bar{animation:none}}
 
+/* ---- ช่องเลือกไฟล์ (ซ่อนแบบยังกดผ่าน label ได้) ---- */
+.vh{position:fixed !important;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.lnk{color:var(--rose-d);font-weight:700;text-decoration:underline;cursor:pointer}
+/* ---- หน้าแรก: ปุ่มใหญ่เลือกหน่วยงาน ---- */
+.pick-hero{text-align:center;margin:6px 0 18px}
+.pick-hero .kicker{font-family:var(--f-deco);letter-spacing:.32em;color:var(--rose);font-size:13px;font-weight:700}
+.pick-hero .cn{font-family:var(--f-cn);color:var(--crimson);opacity:.85;font-size:22px;letter-spacing:.2em}
+.pick-hero h2{font-family:var(--f-brush);font-size:clamp(30px,4.4vw,50px);margin:4px 0 6px;line-height:1.2}
+.pick-hero p{color:var(--ink-2);margin:0;font-size:15px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px;margin:4px 0 20px}
+.pick{position:relative;display:grid;grid-template-columns:minmax(120px,42%) 1fr;align-items:center;gap:18px;min-height:min(44vh,380px);padding:26px 24px;border-radius:28px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;border:1.5px solid rgba(214,85,124,.35);background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95),rgba(255,236,243,.88) 55%,rgba(250,210,226,.92));box-shadow:0 26px 50px -30px rgba(150,60,95,.85),inset 0 1px 0 #fff;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.pick::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease);pointer-events:none}
+.pick:hover,.pick:focus-visible{transform:translateY(-4px);box-shadow:0 34px 60px -30px rgba(150,60,95,.95);outline:0}
+.pick:hover::after,.pick:focus-visible::after{transform:translateX(120%)}
+.pick:active{transform:scale(.98)}
+.pick.u2{border-color:rgba(201,138,106,.45);background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95),rgba(255,243,232,.9) 55%,rgba(246,220,198,.92));box-shadow:0 26px 50px -30px rgba(160,100,60,.8),inset 0 1px 0 #fff}
+.pick-art svg{width:100%;max-width:220px;height:auto;display:block;margin:auto;filter:drop-shadow(0 18px 26px rgba(150,60,95,.28))}
+.pick-t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pick-t small{font-family:var(--f-deco);letter-spacing:.24em;font-size:12px;color:var(--rose);font-weight:700}
+.pick.u2 .pick-t small{color:#b7774f}
+.pick-t b{font-family:var(--f-brush);font-size:clamp(36px,4.4vw,56px);line-height:1.08;white-space:nowrap}
+.pick-t em{font-style:normal;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:8px;padding:11px 18px;border-radius:999px;color:#fff;font-weight:800;font-size:16px;background:linear-gradient(160deg,#f6a0bb,#d6557c);box-shadow:0 12px 24px -12px rgba(214,85,124,.95);animation:pickPulse 2.4s ease-in-out infinite}
+.pick.u2 .pick-t em{background:linear-gradient(160deg,#e9b98f,#c98a6a);box-shadow:0 12px 24px -12px rgba(201,138,106,.95)}
+.pick-t em .ico{width:20px;height:20px}
+.pick-t i{font-style:normal;color:var(--muted);font-size:13.5px}
+@keyframes pickPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.pick-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:10px}
+.draft-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;margin:0 0 16px;border-radius:16px;background:rgba(255,247,234,.95);border:1px solid rgba(224,151,58,.4);color:#7a4a12}
+.draft-bar > .ico{width:20px;height:20px;color:#c07a1c}
+.draft-bar > span{flex:1;min-width:200px}
+@media (max-width:600px){.pick{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:38vh;padding:22px 18px;gap:8px}.pick-art svg{max-width:150px}.pick-t{align-items:center}.pick-t em{align-self:center}.pick-t b{font-size:40px}}
+/* ---- กล้องในหน้าเว็บ ---- */
+body.cam-open{overflow:hidden}
+body.cam-open .fab{display:none}
+body.cam-open #toasts{z-index:400;bottom:auto;top:calc(84px + env(safe-area-inset-top))}
+body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .filter-pill{display:none}
+.cam{position:fixed;inset:0;z-index:300;background:#140a10;color:#fff;display:flex;flex-direction:column}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#140a10}
+.cam-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(rgba(20,10,16,.75),transparent)}
+.cam-t b{display:block;font-size:17px}
+.cam-t small{opacity:.8;font-size:12.5px}
+.cam-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cam-x .ico{width:22px;height:22px}
+.cam-guide{position:relative;z-index:1;flex:1;margin:4px 18px;border-radius:18px;border:2px dashed rgba(255,255,255,.55);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.cam-guide span{margin:0 10px 12px;padding:6px 12px;border-radius:999px;background:rgba(20,10,16,.55);font-size:12.5px;text-align:center}
+.cam.fail .cam-guide{visibility:hidden}
+.cam-msg{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,400px);padding:22px;border-radius:20px;background:rgba(255,255,255,.97);color:var(--ink);text-align:center;display:grid;gap:10px;justify-items:center}
+.cam-msg[hidden]{display:none}
+.cam-msg > .ico{width:34px;height:34px;color:var(--crimson)}
+.cam-msg p{margin:0 0 4px;font-size:15px}
+.cam-msg .btn{width:100%;justify-content:center}
+.cam-msg small{color:var(--muted)}
+.cam-strip{position:relative;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:0 16px;min-height:0}
+.cam-strip img{width:46px;height:60px;object-fit:cover;border-radius:8px;border:2px solid #fff;flex:none}
+.cam-strip:not(:empty){padding-top:8px;padding-bottom:4px}
+.cam-bar{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(20,10,16,.85))}
+.cam-side{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.cam-side .ico{width:28px;height:28px;padding:9px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.16)}
+.cam-shot{width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:transparent;padding:5px;cursor:pointer}
+.cam-shot i{display:block;width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#ffd0de,#f6a0bb);transition:transform .15s}
+.cam-shot:active i{transform:scale(.88)}
+.cam.busy .cam-shot i{opacity:.5}
+.cam:not(.live) .cam-shot{opacity:.45;pointer-events:none}
+.cam-flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.cam.flash .cam-flash{animation:camFlash .35s ease-out}
+@keyframes camFlash{0%{opacity:.85}100%{opacity:0}}
+
 @media print{
   body{background:#fff}
   .sidebar,.topbar,#sky,.mountains,.fab,.no-print,#toasts,.banner{display:none!important}
@@ -849,8 +916,8 @@ table.lt select.kind.hiv{color:#5b36a3;border-color:rgba(122,79,201,.45);backgro
 
 <main class="main" id="view"></main>
 <button class="fab" id="fab" data-act="go-capture" aria-label="บันทึกข้อมูลใหม่"></button>
-<input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
-<input type="file" id="fileLib" accept="image/*" multiple hidden>
+<input type="file" id="fileCam" class="vh" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+<input type="file" id="fileLib" class="vh" accept="image/*" multiple tabindex="-1" aria-hidden="true">
 <div id="modalRoot"></div>
 <div id="toasts"></div>
 <script>
@@ -903,7 +970,8 @@ const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localSt
 const now = new Date();
 const S = {
   mode: 'loading', data: null, err: '',
-  f: { month: now.getMonth() + 1, year: now.getFullYear() + 543 },
+  // ตัวกรอง: mode 'fy' = ปีงบประมาณ (ต.ค.–ก.ย.) · 'cal' = ปีปฏิทิน · year = ปีงบ/ปี พ.ศ. ตาม mode
+  f: (() => { const mode = lsGet('mocr.fmode') === 'cal' ? 'cal' : 'fy', m = now.getMonth() + 1, y = now.getFullYear() + 543; return { mode, month: m, year: mode === 'fy' && m >= 10 ? y + 1 : y }; })(),
   cap: null, hist: { q: '', unit: '', sort: 'date', dir: -1, page: 1, size: 10 }
 };
 
@@ -960,6 +1028,12 @@ const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad2
 const thDate = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]} ${TH_MS[+m[2] - 1]} ${+m[1] + 543}` : (iso || ''); };
 const thShort = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]}/${+m[2]}/${String(+m[1] + 543).slice(-2)}` : ''; };
 const rl = r => 'สิทธิ' + (/\.$/.test(r) ? ' ' : '') + r;   // ชื่อสิทธิ์สำหรับแสดง เช่น สิทธิเงินสด · สิทธิ อปท.
+// ปีงบประมาณ: เริ่ม 1 ต.ค. ของปีก่อน ถึง 30 ก.ย. เช่น ปีงบ 2570 = ต.ค. 2569 – ก.ย. 2570
+const isFY = (f = S.f) => f.mode !== 'cal';
+const fyOf = (y, m) => Number(m) >= 10 ? Number(y) + 1 : Number(y);
+const calYear = (f, m) => isFY(f) && Number(m) >= 10 ? Number(f.year) - 1 : Number(f.year);     // ปี พ.ศ. ของเดือน m ในปีที่เลือก
+const monthsOf = (f = S.f) => isFY(f) ? [10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const yearLabel = (y = S.f.year, f = S.f) => isFY(f) ? `ปีงบประมาณ ${y}` : `ปี ${y}`;
 const periodLabel = p => p == 2 ? 'งวด 2 (ส่วนที่เหลือของเดือน)' : 'งวด 1 (ต้นเดือน ประมาณ 1–16)';
 const units = () => (S.data && S.data.settings && S.data.settings.units && S.data.settings.units.length) ? S.data.settings.units : DEFAULT_SETTINGS.units;
 const rights = () => (S.data && S.data.settings && S.data.settings.rights && S.data.settings.rights.length) ? S.data.settings.rights : DEFAULT_SETTINGS.rights;
@@ -1152,7 +1226,8 @@ function sampleRecords() {
 
 /* ---------------- stats ---------------- */
 function filtered(f = S.f, extra) {
-  return (S.data ? S.data.records : []).filter(r => r.year == f.year && (!f.month || r.month == f.month) && (!extra || extra(r)));
+  f = { mode: S.f.mode, ...f };
+  return (S.data ? S.data.records : []).filter(r => (f.month ? (r.month == f.month && r.year == calYear(f, f.month)) : (isFY(f) ? fyOf(r.year, r.month) == f.year : r.year == f.year)) && (!extra || extra(r)));
 }
 function stats(recs) {
   const Z = () => ({ amount: 0, cases: 0, fee: 0, hosp: 0, hiv: 0, hivAmt: 0 });
@@ -1229,7 +1304,8 @@ function lightbox(urls, start = 0) {
 
 /* ---------------- routing / chrome ---------------- */
 const ROUTES = [
-  { id: 'home', th: 'หน้าแรก · เลือกหน่วยงาน', en: 'Choose unit', ic: 'home' },
+  { id: 'home', th: 'หน้าแรก · เลือกหน่วยงาน', en: 'Home', ic: 'home' },
+  { id: 'dashboard', th: 'แดชบอร์ด', en: 'Dashboard', ic: 'coins' },
   { id: 'unit', th: 'ภาพรวมหน่วยงาน', en: 'Unit dashboard', ic: 'hosp' },
   { id: 'capture', th: 'บันทึก / ถ่ายภาพ', en: 'Capture & AI', ic: 'camera' },
   { id: 'summary', th: 'สรุปรายเดือน', en: 'Monthly Summary', ic: 'doc' },
@@ -1248,16 +1324,17 @@ function setConn() {
   else if (S.mode === 'demo') { d.className = 'dot demo'; t.textContent = 'โหมดตัวอย่าง (ยังไม่เชื่อม Code.gs)'; }
   else { d.className = 'dot busy'; t.textContent = 'กำลังเชื่อมต่อ…'; }
 }
-const yearList = () => { const ys = new Set([S.f.year, now.getFullYear() + 543, now.getFullYear() + 542]); (S.data ? S.data.records : []).forEach(r => ys.add(Number(r.year))); return [...ys].sort((a, b) => b - a); };
-const monthOpts = () => `<option value="0"${!S.f.month ? ' selected' : ''}>ทั้งปี</option>` + TH_M.map((m, i) => `<option value="${i + 1}"${i + 1 == S.f.month ? ' selected' : ''}>${m}</option>`).join('');
-const yearOpts = () => yearList().map(y => `<option value="${y}"${y == S.f.year ? ' selected' : ''}>${y}</option>`).join('');
+const yearList = () => { const y0 = now.getFullYear() + 543, cur = isFY() ? fyOf(y0, now.getMonth() + 1) : y0, ys = new Set([S.f.year, cur, cur - 1]); (S.data ? S.data.records : []).forEach(r => ys.add(isFY() ? fyOf(r.year, r.month) : Number(r.year))); return [...ys].sort((a, b) => b - a); };
+const monthOpts = () => `<option value="0"${!S.f.month ? ' selected' : ''}>${isFY() ? 'ทั้งปีงบ' : 'ทั้งปี'}</option>` + monthsOf().map(m => `<option value="${m}"${m == S.f.month ? ' selected' : ''}>${TH_M[m - 1]} ${String(calYear(S.f, m)).slice(-2)}</option>`).join('');
+const yearOpts = () => yearList().map(y => `<option value="${y}"${y == S.f.year ? ' selected' : ''}>${isFY() ? 'ปีงบ ' : ''}${y}</option>`).join('');
 function fillFilters() { $('#fYear').innerHTML = yearOpts(); $('#fMonth').innerHTML = monthOpts(); }
 // เมนูด้านข้าง: แยกกลุ่มตามหน่วยงานให้ชัดเจน
 function navHtml(id) {
   const capU = S.cap && S.cap.unit, curU = id === 'unit' ? curUnit() : '';
   const item = (href, ic, th, en, on, extra = '') => `<a class="nav-item${on ? ' active' : ''}" href="${href}" ${extra}><span class="nav-ico">${icon(ic)}</span><span class="lbl"><b>${th}</b><small>${en}</small></span></a>`;
   return `<div class="nav-sec">${icon('home')}<span>เริ่มต้น</span></div>
-    ${item('#home', 'home', 'หน้าแรก', 'Choose unit', id === 'home')}
+    ${item('#home', 'camera', 'หน้าแรก · ลงข้อมูล', 'Home', id === 'home')}
+    ${item('#dashboard', 'coins', 'แดชบอร์ด', 'Dashboard', id === 'dashboard')}
     ${units().map((u, i) => `<div class="nav-grp ${i % 2 ? 'u2' : ''}${curU === u || (id === 'capture' && capU === u) ? ' on' : ''}">
       <div class="g-h"><span class="u-no">${esc(unitShort(u))}</span><span>${esc(u)}</span></div>
       ${item(`#unit/${i}`, 'hosp', 'ภาพรวมหน่วยงาน', 'Dashboard', curU === u)}
@@ -1274,12 +1351,13 @@ function render() {
   const rt = ROUTES.find(r => r.id === id);
   $('#tbTitle').textContent = id === 'unit' ? curUnit() : id === 'capture' && S.cap && S.cap.unit ? `บันทึก · ${S.cap.unit}` : rt.th;
   $('#tbKicker').textContent = rt.en;
-  const fab = $('#fab'); fab.classList.toggle('show', id !== 'capture');
+  const fab = $('#fab'); fab.classList.toggle('show', id !== 'capture' && id !== 'home');
   if (id === 'unit') { fab.dataset.act = 'cap-unit'; fab.dataset.u = curUnit(); } else { fab.dataset.act = 'go-capture'; delete fab.dataset.u; }
+  document.body.dataset.route = id;   // หน้าแรก/หน้าบันทึกไม่ต้องใช้ตัวกรองบนแถบบน
   fillFilters(); setConn();
   const v = $('#view');
-  const html = id === 'capture' ? viewCapture() : id === 'unit' ? viewUnit() : id === 'summary' ? viewSummary() : id === 'history' ? viewHistory() : id === 'settings' ? viewSettings() : viewHome();
-  v.innerHTML = banner() + html;
+  const html = id === 'capture' ? viewCapture() : id === 'unit' ? viewUnit() : id === 'dashboard' ? viewDashboard() : id === 'summary' ? viewSummary() : id === 'history' ? viewHistory() : id === 'settings' ? viewSettings() : viewHome();
+  v.innerHTML = (id === 'home' || id === 'capture' ? lineTip() : '') + banner() + html;
   hydrateIcons(v); observeUnfold(v, S._quiet); S._quiet = false;
   if (id === 'capture') renderCap();
 }
@@ -1287,12 +1365,12 @@ function banner() {
   if (S.mode !== 'demo') return '';
   return `<div class="banner no-print">${icon('alert')}<div><b>โหมดตัวอย่าง — ยังไม่ได้เชื่อม Code.gs กับ Apps Script</b>ตอนนี้ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น และผลที่ AI อ่านเป็นผลจำลอง เมื่อวาง Code.gs แล้ว ระบบจะให้ AI อ่านแถวยอดรวมท้ายใบแจ้งยอดจริง ตรวจว่าถ่ายถูกตึก บันทึกยอดลง Google Sheet และเก็บรูปลง Google Drive ให้อัตโนมัติ</div></div>`;
 }
-const monthTitle = () => (S.f.month ? `${TH_M[S.f.month - 1]} ${S.f.year}` : `ทั้งปี ${S.f.year}`);
+const monthTitle = () => (S.f.month ? `${TH_M[S.f.month - 1]} ${calYear(S.f, S.f.month)}` : (isFY() ? `ปีงบประมาณ ${S.f.year}` : `ทั้งปี ${S.f.year}`));
 // บรรทัดยอด (1 สิทธิ์ต่อ 1 งวด) ของบันทึกที่เลือก
 const linesOf = recs => recs.flatMap(r => (r.lines || []).map((l, j) => ({ ...l, unit: r.unit, rid: r.id, li: j, period: r.period, month: r.month, year: r.year, date: r.date })))
   .sort((a, b) => a.year - b.year || a.month - b.month || a.period - b.period || String(a.date).localeCompare(String(b.date)));
 const rGrad = (r, rs) => R_GRAD[Math.max(0, rs.indexOf(r)) % R_GRAD.length];
-const filterBar = () => `<div class="filter-bar no-print">${icon('calendar')}<label>เดือน<select class="inp" id="pMonth">${monthOpts()}</select></label><label>ปี พ.ศ.<select class="inp" id="pYear">${yearOpts()}</select></label></div>`;
+const filterBar = () => `<div class="filter-bar no-print">${icon('calendar')}<label>แบ่งตาม<select class="inp" id="pMode"><option value="fy"${isFY() ? ' selected' : ''}>ปีงบประมาณ</option><option value="cal"${isFY() ? '' : ' selected'}>ปีปฏิทิน</option></select></label><label>${isFY() ? 'ปีงบ' : 'ปี พ.ศ.'}<select class="inp" id="pYear">${yearOpts()}</select></label><label>เดือน<select class="inp" id="pMonth">${monthOpts()}</select></label></div>`;
 
 /* ---------------- views: home = เลือกหน่วยงาน ---------------- */
 function unitArt(u, i) {
@@ -1319,8 +1397,9 @@ function barChart(series, opt = {}) {
   let g = '';
   for (let v = 0; v <= top + 1e-9; v += step) g += `<line class="cg-grid" x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="cg-ax" x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end">${axisFmt(v)}</text>`;
   let bars = '', labels = '', hits = '';
-  TH_MS.forEach((m, i) => {
-    const x0 = pl + band * i + (band - gw) / 2;
+  const MS = opt.ms || monthsOf();
+  MS.forEach((mn, i) => {
+    const m = TH_MS[mn - 1], x0 = pl + band * i + (band - gw) / 2;
     series.forEach((s, k) => {
       const v = s.values[i] || 0, x = x0 + k * (bw + 2), y = Y(v), h = pt + ch - y;
       if (v > 0) {
@@ -1328,8 +1407,9 @@ function barChart(series, opt = {}) {
         labels += `<text class="cg-val" x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">${s.fmt ? s.fmt(v) : int(v)}</text>`;
       }
     });
-    labels += `<text class="cg-ax cg-m${S.f.year == now.getFullYear() + 543 && i === now.getMonth() ? ' now' : ''}" x="${pl + band * i + band / 2}" y="${H - 12}" text-anchor="middle">${m}</text>`;
-    hits += `<rect class="cg-hit" x="${pl + band * i}" y="${pt}" width="${band}" height="${ch}" data-act="pick-month" data-m="${i + 1}"><title>${TH_M[i]} ${S.f.year}\n${series.map(s => `${s.name}: ${s.full ? s.full(s.values[i] || 0) : int(s.values[i] || 0)}`).join('\n')}\nแตะเพื่อดูการ์ดสถิติของเดือนนี้</title></rect>`;
+    const isNow = calYear(S.f, mn) == now.getFullYear() + 543 && mn === now.getMonth() + 1;
+    labels += `<text class="cg-ax cg-m${isNow ? ' now' : ''}" x="${pl + band * i + band / 2}" y="${H - 12}" text-anchor="middle">${m}</text>`;
+    hits += `<rect class="cg-hit" x="${pl + band * i}" y="${pt}" width="${band}" height="${ch}" data-act="pick-month" data-m="${mn}"><title>${TH_M[mn - 1]} ${calYear(S.f, mn)}\n${series.map(s => `${s.name}: ${s.full ? s.full(s.values[i] || 0) : int(s.values[i] || 0)}`).join('\n')}\nแตะเพื่อดูการ์ดสถิติของเดือนนี้</title></rect>`;
   });
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label || '')}">${g}<line class="cg-base" x1="${pl}" x2="${W - pr}" y1="${pt + ch}" y2="${pt + ch}"/>${hits}${bars}${labels}</svg>`;
 }
@@ -1338,9 +1418,9 @@ function hbarChart(series, opt = {}) {
   const n = series.length, bh = n > 1 ? 9 : 13, gap = 2, rowH = n * bh + (n - 1) * gap + 12, W = 360, pl = 40, pr = 64, pt = 6;
   const H = pt + rowH * 12 + 4, cw = W - pl - pr, max = Math.max(1, ...series.flatMap(s => s.values));
   let out = '';
-  TH_MS.forEach((m, i) => {
-    const y0 = pt + i * rowH, now_ = S.f.year == now.getFullYear() + 543 && i === now.getMonth();
-    out += `<rect class="cg-hit" x="0" y="${y0}" width="${W}" height="${rowH}" data-act="pick-month" data-m="${i + 1}"><title>${TH_M[i]} ${S.f.year}\n${series.map(s => `${s.name}: ${s.full ? s.full(s.values[i] || 0) : int(s.values[i] || 0)}`).join('\n')}</title></rect>`;
+  (opt.ms || monthsOf()).forEach((mn, i) => {
+    const m = TH_MS[mn - 1], y0 = pt + i * rowH, now_ = calYear(S.f, mn) == now.getFullYear() + 543 && mn === now.getMonth() + 1;
+    out += `<rect class="cg-hit" x="0" y="${y0}" width="${W}" height="${rowH}" data-act="pick-month" data-m="${mn}"><title>${TH_M[mn - 1]} ${calYear(S.f, mn)}\n${series.map(s => `${s.name}: ${s.full ? s.full(s.values[i] || 0) : int(s.values[i] || 0)}`).join('\n')}</title></rect>`;
     out += `<text class="cg-ax${now_ ? ' now' : ''}" x="${pl - 8}" y="${y0 + rowH / 2 + 4}" text-anchor="end">${m}</text>`;
     series.forEach((s, k) => {
       const v = s.values[i] || 0, y = y0 + 6 + k * (bh + gap), w = v / max * cw;
@@ -1353,29 +1433,45 @@ function hbarChart(series, opt = {}) {
 const C_HD = '#d6557c', C_HIV = '#7a4fc9', C_AMT = '#c0784f';
 function chartsHtml() {
   const us = units(), scope = us.includes(S.cs) ? S.cs : '';
-  const months = TH_M.map((_, i) => stats(filtered({ year: S.f.year, month: i + 1 }, r => !scope || r.unit === scope)));
+  const MS = monthsOf(), months = MS.map(m => stats(filtered({ year: S.f.year, month: m }, r => !scope || r.unit === scope)));
   const hd = months.map(m => m.cases), hiv = months.map(m => m.hiv), amt = months.map(m => r2(m.amount));
   const T = stats(filtered({ year: S.f.year, month: 0 }, r => !scope || r.unit === scope));
   const seg = `<div class="seg" style="margin:0">${[['', 'รวมทุกหน่วยงาน'], ...us.map(u => [u, u])].map(([k, t]) => `<button class="${scope === k ? 'on' : ''}" data-act="cscope" data-k="${esc(k)}">${esc(t)}</button>`).join('')}</div>`;
-  return `<div class="sec-title reveal"><span class="tag">MONTHLY CHART</span><h3>กราฟรายเดือน ปี ${S.f.year}</h3><span class="line"></span></div>
-  <div class="chart-tools no-print">${seg}<label class="cy">ปี พ.ศ.<select class="inp" id="cYear">${yearOpts()}</select></label></div>
+  return `<div class="sec-title reveal"><span class="tag">MONTHLY CHART</span><h3>กราฟรายเดือน ${yearLabel()}</h3><span class="line"></span></div>
+  <div class="chart-tools no-print">${seg}<label class="cy">${isFY() ? 'ปีงบประมาณ' : 'ปี พ.ศ.'}<select class="inp" id="cYear">${yearOpts()}</select></label></div>
   <section class="charts">
     <div class="frame panel chart-card unfold">${corners()}
       <div class="cc-head"><div><h4>ยอด HD และ HIV รายเดือน</h4><small>${scope ? esc(scope) : 'รวมทุกหน่วยงาน'} · หน่วย: ครั้ง · HD = จำนวนครั้งที่ฟอกทั้งหมด (รวม HIV)</small></div>
         <div class="c-legend"><span><i style="background:${C_HD}"></i>HD ทั้งหมด</span><span><i style="background:${C_HIV}"></i>HIV (ค่าฟอกเลือด ${money(hivRate()).replace('.00', '')} บาท)</span></div></div>
       <div class="chart-wrap">${(s => barChart(s, { label: 'ยอด HD และ HIV รายเดือน' }) + hbarChart(s, { label: 'ยอด HD และ HIV รายเดือน' }))([{ name: 'HD ทั้งหมด', color: C_HD, values: hd }, { name: 'HIV', color: C_HIV, values: hiv }])}</div>
-      <div class="cc-foot"><span>รวมทั้งปี HD <b>${int(T.cases)}</b> ครั้ง</span><span>HIV <b>${int(T.hiv)}</b> ครั้ง</span><span>เดือนที่มากที่สุด ${Math.max(...hd) ? `<b>${TH_M[hd.indexOf(Math.max(...hd))]}</b> (${int(Math.max(...hd))} ครั้ง)` : '–'}</span></div>
+      <div class="cc-foot"><span>รวม${isFY() ? 'ทั้งปีงบ' : 'ทั้งปี'} HD <b>${int(T.cases)}</b> ครั้ง</span><span>HIV <b>${int(T.hiv)}</b> ครั้ง</span><span>เดือนที่มากที่สุด ${Math.max(...hd) ? `<b>${TH_M[MS[hd.indexOf(Math.max(...hd))] - 1]}</b> (${int(Math.max(...hd))} ครั้ง)` : '–'}</span></div>
     </div>
     <div class="frame panel chart-card unfold">${corners()}
       <div class="cc-head"><div><h4>ยอดเบิกเงินรายเดือน</h4><small>${scope ? esc(scope) : 'รวมทุกหน่วยงาน'} · หน่วย: บาท · ยอดรวมตามใบแจ้งยอด</small></div></div>
       <div class="chart-wrap">${(s => barChart(s, { label: 'ยอดเบิกเงินรายเดือน', axis: compact }) + hbarChart(s, { label: 'ยอดเบิกเงินรายเดือน' }))([{ name: 'ยอดเบิก', color: C_AMT, values: amt, fmt: v => int(Math.round(v)), full: v => money(v) + ' บาท' }])}</div>
-      <div class="cc-foot"><span>รวมทั้งปี <b>${money(T.amount)}</b> บาท</span><span>รพ. ได้รับ <b>${money(T.hosp)}</b> บาท</span><span>เฉลี่ยต่อเดือนที่มียอด <b>${money(amt.filter(Boolean).length ? T.amount / amt.filter(Boolean).length : 0)}</b> บาท</span></div>
+      <div class="cc-foot"><span>รวม${isFY() ? 'ทั้งปีงบ' : 'ทั้งปี'} <b>${money(T.amount)}</b> บาท</span><span>รพ. ได้รับ <b>${money(T.hosp)}</b> บาท</span><span>เฉลี่ยต่อเดือนที่มียอด <b>${money(amt.filter(Boolean).length ? T.amount / amt.filter(Boolean).length : 0)}</b> บาท</span></div>
     </div>
   </section>`;
 }
 
-/* ---------------- views: หน้าแรก = การ์ดสถิติแยกหน่วยงาน + เลือกหน่วยงาน + กราฟ ---------------- */
+/* ---------------- views: หน้าแรก = ปุ่มใหญ่เลือกหน่วยงาน → เปิดกล้องทันที ---------------- */
 function viewHome() {
+  const us = units(), c = S.cap, draft = c && !c.id && (c.imgs.length || c.extra.length) ? c : null;
+  const recs = filtered({ mode: 'cal', year: now.getFullYear() + 543, month: now.getMonth() + 1 });
+  return `<section class="pick-hero reveal"><div class="kicker">MONEY OCR</div><div class="cn">冬 · 雪 · 樱</div>
+    <h2 class="rose-text">วันนี้จะลงข้อมูลหน่วยงานไหนคะ</h2><p>${thDate(todayISO())} · แตะหน่วยงาน แล้วถ่ายใบแจ้งยอดได้ทันที</p>${divider()}</section>
+    ${draft ? `<div class="draft-bar">${icon('clip')}<span>มีรูปที่ยังไม่บันทึก <b>${draft.imgs.length}</b> รูป${draft.unit ? ' ของ <b>' + esc(draft.unit) + '</b>' : ''}</span><a class="btn btn-rose btn-sm" href="#capture">ทำต่อ</a></div>` : ''}
+    <section class="pick-grid">${us.map((u, i) => {
+      const n = recs.filter(r => r.unit === u).length;
+      return `<button class="pick ${i % 2 ? 'u2' : ''}" data-act="shoot-unit" data-u="${esc(u)}">
+        <span class="pick-art">${unitArt(u, i)}</span>
+        <span class="pick-t"><small>หน่วยงาน</small><b>${esc(u)}</b><em>${icon('camera')}แตะเพื่อถ่ายใบแจ้งยอด</em><i>เดือนนี้บันทึกแล้ว ${n} ครั้ง</i></span></button>`;
+    }).join('')}</section>
+    <div class="pick-links"><label class="btn btn-line" for="fileLib">${icon('images')}เลือกรูปจากคลังภาพแทน</label><a class="btn btn-line" href="#dashboard">${icon('coins')}ดูแดชบอร์ด</a></div>`;
+}
+
+/* ---------------- views: แดชบอร์ด = การ์ดสถิติแยกหน่วยงาน + กราฟ ---------------- */
+function viewDashboard() {
   const us = units(), recs = filtered(), st = stats(recs);
   const mcard = (cls, ic, lab, val, unit, sub) => `<div class="mstat ${cls}"><span class="ms-ic">${icon(ic)}</span><div class="ms-b"><div class="ms-l">${lab}</div><div class="ms-v num">${val}<small>${unit}</small></div><div class="ms-s">${sub}</div></div></div>`;
   const panel = (u, i) => {
@@ -1394,7 +1490,7 @@ function viewHome() {
         ${mcard('hosp', 'hosp', 'รพ. ได้รับ', money(U.hosp), 'บาท', `${money(U.cases ? U.hosp / U.cases : hospRate())} บาท × ${int(U.cases)} ครั้ง`)}
       </div></section>`;
   };
-  return `<section class="page-head home-head reveal"><div class="kicker">MONEY OCR</div><div class="cn">冬 · 雪 · 樱</div><h2 class="rose-text">ระบบตรวจยอดเงิน<span class="nw">ไตเทียม</span></h2><p>การ์ดสถิติแยกตามหน่วยงาน · แตะหน่วยงานเพื่อดูรายละเอียดแยกสิทธิ์และบันทึกใบแจ้งยอด</p>${divider()}</section>
+  return `<section class="page-head home-head reveal"><div class="kicker">DASHBOARD</div><div class="cn">冬 · 雪 · 樱</div><h2 class="rose-text">แดชบอร์ด</h2><p>การ์ดสถิติแยกตามหน่วยงาน · แตะหน่วยงานเพื่อดูรายละเอียดแยกสิทธิ์และบันทึกใบแจ้งยอด</p>${divider()}</section>
   <div class="u-tools" style="justify-content:center">${filterBar()}</div>
   <section class="unit-panels">${us.map(panel).join('')}</section>
   <div class="frame panel both-strip unfold">${corners()}
@@ -1428,7 +1524,7 @@ function viewUnit() {
     const rr = recs.filter(r => r.period == p);
     return rr.length ? rr.map(r => `<button class="pchip ${recFlag(r) ? 'warn' : 'ok'}" data-act="rec" data-id="${esc(r.id)}">${recFlag(r) ? '!' : '✓'} งวด ${p} · ตรวจ ${thDate(r.date)} · ${money(recTotal(r))} บาท</button>`).join('')
       : `<span class="pchip warn">… งวด ${p} ยังไม่บันทึก</span>`;
-  }).join('') : `<span class="pchip">${recs.length} บันทึกในปี ${S.f.year}</span>`;
+  }).join('') : `<span class="pchip">${recs.length} บันทึกใน${yearLabel()}</span>`;
   const colCard = k => `<div class="cg-it"><small>${COL_N[k]}</small><b class="num">${money(sum[k])}</b></div>`;
   const rightCard = r => {
     const xs = byR[r] || [], s = lineSum(xs), g = rGrad(r, rs), share = sum.amount ? s.amount / sum.amount * 100 : 0;
@@ -1607,6 +1703,7 @@ function capLive() {
   });
   const lc = $('#lchecks'); if (lc) { lc.innerHTML = lineChecks(lines); hydrateIcons(lc); }
   const s = $('#capSum'); if (s) { s.innerHTML = corners() + sumHtml(c, lines, warns); hydrateIcons(s); }
+  saveDraft();
 }
 function renderCap() {
   const box = $('#capBody'); if (!box) return;
@@ -1639,8 +1736,10 @@ function renderCap() {
     <div class="drop" id="drop">
       <div class="big">ถ่ายภาพ หรือเลือกรูปเอกสาร</div>
       <div style="color:var(--muted);font-size:14px">ลากไฟล์มาวางได้บนคอมพิวเตอร์ · เลือกได้หลายรูปพร้อมกัน</div>
-      <div class="btn-row"><button class="btn btn-rose" data-act="cam">${icon('camera')}ถ่ายรูป</button><button class="btn btn-line" data-act="lib">${icon('images')}เลือกจากคลังภาพ</button></div>
+      <div class="btn-row"><button class="btn btn-rose" data-act="cam">${icon('camera')}ถ่ายรูป</button><label class="btn btn-line" for="fileLib">${icon('images')}เลือกจากคลังภาพ</label></div>
+      <div style="font-size:12.5px;color:var(--muted)">กล้องเปิดไม่ได้? <label class="lnk" for="fileCam">ใช้กล้องของเครื่องแทน</label></div>
     </div>
+    ${(S._fileErr || []).length ? `<div class="warn-box bad" style="margin-top:12px">${icon('alert')}<span>เปิดรูปไม่ได้ ${S._fileErr.length} ไฟล์: ${S._fileErr.map(x => `${esc(x[0])} (${esc(x[1])})`).join(', ')} — ลองถ่ายด้วยปุ่ม "ถ่ายรูป" ในหน้านี้ หรือเลือกไฟล์ JPG/PNG</span></div>` : ''}
     ${c.imgs.length ? `<div class="atts files">${c.imgs.map((im, i) => { const [k, t] = stTxt(im, i); return `<span class="attx"><button class="att" data-act="zoom" data-i="${i}" title="แตะเพื่อเปิดรูป">${im.status === 'reading' ? '<span class="spinner"></span>' : icon('clip')}<span>รูปที่ ${i + 1}</span><small class="st ${k}">${esc(t)}</small></button><button class="att-del" data-act="img-del" data-i="${i}" title="นำรูปออก" aria-label="นำรูปที่ ${i + 1} ออก">${icon('close')}</button></span>`; }).join('')}</div>` : ''}
     ${c.imgs.length ? `<div class="btn-row" style="justify-content:center;margin-top:14px"><button class="btn btn-gold" data-act="ocr-all" ${!readable || reading ? 'disabled' : ''}>${reading ? '<span class="spinner"></span>กำลังอ่าน…' : icon('scan') + `ให้ AI อ่าน ${readable ? readable + ' รูป' : '(อ่านครบแล้ว)'}`}</button></div>
     ${reading || S._ocrTotal ? `<div class="progress"><i style="width:${S._ocrTotal ? (S._ocrDone / S._ocrTotal * 100) : 0}%"></i></div>` : ''}` : ''}
@@ -1658,21 +1757,28 @@ function renderCap() {
 
   <div class="frame panel glow-run slow" id="capSum">${corners()}${sumHtml(c, lines, warns)}</div>`;
   hydrateIcons(box);
+  saveDraft();
 }
-async function addFiles(files) {
-  const c = S.cap; if (!c) return;
-  files = [...files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|heic|webp)$/i.test(f.name));
+async function addFiles(files, quiet) {
+  if (!S.cap) S.cap = newCap('');
+  const c = S.cap;
+  // รับทุกไฟล์ที่ไม่ใช่วิดีโอ/PDF (บางเครื่องส่งรูปจากกล้องมาโดยไม่มีชนิดไฟล์หรือนามสกุล) แล้วลองเปิดดูจริง
+  files = [...(files || [])].filter(f => !/^(video|audio)\//.test(f.type) && !/pdf/i.test(f.type));
   if (!files.length) return;
   const knownHash = new Set((S.data.records || []).filter(r => r.id !== c.id).flatMap(r => (r.images || []).map(i => i.hash)).filter(Boolean));
-  toast(`กำลังเตรียม ${files.length} รูป…`);
+  if (!quiet) toast(`กำลังเตรียม ${files.length} รูป…`);
+  const fails = [];
   for (const f of files) {
     try {
-      const buf = await f.arrayBuffer(), hash = await sha(buf);
+      const buf = f.arrayBuffer ? await f.arrayBuffer() : await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error || new Error('อ่านไฟล์ไม่ได้')); fr.readAsArrayBuffer(f); });
+      const hash = await sha(buf);
       const data = await compress(f, 2000, .86), thumb = await compress(f, 480, .78);
       const dup = knownHash.has(hash) || c.imgs.some(im => im.hash === hash);
       c.imgs.push({ key: uid('k'), name: f.name || 'photo.jpg', data, thumb, hash, dup, status: 'new', right: '', header: null, tot: null, readable: true });
-    } catch (e) { toast('เปิดรูป ' + (f.name || '') + ' ไม่ได้: ' + e.message, true); }
+    } catch (e) { fails.push([f.name || 'รูป', /heic|heif/i.test(f.type + f.name) ? 'ไฟล์ HEIC' : (e.message || 'อ่านไฟล์ไม่ได้')]); }
   }
+  S._fileErr = fails;
+  if (fails.length) toast(`เปิดรูปไม่ได้ ${fails.length} ไฟล์`, true);
   renderCap();
   if (c.imgs.some(im => im.status === 'new') && !c.imgs.some(im => im.status === 'reading')) ocrAll();   // ให้ AI อ่านทันทีหลังถ่าย
 }
@@ -1731,7 +1837,7 @@ function swapAlert() {
   w.addEventListener('click', e => {
     const b = e.target.closest('[data-r]'); if (!b) return;
     closeModal(w);
-    if (b.dataset.r === 'retake') { removeImgs(sw); renderCap(); $('#fileCam').click(); }
+    if (b.dataset.r === 'retake') { removeImgs(sw); renderCap(); openCamera(); }
     else if (b.dataset.r === 'switch') { c.unit = other; render(); toast('เปลี่ยนเป็น ' + other + ' แล้ว'); }
   });
 }
@@ -1756,9 +1862,9 @@ async function saveCap() {
     rec.flags = bads.length;
     S._saving = 'กำลังบันทึก…'; capLive();
     await Store.saveRecord(rec);
-    S._saving = ''; S.cap = null;
+    S._saving = ''; S.cap = null; S._fileErr = []; Draft.clear();
     toast(`บันทึก ${rec.unit} ${periodLabel(rec.period)} ยอด ${money(recTotal(rec))} บาท แล้ว`);
-    S.f.month = rec.month; S.f.year = rec.year;
+    S.f.month = rec.month; S.f.year = isFY() ? fyOf(rec.year, rec.month) : rec.year;
     location.hash = '#unit/' + Math.max(0, units().indexOf(rec.unit));
   } catch (e) { S._saving = ''; capLive(); toast('บันทึกไม่สำเร็จ: ' + e.message, true); }
 }
@@ -1767,24 +1873,24 @@ async function saveCap() {
 function viewSummary() {
   const us = units();
   if (!S.f.month) {
-    const rows = TH_M.map((m, i) => ({ m, st: stats(filtered({ year: S.f.year, month: i + 1 })) }));
+    const rows = monthsOf().map(mn => ({ mn, m: `${TH_M[mn - 1]} ${calYear(S.f, mn)}`, st: stats(filtered({ year: S.f.year, month: mn })) }));
     const tot = stats(filtered({ year: S.f.year, month: 0 }));
-    return `<section class="page-head reveal"><div class="kicker">MONTHLY SUMMARY</div><h2 class="rose-text">สรุปรายเดือน ปี ${S.f.year}</h2><p>แตะเดือนเพื่อดูรายละเอียดแยกสิทธิ์และข้อความสำหรับบันทึกข้อความ</p>${divider()}</section>
+    return `<section class="page-head reveal"><div class="kicker">MONTHLY SUMMARY</div><h2 class="rose-text">สรุปรายเดือน ${yearLabel()}</h2><p>แตะเดือนเพื่อดูรายละเอียดแยกสิทธิ์และข้อความสำหรับบันทึกข้อความ</p>${divider()}</section>
     <div class="frame panel unfold">${corners()}<div class="tbl-wrap"><table class="dt" style="min-width:720px"><thead><tr><th>เดือน</th>${us.map(u => `<th class="r">${esc(u)}</th>`).join('')}<th class="r">ยอดรวม (บาท)</th><th class="r">HD (ครั้ง)</th><th class="r">รพ. ได้รับ</th></tr></thead>
-      <tbody>${rows.map(({ m, st }, i) => `<tr data-act="pick-month" data-m="${i + 1}"><td>${m}</td>${us.map(u => `<td class="r num">${money((st.byUnit[u] || {}).amount)}</td>`).join('')}<td class="r num"><b>${money(st.amount)}</b></td><td class="r num">${int(st.cases)}</td><td class="r num">${money(st.hosp)}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td>รวมทั้งปี</td>${us.map(u => `<td class="r num">${money((tot.byUnit[u] || {}).amount)}</td>`).join('')}<td class="r num">${money(tot.amount)}</td><td class="r num">${int(tot.cases)}</td><td class="r num">${money(tot.hosp)}</td></tr></tfoot></table></div></div>`;
+      <tbody>${rows.map(({ mn, m, st }) => `<tr data-act="pick-month" data-m="${mn}"><td>${m}</td>${us.map(u => `<td class="r num">${money((st.byUnit[u] || {}).amount)}</td>`).join('')}<td class="r num"><b>${money(st.amount)}</b></td><td class="r num">${int(st.cases)}</td><td class="r num">${money(st.hosp)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>รวม${isFY() ? 'ทั้งปีงบ' : 'ทั้งปี'}</td>${us.map(u => `<td class="r num">${money((tot.byUnit[u] || {}).amount)}</td>`).join('')}<td class="r num">${money(tot.amount)}</td><td class="r num">${int(tot.cases)}</td><td class="r num">${money(tot.hosp)}</td></tr></tfoot></table></div></div>`;
   }
-  const recs = filtered(), st = stats(recs), mName = TH_M[S.f.month - 1], rs = rightsIn(recs);
+  const recs = filtered(), st = stats(recs), mName = TH_M[S.f.month - 1], cy = calYear(S.f, S.f.month), rs = rightsIn(recs);
   const unitBlock = (u, ui) => {
     const ur = recs.filter(r => r.unit === u);
     const per = p => stats(ur.filter(r => r.period == p));
     const p1 = per(1), p2 = per(2), U = st.byUnit[u] || { amount: 0, cases: 0, fee: 0, hosp: 0, byRight: {}, flags: 0 };
     const has1 = ur.some(r => r.period == 1), has2 = ur.some(r => r.period == 2);
-    const memo = `สรุปยอดค่าบริการฟอกเลือด ${u} ประจำเดือน${mName} พ.ศ. ${S.f.year}\n` +
+    const memo = `สรุปยอดค่าบริการฟอกเลือด ${u} ประจำเดือน${mName} พ.ศ. ${cy}${isFY() ? ` (ปีงบประมาณ ${S.f.year})` : ''}\n` +
       rs.filter(r => (U.byRight[r] || {}).amount).map(r => `- ${rl(r)} จำนวน ${int(U.byRight[r].cases)} ครั้ง เป็นเงิน ${money(U.byRight[r].amount)} บาท`).join('\n') +
       `\nรวมทั้งสิ้น ${int(U.cases)} ครั้ง เป็นเงิน ${money(U.amount)} บาท (${bahtText(U.amount)})`;
     return `<section class="frame unit-sum unfold glow-run slow">${corners()}
-      <h3><span class="u-tag ${ui % 2 ? 'u2' : ''}" style="font-family:var(--f-th);font-size:14px">${esc(u)}</span> เดือน${mName} ${S.f.year}</h3>
+      <h3><span class="u-tag ${ui % 2 ? 'u2' : ''}" style="font-family:var(--f-th);font-size:14px">${esc(u)}</span> เดือน${mName} ${cy}</h3>
       <div class="pchips"><span class="pchip ${has1 ? 'ok' : 'warn'}">${has1 ? '✓' : '…'} งวด 1</span><span class="pchip ${has2 ? 'ok' : 'warn'}">${has2 ? '✓' : '…'} งวด 2</span>${U.flags ? `<span class="pchip warn">มีจุดต้องตรวจ ${U.flags} บันทึก</span>` : ''}</div>
       <div class="tbl-wrap" style="margin-top:12px"><table class="sum-tbl"><thead><tr><th>สิทธิ์การรักษา</th><th>งวด 1 (ครั้ง)</th><th>งวด 1 (บาท)</th><th>งวด 2 (ครั้ง)</th><th>งวด 2 (บาท)</th><th>รวม (ครั้ง)</th><th>รวม (บาท)</th><th>รพ. ได้รับ</th></tr></thead>
         <tbody>${rs.map(r => { const a = p1.byRight[r] || {}, b = p2.byRight[r] || {}, c = U.byRight[r] || {};
@@ -1798,11 +1904,11 @@ function viewSummary() {
       <div class="memo" id="memo-${ui}">${esc(memo)}</div>
     </section>`;
   };
-  return `<section class="page-head reveal"><div class="kicker">MONTHLY SUMMARY</div><h2 class="rose-text">สรุปยอดเดือน${mName} ${S.f.year}</h2><p>รวมงวด 1 และงวด 2 แยกหน่วยงานและสิทธิ์การรักษา ใช้ "ยอดรวม" ตามใบแจ้งยอด สำหรับทำบันทึกข้อความเบิกจ่ายกับพัสดุ</p>${divider()}</section>
+  return `<section class="page-head reveal"><div class="kicker">MONTHLY SUMMARY</div><h2 class="rose-text">สรุปยอดเดือน${mName} ${cy}</h2><p>รวมงวด 1 และงวด 2 แยกหน่วยงานและสิทธิ์การรักษา ใช้ "ยอดรวม" ตามใบแจ้งยอด สำหรับทำบันทึกข้อความเบิกจ่ายกับพัสดุ</p>${divider()}</section>
     <div class="btn-row no-print" style="justify-content:center;margin-bottom:16px"><button class="btn btn-gold" data-act="print">${icon('print')}พิมพ์สรุป / บันทึกเป็น PDF</button></div>
     ${us.map(unitBlock).join('')}
     <section class="frame stat grand unfold glow-run" style="text-align:center">${corners()}<span class="cn-bg">财</span>
-      <div class="s-en">Grand total</div><div class="s-lab">รวมทุกหน่วยงาน · เดือน${mName} ${S.f.year}</div>
+      <div class="s-en">Grand total</div><div class="s-lab">รวมทุกหน่วยงาน · เดือน${mName} ${cy}</div>
       <div class="amt num">${money(st.amount)}<small>บาท</small></div><div class="sub" style="justify-content:center">HD ${int(st.cases)} ครั้ง · รพ. ได้รับ ${money(st.hosp)} บาท · (${bahtText(st.amount)})</div>
     </section>`;
 }
@@ -1931,20 +2037,15 @@ document.addEventListener('click', async e => {
     case 'sync': $('#syncBtn').classList.add('spinning'); await Store.load(); $('#syncBtn').classList.remove('spinning'); render(); toast(S.mode === 'live' ? 'ดึงข้อมูลล่าสุดแล้ว' : 'ยังเชื่อมต่อ Apps Script ไม่ได้ — ใช้โหมดตัวอย่าง', S.mode !== 'live'); break;
     case 'go-capture': e.preventDefault(); if (!S.cap || S.cap.id) S.cap = null; location.hash = '#capture'; break;
     case 'go-unit': location.hash = '#unit/' + t.dataset.i; break;
-    case 'cap-unit': {
+    case 'cap-unit': case 'shoot-unit': {
       e.preventDefault(); document.body.classList.remove('nav-open');
-      const u = t.dataset.u, c = S.cap, dirty = c && (c.id || c.imgs.length || c.extra.length);
-      if (dirty && (c.id || (c.unit && c.unit !== u))) {
-        const msg = c.id ? `<p>กำลังแก้ไขบันทึกของ ${esc(c.unit)} อยู่ ต้องการออกจากการแก้ไขแล้วเริ่มบันทึกใหม่ของ ${esc(u)} หรือไม่</p>` : `<p>มีรูปหรือรายการของ ${esc(c.unit)} ที่ยังไม่บันทึก ต้องการล้างแล้วเริ่มบันทึกของ ${esc(u)} หรือไม่</p>`;
-        if (!(await confirmBox('เปลี่ยนหน่วยงาน?', msg, 'เริ่มใหม่', true))) break;
-        S.cap = newCap(u);
-      } else if (dirty) c.unit = u;
-      else S.cap = newCap(u);
+      if (!(await startCap(t.dataset.u))) break;
       if (route() === 'capture') { render(); window.scrollTo(0, 0); } else location.hash = '#capture';
+      if (a === 'shoot-unit') openCamera();      // หน้าแรก: แตะหน่วยงาน → เปิดกล้องทันที
       break;
     }
     case 'pick-unit': S.cap.unit = t.dataset.u; renderCap(); break;
-    case 'cam': $('#fileCam').click(); break;
+    case 'cam': openCamera(); break;
     case 'lib': $('#fileLib').click(); break;
     case 'img-del': {
       const i = Number(t.dataset.i), im = S.cap.imgs[i];
@@ -1960,8 +2061,8 @@ document.addEventListener('click', async e => {
       c.extra.push({ right: r, ...normTot({}) }); renderCap(); break;
     }
     case 'x-del': S.cap.extra.splice(Number(t.dataset.j), 1); renderCap(); break;
-    case 'retake': removeImgs(swapList(S.cap)); renderCap(); $('#fileCam').click(); break;
-    case 'retake-one': removeImgs([Number(t.dataset.i)]); renderCap(); $('#fileCam').click(); break;
+    case 'retake': removeImgs(swapList(S.cap)); renderCap(); openCamera(); break;
+    case 'retake-one': removeImgs([Number(t.dataset.i)]); renderCap(); openCamera(); break;
     case 'line-img': { const r = (S.data.records || []).find(x => x.id === t.dataset.id); if (r) lightbox(recImgs(r), Number(t.dataset.i) || 0); break; }
     case 'fix': {
       const k = t.dataset.k, v = t.dataset.v;
@@ -1971,12 +2072,12 @@ document.addEventListener('click', async e => {
       renderCap(); toast('ปรับตามเอกสารแล้ว'); break;
     }
     case 'cap-save': saveCap(); break;
-    case 'cap-reset': if (await confirmBox('ล้างฟอร์ม?', '<p>รูปและตัวเลขที่ยังไม่บันทึกจะหายไป</p>', 'ล้าง', true)) { S.cap = newCap(S.cap.unit); renderCap(); } break;
+    case 'cap-reset': if (await confirmBox('ล้างฟอร์ม?', '<p>รูปและตัวเลขที่ยังไม่บันทึกจะหายไป</p>', 'ล้าง', true)) { S.cap = newCap(S.cap.unit); S._fileErr = []; Draft.clear(); renderCap(); } break;
     case 'cap-cancel': { const u = S.cap && S.cap.unit; S.cap = null; location.hash = u && units().includes(u) ? '#unit/' + units().indexOf(u) : '#history'; break; }
     case 'rec': openRecord(t.dataset.id); break;
     case 'sort': { const k = t.dataset.k; if (S.hist.sort === k) S.hist.dir *= -1; else { S.hist.sort = k; S.hist.dir = ['unit'].includes(k) ? 1 : -1; } S._quiet = true; render(); break; }
     case 'pg': S.hist.page = Number(t.dataset.p); S._quiet = true; render(); break;
-    case 'pick-month': S.f.month = Number(t.dataset.m); S._quiet = true; { const y = scrollY; render(); if (route() === 'home') window.scrollTo(0, y); } toast(`แสดงการ์ดสถิติเดือน${TH_M[S.f.month - 1]} ${S.f.year}`); break;
+    case 'pick-month': S.f.month = Number(t.dataset.m); S._quiet = true; { const y = scrollY; render(); if (route() === 'dashboard') window.scrollTo(0, y); } toast(`แสดงการ์ดสถิติเดือน${TH_M[S.f.month - 1]} ${calYear(S.f, S.f.month)}`); break;
     case 'cscope': S.cs = t.dataset.k; S._quiet = true; { const y = scrollY; render(); window.scrollTo(0, y); } break;
     case 'print': window.print(); break;
     case 'copy-memo': { const i = units().indexOf(t.dataset.u), txt = $('#memo-' + i).textContent; try { await navigator.clipboard.writeText(txt); toast('คัดลอกข้อความแล้ว นำไปวางในบันทึกข้อความได้เลย'); } catch (x) { const r = document.createRange(); r.selectNodeContents($('#memo-' + i)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('เลือกข้อความให้แล้ว กดคัดลอกได้เลย'); } break; }
@@ -2011,11 +2112,24 @@ document.addEventListener('change', e => {
   if (el.id === 'fMonth') { S.f.month = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'fYear') { S.f.year = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'pMonth') { S.f.month = Number(el.value); S._quiet = true; render(); }
+  else if (el.id === 'pMode') {
+    // สลับปีงบประมาณ ↔ ปีปฏิทิน โดยคงเดือนที่เลือกไว้
+    const old = { ...S.f }, mode = el.value === 'cal' ? 'cal' : 'fy', y0 = now.getFullYear() + 543, m0 = now.getMonth() + 1;
+    if (old.mode === mode) return;
+    const cy = old.month ? calYear(old, old.month) : (isFY(old) ? (old.year === fyOf(y0, m0) ? y0 : old.year - 1) : old.year);
+    S.f.mode = mode; S.f.year = mode === 'fy' ? (old.month ? fyOf(cy, old.month) : (cy === y0 ? fyOf(y0, m0) : cy + 1)) : cy;
+    lsSet('mocr.fmode', mode); S._quiet = true; render();
+  }
   else if (el.id === 'pYear') { S.f.year = Number(el.value); S._quiet = true; render(); }
   else if (el.id === 'cYear') { S.f.year = Number(el.value); S._quiet = true; const y = scrollY; render(); window.scrollTo(0, y); }
   else if (el.id === 'hu') { S.hist.unit = el.value; S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'hs') { S.hist.size = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
-  else if (el.id === 'fileCam' || el.id === 'fileLib') { addFiles(el.files); el.value = ''; }
+  else if (el.id === 'fileCam' || el.id === 'fileLib') {
+    const files = [...(el.files || [])]; el.value = '';
+    closeCamera();
+    if (route() !== 'capture') { if (!S.cap) S.cap = newCap(''); location.hash = '#capture'; }
+    addFiles(files);
+  }
   else if (el.dataset.lk !== undefined) {
     const c = S.cap, src = el.dataset.lk, t = src[0] === 'i' ? c.imgs[Number(src.slice(1))].tot : c.extra[Number(src.slice(1))];
     if (t) { t.kind = el.value; renderCap(); }
@@ -2031,9 +2145,120 @@ document.addEventListener('change', e => {
 document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.add('over'); } });
 document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) d.classList.remove('over'); });
 document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.remove('over'); addFiles(e.dataTransfer.files); } });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-act=go-unit]')) { e.preventDefault(); location.hash = '#unit/' + e.target.dataset.i; return; } if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && Cam.el) { closeCamera(); return; } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-act=go-unit]')) { e.preventDefault(); location.hash = '#unit/' + e.target.dataset.i; return; } if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
 $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
-window.addEventListener('hashchange', () => { document.body.classList.remove('nav-open'); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { document.body.classList.remove('nav-open'); if (Cam.el && route() !== 'capture') closeCamera(); render(); window.scrollTo(0, 0); });
+// เริ่มบันทึกของหน่วยงาน (ถามก่อนถ้ามีรายการค้างของหน่วยงานอื่น)
+async function startCap(u) {
+  const c = S.cap, dirty = c && (c.id || c.imgs.length || c.extra.length);
+  if (dirty && (c.id || (c.unit && c.unit !== u))) {
+    const msg = c.id ? `<p>กำลังแก้ไขบันทึกของ ${esc(c.unit)} อยู่ ต้องการออกจากการแก้ไขแล้วเริ่มบันทึกใหม่ของ ${esc(u)} หรือไม่</p>` : `<p>มีรูปหรือรายการของ ${esc(c.unit)} ที่ยังไม่บันทึก ต้องการล้างแล้วเริ่มบันทึกของ ${esc(u)} หรือไม่</p>`;
+    if (!(await confirmBox('เปลี่ยนหน่วยงาน?', msg, 'เริ่มใหม่', true))) return false;
+    S.cap = newCap(u); S._fileErr = []; Draft.clear();
+  } else if (dirty) c.unit = u;
+  else S.cap = newCap(u);
+  return true;
+}
+
+/* ---------------- กล้องในหน้าเว็บ (ไม่ต้องสลับไปแอปกล้อง หน้าเว็บจึงไม่หลุด) ---------------- */
+const Cam = { stream: null, el: null, shots: 0, busy: false };
+const inLine = () => /\bLine\//i.test(navigator.userAgent);
+const externalUrl = () => { const u = new URL(location.href); u.searchParams.set('openExternalBrowser', '1'); return u.toString(); };
+const lineTip = () => inLine() ? `<div class="banner no-print">${icon('alert')}<div><b>กำลังเปิดผ่านไลน์</b>กล้องในไลน์อาจถูกปิดกั้น แนะนำเปิดในเบราว์เซอร์ (Chrome / Safari) <a class="btn btn-gold btn-sm" style="margin-top:8px" href="${esc(externalUrl())}">เปิดในเบราว์เซอร์</a></div></div>` : '';
+async function openCamera() {
+  closeCamera();
+  const c = S.cap || newCap('');
+  const el = document.createElement('div'); el.className = 'cam'; Cam.el = el; Cam.shots = 0;
+  el.innerHTML = `<video playsinline muted autoplay></video>
+    <div class="cam-top"><div class="cam-t"><b>${esc(c.unit || 'ยังไม่ได้เลือกหน่วยงาน')}</b><small>${periodLabel(c.period)} · ${TH_M[c.month - 1]} ${c.year}</small></div><button class="cam-x" data-cam="close" aria-label="ปิดกล้อง">${icon('close')}</button></div>
+    <div class="cam-guide"><i></i><span>ถ่ายให้เห็นหัวเอกสาร (ตึก · สิทธิ์ · เดือน) และแถวยอดรวมท้ายเอกสาร</span></div>
+    <div class="cam-msg" hidden></div>
+    <div class="cam-strip"></div>
+    <div class="cam-bar">
+      <label class="cam-side" for="fileLib">${icon('images')}<span>คลังภาพ</span></label>
+      <button class="cam-shot" data-cam="shot" aria-label="ถ่ายรูป"><i></i></button>
+      <button class="cam-side" data-cam="close">${icon('check')}<span>เสร็จ (<b class="cam-n">0</b>)</span></button>
+    </div><div class="cam-flash"></div>`;
+  document.body.appendChild(el); hydrateIcons(el); document.body.classList.add('cam-open');
+  el.addEventListener('click', e => { const b = e.target.closest('[data-cam]'); if (!b) return; if (b.dataset.cam === 'close') closeCamera(); else if (b.dataset.cam === 'shot') takeShot(); });
+  const video = $('video', el);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+    return camFail('เบราว์เซอร์นี้ไม่อนุญาตให้หน้าเว็บเปิดกล้อง' + (location.protocol !== 'https:' ? ' — ต้องเปิดผ่านลิงก์ https (เช่น GitHub Pages) ไม่ใช่เปิดไฟล์จากเครื่อง' : ''));
+  try {
+    let s;
+    try { s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1920 } } }); }
+    catch (e1) { if (e1.name === 'NotAllowedError' || e1.name === 'SecurityError') throw e1; s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'environment' } }); }
+    if (Cam.el !== el) { s.getTracks().forEach(t => t.stop()); return; }
+    Cam.stream = s; video.srcObject = s;
+    try { await video.play(); } catch (e) { }
+    el.classList.add('live');
+  } catch (e) {
+    camFail(e.name === 'NotAllowedError' ? 'ยังไม่ได้อนุญาตให้เว็บนี้ใช้กล้อง — แตะไอคอนหน้าช่องที่อยู่เว็บ แล้วอนุญาต "กล้อง" จากนั้นลองใหม่'
+      : e.name === 'NotFoundError' ? 'ไม่พบกล้องในอุปกรณ์นี้' : 'เปิดกล้องในหน้าเว็บไม่ได้ (' + (e.message || e.name) + ')');
+  }
+}
+function camFail(msg) {
+  const el = Cam.el; if (!el) return;
+  el.classList.add('fail');
+  const m = $('.cam-msg', el); m.hidden = false;
+  m.innerHTML = `${icon('alert')}<p>${esc(msg)}</p>
+    <label class="btn btn-rose" for="fileCam">${icon('camera')}ใช้กล้องของเครื่องแทน</label>
+    <label class="btn btn-line" for="fileLib">${icon('images')}เลือกรูปจากคลังภาพ</label>
+    ${inLine() ? `<a class="btn btn-gold" href="${esc(externalUrl())}">เปิดในเบราว์เซอร์ (Chrome / Safari)</a><small>เปิดผ่านไลน์ กล้องมักถูกปิดกั้น</small>` : ''}`;
+  hydrateIcons(m);
+}
+async function takeShot() {
+  const el = Cam.el; if (!el || !Cam.stream || Cam.busy) return;
+  Cam.busy = true; el.classList.add('busy');
+  try {
+    const video = $('video', el), track = Cam.stream.getVideoTracks()[0];
+    let blob = null;
+    if (window.ImageCapture && track) { try { blob = await new ImageCapture(track).takePhoto(); } catch (e) { blob = null; } }   // ภาพนิ่งความละเอียดเต็ม (Android)
+    if (!blob) {
+      const w = video.videoWidth, h = video.videoHeight; if (!w) throw new Error('กล้องยังไม่พร้อม รอสักครู่แล้วลองใหม่');
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(video, 0, 0, w, h);
+      blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .92));
+    }
+    if (!blob) throw new Error('ถ่ายภาพไม่ได้');
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    if (navigator.vibrate) navigator.vibrate(30);
+    Cam.shots++; $('.cam-n', el).textContent = Cam.shots;
+    $('.cam-strip', el).insertAdjacentHTML('beforeend', `<img src="${URL.createObjectURL(blob)}" alt="">`);
+    $('.cam-strip', el).scrollLeft = 1e6;
+    await addFiles([new File([blob], `camera-${Date.now()}.jpg`, { type: blob.type || 'image/jpeg' })], true);
+  } catch (e) { toast('ถ่ายรูปไม่สำเร็จ: ' + e.message, true); }
+  Cam.busy = false; el.classList.remove('busy');
+}
+function closeCamera() {
+  if (Cam.stream) { Cam.stream.getTracks().forEach(t => t.stop()); Cam.stream = null; }
+  if (Cam.el) { Cam.el.remove(); Cam.el = null; }
+  document.body.classList.remove('cam-open');
+}
+
+/* ---------------- เก็บรายการที่ยังไม่บันทึกไว้ในเครื่อง (กันหายเมื่อหน้าเว็บโหลดใหม่) ---------------- */
+const Draft = {
+  db: null,
+  open() { return new Promise(res => { try { const r = indexedDB.open('mocr', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }); },
+  async tx(mode, fn) { const db = this.db || (this.db = await this.open()); if (!db) return null; return new Promise(res => { try { const t = db.transaction('kv', mode), st = t.objectStore('kv'), rq = fn(st); t.oncomplete = () => res(rq && rq.result); t.onerror = () => res(null); } catch (e) { res(null); } }); },
+  put(v) { return this.tx('readwrite', st => st.put(v, 'cap')); },
+  get() { return this.tx('readonly', st => st.get('cap')); },
+  clear() { return this.tx('readwrite', st => st.delete('cap')); }
+};
+function saveDraft() {
+  clearTimeout(S._dt);
+  S._dt = setTimeout(() => {
+    const c = S.cap;
+    if (!c || c.id || !(c.imgs.length || c.extra.length)) { Draft.clear(); return; }
+    Draft.put(JSON.parse(JSON.stringify({ ...c, imgs: c.imgs.map(im => ({ ...im, status: im.status === 'reading' ? 'new' : im.status })) })));
+  }, 500);
+}
+async function restoreDraft() {
+  const d = await Draft.get();
+  if (!d || !d.imgs || !(d.imgs.length || (d.extra || []).length) || S.cap) return false;
+  S.cap = { extra: [], ...d };
+  toast(`กู้คืนรูปที่ยังไม่บันทึก ${d.imgs.length} รูป${d.unit ? ' ของ ' + d.unit : ''}`);
+  return true;
+}
 
 /* ---------------- หิมะและกลีบซากุระโปรยปราย ---------------- */
 const Sky = (() => {
@@ -2093,7 +2318,9 @@ const Sky = (() => {
   $('.brand').insertAdjacentHTML('afterbegin', corners());
   Sky.start();
   await Store.load();
+  const restored = await restoreDraft();
   render();
+  if (restored && route() === 'capture' && S.cap.imgs.some(im => im.status === 'new')) ocrAll();
   $('#loader').classList.add('hide');
 })();
 </script>
