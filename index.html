@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6d7e1">
-<meta name="mocr-build" content="202611271249">
+<meta name="mocr-build" content="202611271604">
 <!-- SweetAlert2: หน้าต่างแจ้ง "บันทึกข้อมูลสำเร็จ" (ถ้าโหลดไม่ได้ ระบบใช้หน้าต่างของตัวเองแทน) -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" async></script>
 <title>Money OCR · ระบบตรวจยอดเงินไตเทียม</title>
@@ -775,7 +775,7 @@ table.lt select.kind.hiv{color:#5b36a3;border-color:rgba(122,79,201,.45);backgro
 body.cam-open{overflow:hidden}
 body.cam-open .fab{display:none}
 body.cam-open #toasts{z-index:400;bottom:auto;top:calc(84px + env(safe-area-inset-top))}
-body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .filter-pill{display:none}
+body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .filter-pill,body[data-route=memo] .topbar .filter-pill{display:none}
 .cam{position:fixed;inset:0;z-index:300;background:#140a10;color:#fff;display:flex;flex-direction:column}
 .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#140a10}
 .cam-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(rgba(20,10,16,.75),transparent)}
@@ -994,6 +994,76 @@ table.dtc tr.fresh td{animation:dtFresh 2.4s ease-in-out 2}
 .ok-bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#f6a0bb,#d6557c);transform-origin:left;animation:okBar 3.5s linear forwards}
 @keyframes okBar{to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.ok-ic circle,.ok-ic path{animation:none;stroke-dashoffset:0}.ok-bar{animation:none}table.dtc tr.fresh td{animation:none;background:rgba(255,214,228,.6)}}
+/* ---- บันทึกข้อความปะหน้า (A4 ตามแบบหนังสือราชการภายใน) ---- */
+@font-face{font-family:'MemoTH';font-weight:400;font-style:normal;font-display:swap;src:local('TH SarabunPSK'),local('THSarabunPSK'),local('TH Sarabun PSK Regular'),local('THSarabunPSK-Regular'),url('https://cdn.jsdelivr.net/gh/SarabunConsortium/TH-Sarabun-PSK@28c46b2769547b8f0c7cea8fc8fc6bee858c2087/THSarabunPSK%20Regular.ttf') format('truetype')}
+@font-face{font-family:'MemoTH';font-weight:700;font-style:normal;font-display:swap;src:local('TH SarabunPSK Bold'),local('THSarabunPSK-Bold'),local('TH Sarabun PSK Bold'),url('https://cdn.jsdelivr.net/gh/SarabunConsortium/TH-Sarabun-PSK@28c46b2769547b8f0c7cea8fc8fc6bee858c2087/THSarabunPSK%20Bold.ttf') format('truetype')}
+.mp{--k:1;position:relative;width:210mm;height:297mm;box-sizing:border-box;background:#fff;color:#000;font-family:'MemoTH','TH SarabunPSK','TH Sarabun New',serif;font-size:calc(16pt * var(--k));line-height:20.76pt;font-weight:400;overflow:hidden;box-shadow:0 18px 50px -24px rgba(90,40,60,.55),0 0 0 1px rgba(0,0,0,.06);text-rendering:optimizeLegibility}
+body.memo-fb .mp{--k:.75;font-family:'Sarabun',sans-serif}
+.mp-garuda{position:absolute;left:30mm;top:15mm;height:15mm;width:auto}
+.mp-head{position:absolute;left:0;right:5.6pt;top:56.16pt;text-align:center;font-weight:700;font-size:calc(29pt * var(--k));line-height:37.73pt}
+.mp-row{position:absolute;left:30mm;width:160mm;height:20.76pt;white-space:nowrap}
+.mp-row.r1{top:88.5pt}.mp-row.r2{top:106.62pt}.mp-row.r3{top:124.62pt}.mp-row.r4{top:148.62pt}
+.mp-l{position:absolute;left:0;top:0;font-weight:700}
+.mp-row.r4 .mp-l{font-weight:400}
+.mp-v{position:absolute;top:0}
+.mp-dot{position:absolute;top:18.4pt;height:0;border-bottom:1.1px dotted #000;pointer-events:none}
+.mp-body{position:absolute;left:30mm;width:160mm;top:179.82pt}
+.mp-body p{margin:0;text-indent:70.87pt;text-align:justify;text-justify:inter-character;word-break:normal;line-break:normal}
+.mp-body p.mp-close{margin-top:10.44pt;text-align:left}
+.mp-sign{margin:20.9pt 0 0 182.96pt;width:240pt;text-align:center;white-space:pre-wrap}
+.mp .mf{white-space:pre-wrap;border-radius:2px;outline:1px dashed transparent;outline-offset:1px;cursor:text;transition:outline-color .2s}
+.mp .mf:hover{outline-color:rgba(214,85,124,.7)}
+.mp .mf:focus{outline:2px solid #d6557c;background:#fff6c4}
+.mp .y,.mp .mf.y{background:#ffff00}
+body.memo-nohl .mp .y,body.memo-nohl .mp .mf.y{background:none}
+.mp .mf.day:empty,.mp .mf.sfx:empty{display:inline-block;min-width:24pt;height:1em;vertical-align:-2pt}
+.mp .mf:empty{display:inline-block;min-width:16pt}
+.mp.print .mf,.mp.print .y{background:none !important;outline:0}
+.y-chip{background:#ffff00;color:#000;padding:0 6px;border-radius:4px;margin:0 3px}
+.memo-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin:0 0 18px}
+.memo-bar label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px}
+.memo-bar .inp{width:auto;min-width:120px}
+.seg a{padding:7px 16px;border-radius:999px;font-weight:700;color:var(--ink-2);text-decoration:none;transition:background .25s,color .25s}
+.seg a.on{background:linear-gradient(160deg,#f6a0bb,#d6557c);color:#fff;box-shadow:0 8px 16px -10px rgba(214,85,124,.9)}
+.memo-grid{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:1180px){.memo-grid{grid-template-columns:minmax(0,1fr)}}
+.memo-paper{min-width:0}
+.memo-side{display:grid;gap:16px;min-width:0}
+.memo-side h3{margin-top:0}
+.mc-sub{color:var(--muted);font-size:13.5px;margin:-6px 0 10px}
+table.mc-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+table.mc-tbl th,table.mc-tbl td{padding:7px 6px;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.mc-tbl th{font-size:12.5px;color:var(--ink-2);text-align:left;background:rgba(253,236,242,.7)}
+table.mc-tbl .r{text-align:right}
+table.mc-tbl td small{display:block;color:var(--muted);font-size:12px}
+table.mc-tbl tfoot td{font-weight:700;background:rgba(253,231,238,.6)}
+table.mc-tbl tfoot td small{color:var(--crimson);font-weight:700}
+.mc-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:7px}
+.mc-list li{display:flex;align-items:flex-start;gap:8px;font-size:14px;padding:8px 10px;border-radius:10px;line-height:1.5}
+.mc-list li > span{flex:1}
+.mc-list li .ico{width:18px;height:18px;flex:none;margin-top:2px}
+.mc-list li.ok{background:rgba(63,174,143,.1);color:#1d6e4b}
+.mc-list li.bad{background:rgba(214,85,124,.1);color:var(--crimson)}
+.mfi-grid{display:grid;gap:9px}
+.mfi{display:grid;gap:3px}
+.mfi span{font-size:13px;color:var(--muted);font-weight:600}
+.mfi.y .inp{background:#fffbd6;border-color:#e4cf6a}
+.mfi-more{margin-top:12px}
+.mfi-more summary{cursor:pointer;font-weight:700;color:var(--rose-d);font-size:14px}
+.memo-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.memo-hl{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.paper-fit{position:relative;overflow:hidden;width:100%}
+.paper-scale{transform-origin:top left;width:210mm}
+.memo-note{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+#printRoot{display:none}
+@page memo{size:A4;margin:0}
+@media print{
+  body.printing > *:not(#printRoot){display:none !important}
+  body.printing{background:#fff !important}
+  body.printing #printRoot{display:block}
+  #printRoot .mp{page:memo;box-shadow:none;break-after:page;page-break-after:always}
+  #printRoot .mp:last-child{break-after:auto;page-break-after:auto}
+}
 @media print{
   body{background:#fff}
   .sidebar,.topbar,#sky,.mountains,.fab,.no-print,#toasts,.banner{display:none!important}
@@ -1139,7 +1209,7 @@ table.dtc tr.fresh td{animation:dtFresh 2.4s ease-in-out 2}
              flags, createdAt, updatedAt}
    ถ้ายังเชื่อมไม่ได้ จะเข้า "โหมดตัวอย่าง" เก็บข้อมูลในเครื่องนี้ชั่วคราว และผลอ่านเป็นผลจำลอง
    ========================================================= */
-const BUILD = '202611271249';   // เลขเวอร์ชัน ใส่อัตโนมัติตอนสร้างไฟล์ (ใช้ตรวจว่าเครื่องเปิดฉบับล่าสุดหรือยัง)
+const BUILD = '202611271604';   // เลขเวอร์ชัน ใส่อัตโนมัติตอนสร้างไฟล์ (ใช้ตรวจว่าเครื่องเปิดฉบับล่าสุดหรือยัง)
 const API_URL = 'https://script.google.com/macros/s/AKfycbwZ3F-P20PvaCeBttgHnynHqZ5cpo5Tg67choBOvhpFn0tM0j8CPC3TSFkoFBWDiH0JnA/exec';
 const DRIVE_URL = 'https://drive.google.com/drive/folders/1Aok6GI7evJ_aex_hKATtbbrKHw3GZeQJ';
 const LS_DEMO = 'mocr.demo.v3', LS_CACHE = 'mocr.cache.v1';
@@ -1587,6 +1657,7 @@ const ROUTES = [
   { id: 'unit', th: 'ภาพรวมหน่วยงาน', en: 'Unit dashboard', ic: 'hosp' },
   { id: 'capture', th: 'บันทึก / ถ่ายภาพ', en: 'Capture & AI', ic: 'camera' },
   { id: 'summary', th: 'สรุปรายเดือน', en: 'Monthly Summary', ic: 'doc' },
+  { id: 'memo', th: 'สรุปยอด · บันทึกข้อความ', en: 'Cover memo', ic: 'print' },
   { id: 'history', th: 'ข้อมูลย้อนหลัง', en: 'History', ic: 'table' },
   { id: 'settings', th: 'ตั้งค่า', en: 'Settings', ic: 'gear' }
 ];
@@ -1620,6 +1691,7 @@ function navHtml(id) {
     </div>`).join('')}
     <div class="nav-sec">${icon('coins')}<span>รวมทุกหน่วยงาน</span></div>
     ${item('#summary', 'doc', 'สรุปรายเดือน', 'Monthly summary', id === 'summary')}
+    ${item('#memo/' + (id === 'memo' ? curUnitIdx() : 0), 'print', 'สรุปยอด · บันทึกข้อความ', 'Cover memo', id === 'memo')}
     ${item('#history', 'table', 'ข้อมูลย้อนหลัง', 'History', id === 'history')}
     ${item('#settings', 'gear', 'ตั้งค่า', 'Settings', id === 'settings')}`;
 }
@@ -1634,9 +1706,10 @@ function render() {
   document.body.dataset.route = id;   // หน้าแรก/หน้าบันทึกไม่ต้องใช้ตัวกรองบนแถบบน
   fillFilters(); setConn();
   const v = $('#view');
-  const html = id === 'capture' ? viewCapture() : id === 'unit' ? viewUnit() : id === 'dashboard' ? viewDashboard() : id === 'summary' ? viewSummary() : id === 'history' ? viewHistory() : id === 'settings' ? viewSettings() : viewHome();
+  const html = id === 'capture' ? viewCapture() : id === 'unit' ? viewUnit() : id === 'dashboard' ? viewDashboard() : id === 'summary' ? viewSummary() : id === 'memo' ? viewMemo() : id === 'history' ? viewHistory() : id === 'settings' ? viewSettings() : viewHome();
   v.innerHTML = (id === 'home' ? lineTip() : '') + (id === 'home' || id === 'capture' ? '' : banner()) + html;
   hydrateIcons(v); observeUnfold(v, S._quiet); S._quiet = false;
+  if (id === 'memo') memoMount();
   if (id === 'capture') { renderCap(); if (S.cap.imgs.some(im => im.status === 'new') && !S.cap.imgs.some(im => im.status === 'reading')) ocrAll(); }
 }
 function banner() {
@@ -1826,7 +1899,7 @@ function viewUnit() {
       <div class="legend"><span>สัดส่วนยอดรวมของหน่วยงาน</span><span>${share.toFixed(0)}%</span></div></div>`;
   };
   const head = `<section class="page-head reveal"><div class="kicker">UNIT DASHBOARD · ${ui + 1}</div><h2 class="rose-text">${esc(u)}</h2><p>${monthTitle()} · HD ${int(sum.cases)} ครั้ง · ยอดรวม ${money(sum.amount)} บาท · รพ. ได้รับ ${money(sum.hosp)} บาท</p>${divider()}</section>
-    <div class="u-tools">${filterBar()}<div class="btn-row no-print" style="margin:0"><button class="btn btn-rose" data-act="cap-unit" data-u="${esc(u)}">${icon('camera')}ถ่ายภาพ / บันทึก</button><a class="btn btn-line" href="#summary">${icon('doc')}สรุปรายเดือน</a></div></div>
+    <div class="u-tools">${filterBar()}<div class="btn-row no-print" style="margin:0"><button class="btn btn-rose" data-act="cap-unit" data-u="${esc(u)}">${icon('camera')}ถ่ายภาพ / บันทึก</button><a class="btn btn-line" href="#summary">${icon('doc')}สรุปรายเดือน</a><a class="btn btn-line" href="#memo/${curUnitIdx()}">${icon('print')}บันทึกข้อความปะหน้า</a></div></div>
     <div class="rec-chips"><span>บันทึก${S.f.month ? 'เดือนนี้' : ''}:</span>${recChips}</div>`;
   const hospOk = Math.abs(docDiff - sum.hosp) < .5;
   const top = `<section class="stat-grid four">
@@ -2451,6 +2524,9 @@ document.addEventListener('click', async e => {
     case 'pick-unit': S.cap.unit = t.dataset.u; renderCap(); break;
     case 'cam': openCamera(); break;
     case 'cap-meta': capMeta(); break;
+    case 'memo-print': printMemo(false); break;
+    case 'memo-print-all': printMemo(true); break;
+    case 'memo-sys': { const { m, y } = memoState(); memoResetSys(curUnit(), y, m); S._quiet = true; const sy = scrollY; render(); window.scrollTo(0, sy); toast('ใช้จำนวนครั้งและยอดเงินจากระบบแล้ว'); break; }
     case 'draft-drop': if (await confirmBox('ทิ้งรูปที่ยังไม่บันทึก?', '<p>รูปและตัวเลขที่ยังไม่บันทึกจะหายไป</p>', 'ทิ้ง', true)) { S.cap = null; S._fileErr = []; Draft.clear(); render(); } break;
     case 'rec-edit': openRecord(t.dataset.id, true); break;
     case 'lib': $('#fileLib').click(); break;
@@ -2502,6 +2578,8 @@ document.addEventListener('click', async e => {
   }
 });
 document.addEventListener('input', e => {
+  const mk = e.target.dataset && (e.target.dataset.mk || (e.target.closest && e.target.closest('.mp') && e.target.dataset.k));
+  if (mk) { memoEdit(mk, e.target.dataset.mk ? e.target.value : e.target.textContent, e.target); return; }
   const el = e.target;
   if (el.dataset.cf) {
     const k = el.dataset.cf; S.cap[k] = ['month', 'year', 'period'].includes(k) ? Number(el.value) : el.value;
@@ -2516,6 +2594,8 @@ document.addEventListener('input', e => {
   }
 });
 document.addEventListener('change', e => {
+  if (e.target.id === 'memoM' || e.target.id === 'memoY') { S.memo = { m: Number($('#memoM').value), y: Number($('#memoY').value) }; S._quiet = true; render(); return; }
+  if (e.target.id === 'memoHl') { S.memoHl = e.target.checked; document.body.classList.toggle('memo-nohl', !e.target.checked); return; }
   const el = e.target;
   if (el.id === 'fMonth') { S.f.month = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'fYear') { S.f.year = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
@@ -2555,7 +2635,11 @@ document.addEventListener('change', e => {
 document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.add('over'); } });
 document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) d.classList.remove('over'); });
 document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.remove('over'); addFiles(e.dataTransfer.files); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && Cam.el) { closeCamera(); return; } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-act=rec]')) { e.preventDefault(); e.target.click(); return; } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-act=go-unit]')) { e.preventDefault(); location.hash = '#unit/' + e.target.dataset.i; return; } if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
+document.addEventListener('focusout', e => {
+  const k = e.target.dataset && (e.target.dataset.mk || (e.target.closest && e.target.closest('.mp') && e.target.dataset.k));
+  if (k) memoNormalize(k, e.target);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.mp [data-k], [data-mk]')) { e.preventDefault(); e.target.blur(); return; } if (e.key === 'Escape' && Cam.el) { closeCamera(); return; } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-act=rec]')) { e.preventDefault(); e.target.click(); return; } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-act=go-unit]')) { e.preventDefault(); location.hash = '#unit/' + e.target.dataset.i; return; } if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
 $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
 window.addEventListener('hashchange', () => { document.body.classList.remove('nav-open'); if (Cam.el && route() !== 'capture') closeCamera(); render(); window.scrollTo(0, 0); });
 // เริ่มบันทึกของหน่วยงาน (ถามก่อนถ้ามีรายการค้างของหน่วยงานอื่น)
@@ -2715,6 +2799,228 @@ async function checkUpdate(atBoot) {
   $('#updGo').onclick = () => { saveDraft(); setTimeout(go, 600); };
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(false); });
+/* ---------------- สรุปยอด · บันทึกข้อความปะหน้า ----------------
+   ทำบันทึกข้อความขออนุมัติเบิกค่าบริการฟอกเลือด แยกตามหน่วยงาน
+   ตัวเลขดึงจากยอดที่ระบบรวมได้ · ช่องสีเหลืองแก้ไขได้ (ตามต้นฉบับ) · พิมพ์ A4 ตามแบบหนังสือราชการภายใน
+   ขอบซ้าย 3 ซม. ขวา 2 ซม. · ตราครุฑสูง 1.5 ซม. ห่างขอบบน 1.5 ซม. · TH SarabunPSK 16 พอยต์ · ระยะบรรทัด 1 เท่า */
+const THD = '๐๑๒๓๔๕๖๗๘๙';
+const thDig = s => String(s == null ? '' : s).replace(/[0-9]/g, d => THD[d]);
+const arDig = s => String(s == null ? '' : s).replace(/[๐-๙]/g, d => THD.indexOf(d));
+const numOf = s => { const v = parseFloat(arDig(s).replace(/[^\d.\-]/g, '')); return isFinite(v) ? v : 0; };
+const fmtAmt = v => { v = r2(v); return Number.isInteger(v) ? v.toLocaleString('en-US') : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+const GARUDA = 'data:image/png;base64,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';
+const MEMO_COMMON = {
+  dept: 'หน่วยงานไตเทียม  กลุ่มการพยาบาล', tel: '๐๒-๕๙๐๓๖๒๘', docNo: 'สธ. ๐๔๑๕.๔/',
+  to: 'ผู้อำนวยการสถาบันบำราศนราดูร ผ่านรองผู้อำนวยการสถาบันฝ่ายการพยาบาล',
+  company: 'ฮีโมเอ็กซ์เปิร์ด จำกัด', signName: 'นางสาวอ้อมอารีย์  พุทธาวันดี', signPos: 'พยาบาลวิชาชีพชำนาญการ'
+};
+const MEMO_UNIT = { contractNo: '๔/๒๕๗๐', contractDate: '๑๖ ตุลาคม ๒๕๖๙', contractValue: '๘,๒๐๐,๐๐๐' };
+// ประเภทช่อง: c = ใช้ร่วมทุกหน่วย · u = ประจำหน่วยงาน (ข้อมูลสัญญา) · d = เฉพาะบันทึกฉบับนี้ (หน่วย + เดือน)
+const MF = {
+  dept: 'c', tel: 'c', docNo: 'c', to: 'c', company: 'c', signName: 'c', signPos: 'c',
+  place: 'u', contractNo: 'u', contractDate: 'u', contractValue: 'u',
+  docSuffix: 'd', day: 'd', dateMY: 'd', subjMonth: 'd', subjYear: 'd', range: 'd', cases: 'd', amount: 'd'
+};
+const MF_LABEL = {
+  dateMY: 'วันที่ของบันทึก (เดือน ปี)', day: 'วันที่ (ตัวเลขวัน)', subjMonth: 'ประจำเดือน', contractNo: 'สัญญาเลขที่', contractDate: 'สัญญาลงวันที่',
+  range: 'ช่วงวันที่ในใบแจ้งหนี้', cases: 'จำนวนการฟอกเลือด (ครั้ง)', amount: 'เป็นเงินทั้งสิ้น (บาท)',
+  dept: 'ส่วนราชการ', tel: 'โทร.', docNo: 'ที่ (เลขหนังสือ)', docSuffix: 'เลขที่ต่อท้าย', place: 'สถานที่ในเรื่อง', subjYear: 'ปีในเรื่อง', to: 'เรียน',
+  company: 'ชื่อบริษัทผู้รับจ้าง', contractValue: 'วงเงินตามสัญญา (บาท)', signName: 'ชื่อผู้ลงนาม', signPos: 'ตำแหน่งผู้ลงนาม'
+};
+const MEMO_YELLOW = ['dateMY', 'subjMonth', 'contractNo', 'contractDate', 'range', 'cases', 'amount'];
+const lsJ = (k, d) => { try { return JSON.parse(lsGet(k) || '') || d; } catch (e) { return d; } };
+
+// ค่าตั้งต้นของบันทึก (ข้อมูลร่วม + ข้อมูลสัญญาแต่ละหน่วย) · เก็บใน Google Sheet (ตั้งค่า) และสำรองในเครื่อง
+function memoCfg() {
+  const fromSheet = (S.data && S.data.settings && S.data.settings.memo) || null, local = lsJ('mocr.memoCfg', null);
+  const src = fromSheet && Object.keys(fromSheet).length ? fromSheet : (local || {});
+  return { common: { ...MEMO_COMMON, ...(src.common || {}) }, units: { ...(src.units || {}) } };
+}
+const placeOf = u => { const m = String(u).match(/(\d+)\s*\/\s*(\d+)/); return m ? `ตึก ${thDig(m[1])} ชั้น ${thDig(m[2])}` : u; };
+const unitCfg = (cfg, u) => ({ place: placeOf(u), ...MEMO_UNIT, ...(cfg.units[u] || {}) });
+const memoKey = (u, y, m) => `${u}|${y}-${m}`;
+const lastDay = (y, m) => new Date(y - 543, m, 0).getDate();
+
+// ยอดที่ระบบรวมได้ของหน่วยงาน/เดือน
+function memoSys(u, y, m) {
+  const recs = filtered({ mode: 'cal', year: y, month: m }, r => r.unit === u), ls = linesOf(recs);
+  const sum = xs => xs.reduce((a, l) => ({ cases: a.cases + num(l.cases), amount: r2(a.amount + num(l.amount)), hiv: a.hiv + (lineIsHiv(l) ? num(l.cases) : 0) }), { cases: 0, amount: 0, hiv: 0 });
+  const rs = [...new Set([...rights(), ...ls.map(l => l.right)])].filter(r => ls.some(l => l.right === r));
+  return { recs, ls, rs, sum, T: sum(ls), periods: [1, 2].filter(p => recs.some(r => r.period == p)), flags: recs.filter(recFlag).length };
+}
+// ค่าทุกช่องของบันทึกฉบับนี้ (ค่าที่แก้แล้ว + ค่าตั้งต้น)
+function memoVals(u, y, m) {
+  const cfg = memoCfg(), uc = unitCfg(cfg, u), dr = (lsJ('mocr.memoDraft', {})[memoKey(u, y, m)]) || {}, sys = memoSys(u, y, m);
+  const nm = TH_M[m - 1], ty = thDig(y);
+  const def = {
+    docSuffix: '', day: '', dateMY: `${TH_M[now.getMonth()]} ${thDig(now.getFullYear() + 543)}`, subjMonth: nm, subjYear: ty,
+    range: `วันที่ ${thDig(1)} ${nm} ${ty} ถึง ${thDig(lastDay(y, m))} ${nm} ${ty}`,
+    cases: thDig(int(sys.T.cases)), amount: thDig(fmtAmt(sys.T.amount))
+  };
+  return { ...cfg.common, ...uc, ...def, ...dr, _sys: sys };
+}
+function memoSet(u, y, m, k, v) {
+  const t = MF[k];
+  if (t === 'd') { const all = lsJ('mocr.memoDraft', {}), key = memoKey(u, y, m); all[key] = { ...(all[key] || {}), [k]: v }; lsSet('mocr.memoDraft', JSON.stringify(all)); return; }
+  const cfg = memoCfg();
+  if (t === 'c') cfg.common[k] = v; else cfg.units[u] = { ...(cfg.units[u] || {}), [k]: v };
+  lsSet('mocr.memoCfg', JSON.stringify(cfg));
+  if (S.data && S.data.settings) S.data.settings.memo = cfg;
+  clearTimeout(S._memoSave); S._memoSave = setTimeout(saveMemoCfg, 1500);
+}
+// บันทึกข้อมูลร่วม/ข้อมูลสัญญาลง Google Sheet (ต้องใช้ Code.gs เวอร์ชันที่รองรับ)
+async function saveMemoCfg() {
+  if (S.mode !== 'live' || !S.data || !S.data.settings) return;
+  const cfg = memoCfg();
+  try { await Store.saveSettings({ ...S.data.settings, memo: cfg }); if (!S.data.settings.memo) S.data.settings.memo = cfg; } catch (e) { toast('บันทึกค่าบันทึกข้อความลงชีตไม่สำเร็จ: ' + e.message, true); }
+}
+function memoResetSys(u, y, m) {
+  const all = lsJ('mocr.memoDraft', {}), key = memoKey(u, y, m);
+  if (all[key]) { delete all[key].cases; delete all[key].amount; delete all[key].range; lsSet('mocr.memoDraft', JSON.stringify(all)); }
+}
+
+/* ---------- หน้ากระดาษบันทึกข้อความ (A4) ---------- */
+function memoPage(u, y, m, print) {
+  const v = memoVals(u, y, m);
+  // ช่องที่แก้ได้: สีเหลือง = ช่องที่ต้องตรวจทุกครั้ง (ตามต้นฉบับ)
+  const F = (k, cls = '') => print ? esc(v[k]) : `<span class="mf${MEMO_YELLOW.includes(k) ? ' y' : ''} ${cls}" data-k="${k}" contenteditable="plaintext-only" spellcheck="false" title="${esc(MF_LABEL[k] || '')} — แตะเพื่อแก้ไข">${esc(v[k])}</span>`;
+  const amt = numOf(v.amount), cv = numOf(v.contractValue);
+  const Y = (inner) => print ? inner : `<span class="y">${inner}</span>`;
+  return `<div class="mp${print ? ' print' : ''}">
+    <img class="mp-garuda" src="${GARUDA}" alt="">
+    <div class="mp-head">บันทึกข้อความ</div>
+    <div class="mp-row r1"><b class="mp-l">ส่วนราชการ</b><span class="mp-v" style="left:70.9pt">${F('dept')}</span><span class="mp-v" style="left:309.7pt">โทร. ${F('tel')}</span><i class="mp-dot" style="left:66pt;right:0"></i></div>
+    <div class="mp-row r2"><b class="mp-l">ที่</b><span class="mp-v" style="left:17.4pt">${F('docNo')}${F('docSuffix', 'sfx')}</span><b class="mp-l" style="left:225pt">วันที่</b><span class="mp-v" style="left:259pt">${F('day', 'day')} ${F('dateMY')}</span>
+      <i class="mp-dot" style="left:8.9pt;width:216.1pt"></i><i class="mp-dot" style="left:249.1pt;right:0"></i></div>
+    <div class="mp-row r3"><b class="mp-l">เรื่อง</b><span class="mp-v" style="left:30.4pt">ขออนุมัติเบิกค่าบริการการฟอกเลือดด้วยเครื่องไตเทียม  ${F('place')} ประจำเดือน ${F('subjMonth')} ${F('subjYear')}</span><i class="mp-dot" style="left:26.2pt;right:0"></i></div>
+    <div class="mp-row r4"><span class="mp-l">เรียน</span><span class="mp-v" style="left:36pt">${F('to')}</span></div>
+    <div class="mp-body">
+      <p>ตามที่สถาบันบำราศนราดูร ได้ทำสัญญาจ้างทำของเลขที่ ${F('contractNo')} ลงวันที่ ${F('contractDate')} จ้างเหมาบริการฟอกเลือดด้วยเครื่องไตเทียมกับบริษัท${F('company')} เป็นเงิน ${F('contractValue')} บาท (<span data-auto="cvText">${esc(bahtText(cv))}</span>) โดยได้ดำเนินการฟอกเลือดด้วยเครื่องไตเทียมให้กับผู้ป่วยไตวายเรื้อรังระยะสุดท้ายไปแล้วนั้น</p>
+      <p>ทางบริษัท<span data-auto="company">${esc(v.company)}</span> ผู้รับจ้างได้ส่งเอกสารใบแจ้งหนี้/ใบเสร็จรับเงิน/ใบวางบิลการรับบริการฟอกเลือดด้วยเครื่องไตเทียม ระหว่าง${F('range')} เป็นจำนวนของการฟอกเลือด ${F('cases')} ครั้ง เป็นเงินทั้งสิ้น ${Y(`${F('amount')} บาท (<span data-auto="amtText">${esc(bahtText(amt))}</span>)`)} ทั้งนี้ หน่วยไตเทียม สถาบันบำราศนราดูร ได้ดำเนินการตรวจสอบรายการการฟอกเลือดด้วยเครื่องไตเทียมตามเอกสารใบแจ้งหนี้/ใบเสร็จรับเงิน/ใบวางบิล ที่แนบมาพร้อมนี้แล้ว ถูกต้องครบถ้วน จึงขอให้งานพัสดุโปรดพิจารณาดำเนินการเบิกจ่ายให้แก่ผู้รับจ้างต่อไป</p>
+      <p class="mp-close">จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติ จะเป็นพระคุณยิ่ง</p>
+      <div class="mp-sign"><div>........................................</div><div>(${F('signName')})</div><div>${F('signPos')}</div></div>
+    </div>
+  </div>`;
+}
+
+/* ---------- หน้าสรุปยอด ---------- */
+function memoState() {
+  if (!S.memo) {
+    // เดือนตั้งต้น: เดือนก่อนหน้า ถ้ามีข้อมูล · ไม่เช่นนั้นเดือนล่าสุดที่มีข้อมูล
+    const pm = now.getMonth() === 0 ? 12 : now.getMonth(), py = now.getMonth() === 0 ? now.getFullYear() + 542 : now.getFullYear() + 543;
+    const recs = (S.data && S.data.records) || [];
+    let m = pm, y = py;
+    if (!recs.some(r => r.month == pm && r.year == py) && recs.length) { const r = [...recs].sort((a, b) => b.year - a.year || b.month - a.month)[0]; m = Number(r.month); y = Number(r.year); }
+    S.memo = { m, y };
+  }
+  return S.memo;
+}
+function viewMemo() {
+  const us = units(), ui = curUnitIdx(), u = us[ui], st = memoState(), { m, y } = st;
+  const ys = [...new Set([y, now.getFullYear() + 543, now.getFullYear() + 542, ...((S.data && S.data.records) || []).map(r => Number(r.year))])].sort((a, b) => b - a);
+  return `<section class="page-head reveal"><div class="kicker">COVER MEMO</div><h2 class="rose-text">สรุปยอด · บันทึกข้อความปะหน้า</h2>
+    <p>ตรวจยอดที่ระบบรวมได้ แล้วตรวจแก้ช่อง<span class="y-chip">สีเหลือง</span>ในบันทึกให้ตรงก่อนพิมพ์ · แยกตามหน่วยงาน</p>${divider()}</section>
+  <div class="memo-bar no-print">
+    <div class="seg" style="margin:0">${us.map((x, i) => `<a class="${i === ui ? 'on' : ''}" href="#memo/${i}">${esc(x)}</a>`).join('')}</div>
+    <label>ใบแจ้งยอดเดือน<select class="inp" id="memoM">${TH_M.map((t, i) => `<option value="${i + 1}"${i + 1 == m ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>ปี พ.ศ.<select class="inp" id="memoY">${ys.map(v => `<option${v == y ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+  </div>
+  <div class="memo-grid">
+    <aside class="memo-side">
+      <section class="frame panel" id="memoCheck">${corners()}${memoCheckHtml(u, y, m)}</section>
+      <section class="frame panel memo-form">${corners()}${memoFormHtml(u, y, m)}</section>
+    </aside>
+    <section class="memo-paper">
+      <div class="memo-tools no-print">
+        <button class="btn btn-rose" data-act="memo-print">${icon('print')}พิมพ์ / บันทึก PDF · ${esc(u)}</button>
+        ${us.length > 1 ? `<button class="btn btn-line" data-act="memo-print-all">${icon('print')}พิมพ์ทุกหน่วยงาน (${us.length} ฉบับ)</button>` : ''}
+        <label class="memo-hl"><input type="checkbox" id="memoHl" ${S.memoHl === false ? '' : 'checked'}> แสดงแถบสีเหลือง</label>
+      </div>
+      <div class="paper-fit" id="paperFit"><div class="paper-scale" id="paperScale">${memoPage(u, y, m, false)}</div></div>
+      <p class="memo-note">ตั้งค่าหน้ากระดาษ A4 · ขอบซ้าย 3 ซม. ขวา 2 ซม. · ตราครุฑสูง 1.5 ซม. · TH SarabunPSK 16 พอยต์ · ตอนพิมพ์จะไม่มีแถบสีเหลือง</p>
+    </section>
+  </div>`;
+}
+function memoCheckHtml(u, y, m) {
+  const v = memoVals(u, y, m), s = v._sys, T = s.T, mc = numOf(v.cases), ma = numOf(v.amount);
+  const ok = (b, t, extra = '') => `<li class="${b ? 'ok' : 'bad'}">${icon(b ? 'check' : 'alert')}<span>${t}</span>${extra}</li>`;
+  const cell = x => x.cases ? `<b>${int(x.cases)}</b> ครั้ง<small>${money(x.amount)}</small>` : '<span class="z">–</span>';
+  const rows = s.rs.map(r => { const xs = s.ls.filter(l => l.right === r); return `<tr><td>${esc(rl(r))}${xs.some(lineIsHiv) ? ' <span class="badge hiv">HIV</span>' : ''}</td>${[1, 2].map(p => `<td class="r">${cell(s.sum(xs.filter(l => l.period == p)))}</td>`).join('')}<td class="r">${cell(s.sum(xs))}</td></tr>`; }).join('');
+  return `<h3>${icon('check')}ตรวจยอดก่อนออกบันทึก</h3>
+    <div class="mc-sub">${esc(u)} · ${TH_M[m - 1]} ${y}</div>
+    ${s.recs.length ? `<div class="tbl-wrap"><table class="mc-tbl"><thead><tr><th>สิทธิ์</th><th class="r">งวด 1</th><th class="r">งวด 2</th><th class="r">รวม</th></tr></thead>
+      <tbody>${rows}</tbody><tfoot><tr><td>รวมทั้งหมด</td>${[1, 2].map(p => `<td class="r">${cell(s.sum(s.ls.filter(l => l.period == p)))}</td>`).join('')}<td class="r">${cell(T)}</td></tr></tfoot></table></div>`
+    : `<div class="warn-box">${icon('alert')}<span>ยังไม่มีข้อมูลที่บันทึกของ${esc(u)} เดือน${TH_M[m - 1]} ${y}</span></div>`}
+    <ul class="mc-list">
+      ${ok(s.periods.length === 2, s.periods.length === 2 ? 'บันทึกครบ 2 งวด' : s.periods.length ? `บันทึกแล้วเฉพาะงวด ${s.periods.join(', ')} — ยังขาดงวด ${[1, 2].filter(p => !s.periods.includes(p)).join(', ')}` : 'ยังไม่มีงวดที่บันทึก')}
+      ${ok(mc === T.cases, `จำนวนครั้งในบันทึก ${int(mc)} ${mc === T.cases ? 'ตรงกับ' : 'ไม่ตรงกับ'}ที่ระบบรวมได้ ${int(T.cases)} ครั้ง${T.hiv ? ` (รวม HIV ${int(T.hiv)})` : ''}`)}
+      ${ok(eq(ma, T.amount), `ยอดเงินในบันทึก ${money(ma)} ${eq(ma, T.amount) ? 'ตรงกับ' : 'ไม่ตรงกับ'}ที่ระบบรวมได้ ${money(T.amount)} บาท${eq(ma, T.amount) ? '' : ` (ต่าง ${money(r2(ma - T.amount))})`}`)}
+      ${s.flags ? ok(false, `มีบันทึกที่ระบบเตือนให้ตรวจ ${s.flags} รายการ`, '<a class="btn btn-line btn-sm" href="#history">ดู</a>') : ''}
+    </ul>
+    ${mc !== T.cases || !eq(ma, T.amount) ? `<button class="btn btn-rose btn-sm" data-act="memo-sys">${icon('sync')}ใช้ยอดจากระบบ</button>` : ''}`;
+}
+function memoFormHtml(u, y, m) {
+  const v = memoVals(u, y, m);
+  const inp = k => `<label class="mfi${MEMO_YELLOW.includes(k) ? ' y' : ''}"><span>${MF_LABEL[k]}</span><input class="inp" data-mk="${k}" value="${esc(v[k])}"${k === 'cases' || k === 'amount' || k === 'contractValue' ? ' inputmode="decimal"' : ''}></label>`;
+  return `<h3>${icon('edit')}ช่องที่ต้องตรวจ (สีเหลือง)</h3>
+    <div class="mfi-grid">${MEMO_YELLOW.map(inp).join('')}</div>
+    <details class="mfi-more"><summary>ข้อมูลอื่นในบันทึก (ส่วนราชการ ผู้ลงนาม วงเงินสัญญา ฯลฯ)</summary>
+      <p class="hint">ข้อมูลส่วนนี้จำไว้ใช้ครั้งต่อไป · ข้อมูลสัญญาแยกตามหน่วยงาน</p>
+      <div class="mfi-grid">${['dept', 'tel', 'docNo', 'docSuffix', 'day', 'place', 'subjYear', 'to', 'company', 'contractValue', 'signName', 'signPos'].map(inp).join('')}</div>
+    </details>`;
+}
+// ปรับขนาดกระดาษให้พอดีจอ
+function fitPaper() {
+  const fit = $('#paperFit'), sc = $('#paperScale'); if (!fit || !sc) return;
+  const pg = $('.mp', sc), w = pg.offsetWidth, h = pg.offsetHeight, k = Math.min(1, fit.clientWidth / w);
+  sc.style.transform = `scale(${k})`; fit.style.height = (h * k) + 'px';
+}
+// แก้ช่องหนึ่ง แล้วอัปเดตส่วนที่เกี่ยวข้อง (ไม่วาดหน้าใหม่ทั้งหมด เพื่อไม่ให้เคอร์เซอร์กระโดด)
+function memoEdit(k, val, fromEl) {
+  const u = curUnit(), { m, y } = memoState();
+  memoSet(u, y, m, k, val);
+  const v = memoVals(u, y, m);
+  $$(`.mp [data-k="${k}"]`).forEach(el => { if (el !== fromEl) el.textContent = v[k]; });
+  $$(`[data-mk="${k}"]`).forEach(el => { if (el !== fromEl) el.value = v[k]; });
+  const a = $('.mp [data-auto="amtText"]'); if (a) a.textContent = bahtText(numOf(v.amount));
+  const c = $('.mp [data-auto="cvText"]'); if (c) c.textContent = bahtText(numOf(v.contractValue));
+  const co = $('.mp [data-auto="company"]'); if (co) co.textContent = v.company;
+  const ck = $('#memoCheck'); if (ck) { ck.innerHTML = corners() + memoCheckHtml(u, y, m); hydrateIcons(ck); }
+  fitPaper();
+}
+// จัดรูปแบบตัวเลขเมื่อแก้เสร็จ (เป็นเลขไทย มีจุลภาค)
+function memoNormalize(k, el) {
+  if (!['cases', 'amount', 'contractValue'].includes(k)) return;
+  const raw = el.value != null && el.tagName === 'INPUT' ? el.value : el.textContent;
+  if (!String(raw).trim()) return;
+  const v = numOf(raw), out = thDig(k === 'cases' ? int(v) : fmtAmt(v));
+  if (el.tagName === 'INPUT') el.value = out; else el.textContent = out;
+  memoEdit(k, out, null);
+}
+async function printMemo(all) {
+  const { m, y } = memoState(), list = all ? units() : [curUnit()];
+  let root = $('#printRoot');
+  if (!root) { root = document.createElement('div'); root.id = 'printRoot'; document.body.appendChild(root); }
+  root.innerHTML = list.map(u => memoPage(u, y, m, true)).join('');
+  try { await Promise.all([document.fonts.load('16pt MemoTH'), document.fonts.load('700 16pt MemoTH')]); await document.fonts.ready; } catch (e) { }
+  memoFontCheck();
+  document.body.classList.add('printing');
+  const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 120);
+}
+// ถ้าเครื่องไม่มีฟอนต์ TH SarabunPSK และโหลดจากอินเทอร์เน็ตไม่ได้ ใช้ Sarabun แทน (ย่อขนาดให้ใกล้เคียง)
+function memoFontCheck() {
+  const f = [...document.fonts].filter(x => x.family.replace(/["']/g, '') === 'MemoTH');
+  const bad = f.length && f.every(x => x.status === 'error');
+  document.body.classList.toggle('memo-fb', !!bad);
+}
+function memoMount() {
+  fitPaper();
+  document.body.classList.toggle('memo-nohl', S.memoHl === false);
+  Promise.all([document.fonts.load('16pt MemoTH'), document.fonts.load('700 16pt MemoTH')]).then(() => { memoFontCheck(); fitPaper(); }).catch(() => memoFontCheck());
+}
+window.addEventListener('resize', () => { if (route() === 'memo') fitPaper(); });
 /* ---------------- หิมะและกลีบซากุระโปรยปราย ---------------- */
 const Sky = (() => {
   const cv = $('#sky'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
