@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6d7e1">
-<meta name="mocr-build" content="202611270801">
+<meta name="mocr-build" content="202611271249">
+<!-- SweetAlert2: หน้าต่างแจ้ง "บันทึกข้อมูลสำเร็จ" (ถ้าโหลดไม่ได้ ระบบใช้หน้าต่างของตัวเองแทน) -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" async></script>
 <title>Money OCR · ระบบตรวจยอดเงินไตเทียม</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -908,7 +910,7 @@ body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .fil
 .rl-pic{position:relative;flex:none;width:88px;aspect-ratio:3/4;padding:0;border:1px solid rgba(214,85,124,.25);border-radius:10px;overflow:hidden;background:#f3e6ec;cursor:zoom-in}
 .rl-pic img{width:100%;height:100%;object-fit:cover;display:block}
 .rl-pic span{position:absolute;left:4px;right:4px;bottom:4px;font-size:11px;text-align:center;background:rgba(255,255,255,.92);border-radius:999px}
-@media (max-width:600px){.rl-card{flex-direction:column}.rl-pic{width:100%;aspect-ratio:auto;height:150px}.rl-pic img{object-fit:cover;object-position:top}}
+@media (max-width:600px){.rl-card{flex-direction:column;align-items:stretch}.rl-pic{width:100%;aspect-ratio:auto;height:150px}.rl-pic img{object-fit:cover;object-position:top}}
 @media (min-width:1100px){
   .cap2{max-width:1140px}
   .shot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 18px;align-items:start}
@@ -921,6 +923,77 @@ body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .fil
 .rbtns .btn{white-space:nowrap}
 .rbtns.icon-only .btn{width:34px;padding:0;justify-content:center}
 .rbtns.icon-only .btn .ico{margin:0}
+/* ---- ตารางข้อมูลแบบกระชับ (แถวเดียว แยกตามสิทธิ์) ---- */
+.dt-wrap{border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:#fff}
+table.dtc{width:100%;border-collapse:collapse;font-size:15px;table-layout:auto}
+table.dtc th,table.dtc td{padding:11px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line-2)}
+table.dtc thead th{background:linear-gradient(#fff4f8,#fde9f0);font-size:13px;color:var(--ink-2);font-weight:700;position:sticky;top:0}
+table.dtc .r{text-align:right}
+table.dtc .c{text-align:center}
+table.dtc tr.dt-g th,table.dtc tfoot th{white-space:normal}
+table.dtc tr.dt-g th{background:rgba(253,236,242,.75);font-size:14.5px;color:var(--ink);padding-top:10px;padding-bottom:10px}
+table.dtc tr.dt-g th small,table.dtc tfoot th small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:1px}
+table.dtc tr.dt-g .rd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+table.dtc tr.dt-r{cursor:pointer;transition:background .15s}
+table.dtc tr.dt-r:hover,table.dtc tr.dt-r:focus-visible{background:rgba(253,231,238,.7);outline:0}
+table.dtc tr.dt-r td:first-child{padding-left:30px;color:var(--ink-2)}
+table.dtc tr.dt-r td.num{font-weight:700;color:var(--ink)}
+table.dtc .dt-p{display:inline-flex;align-items:baseline;gap:6px}
+table.dtc .dt-p small{color:var(--muted);font-size:12.5px}
+table.dtc .badge.hiv{margin-left:6px;font-size:11px;padding:1px 7px}
+.dt-att{display:inline-flex;align-items:center;gap:3px;border:1px solid rgba(214,85,124,.35);background:#fff;color:var(--rose-d);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.dt-att .ico{width:15px;height:15px}
+table.dtc tfoot th,table.dtc tfoot td{background:linear-gradient(#fde9f0,#fbdde8);border-bottom:0;font-size:15.5px}
+table.dtc tfoot th.num{color:var(--crimson);font-size:17px}
+table.dtc tfoot tr.dt-hosp td{background:#fff7fa;font-size:13.5px;color:var(--ink-2);padding-top:8px;padding-bottom:8px}
+table.dtc tfoot tr.dt-hosp td.num{font-weight:700;color:#22795f}
+table.dtc tr.fresh td{animation:dtFresh 2.4s ease-in-out 2}
+@keyframes dtFresh{0%,100%{background:transparent}50%{background:rgba(255,214,228,.9)}}
+.dt-tip{margin:10px 2px 0;font-size:12.5px;color:var(--muted)}
+.dt-tip .ico{width:13px;height:13px;vertical-align:-2px}
+.cap-data{margin-top:22px;scroll-margin-top:80px}
+.cd-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cd-h h3{margin:0}
+.mstep{display:inline-flex;align-items:center;gap:8px}
+.mstep b{min-width:128px;text-align:center;font-size:15px}
+.mstep .mini.flip .ico{transform:scaleX(-1)}
+@media (max-width:600px){
+  table.dtc{font-size:14px}
+  table.dtc th,table.dtc td{padding:10px 6px}
+  table.dtc tr.dt-r td:first-child{padding-left:12px}
+  table.dtc thead th{font-size:12px}
+  table.dtc .dt-p{flex-direction:column;gap:0}
+  .dt-att{padding:4px 8px}
+  .cd-h{justify-content:center;text-align:center}
+}
+@media (max-width:360px){table.dtc{font-size:13px}table.dtc th,table.dtc td{padding:9px 5px}}
+.rl-card.focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(214,85,124,.18)}
+.m-foot.choice{flex-wrap:wrap;justify-content:center}
+.m-foot.choice .btn{flex:1 1 220px;justify-content:center}
+.btn.danger-t{color:var(--crimson);border-color:rgba(194,40,74,.4)}
+/* ---- หน้าต่างแจ้งสำเร็จ (SweetAlert2 + แบบสำรอง) ---- */
+.swal2-container{z-index:500 !important}
+.swal2-popup.swal-mocr{font-family:var(--f-th) !important;border-radius:26px;background:linear-gradient(#fff,#fff5f8);border:1px solid rgba(214,85,124,.28);box-shadow:0 30px 60px -30px rgba(150,60,95,.8);padding-bottom:22px}
+.swal2-popup.swal-mocr .swal2-title{color:var(--crimson);font-size:26px}
+.swal2-popup.swal-mocr .swal2-html-container{color:var(--ink-2);font-size:15.5px;line-height:1.7}
+.swal2-popup.swal-mocr .swal2-actions .btn{min-width:140px;justify-content:center;margin:0 6px}
+.swal2-popup.swal-mocr .swal2-icon.swal2-success{border-color:rgba(214,85,124,.35) !important;color:#d6557c !important}
+.swal2-popup.swal-mocr .swal2-icon.swal2-success [class^=swal2-success-line]{background-color:#d6557c !important}
+.swal2-popup.swal-mocr .swal2-icon.swal2-success .swal2-success-ring{border-color:rgba(214,85,124,.3) !important}
+.swal2-popup.swal-mocr .swal2-timer-progress-bar{background:linear-gradient(90deg,#f6a0bb,#d6557c)}
+.modal.ok-modal{width:min(380px,92vw);overflow:hidden}
+@media (max-width:640px){.modal-wrap:has(.ok-modal),.modal-wrap:has(.modal.sm){align-items:center;padding:16px}.modal.ok-modal,.modal.sm{border-radius:22px;max-height:calc(100dvh - 32px)}}
+.ok-pop{display:grid;justify-items:center;gap:8px;padding:30px 22px 26px;text-align:center;position:relative}
+.ok-pop h3{margin:6px 0 0;color:var(--crimson);font-size:24px}
+.ok-msg{color:var(--ink-2);font-size:15px;line-height:1.7}
+.ok-pop .btn{min-width:140px;justify-content:center;margin-top:10px}
+.ok-ic svg{width:84px;height:84px;fill:none;stroke:#d6557c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok-ic circle{stroke:rgba(214,85,124,.3);stroke-dasharray:151;stroke-dashoffset:151;animation:okDraw .6s ease-out forwards}
+.ok-ic path{stroke-dasharray:40;stroke-dashoffset:40;animation:okDraw .45s .45s ease-out forwards}
+@keyframes okDraw{to{stroke-dashoffset:0}}
+.ok-bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#f6a0bb,#d6557c);transform-origin:left;animation:okBar 3.5s linear forwards}
+@keyframes okBar{to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.ok-ic circle,.ok-ic path{animation:none;stroke-dashoffset:0}.ok-bar{animation:none}table.dtc tr.fresh td{animation:none;background:rgba(255,214,228,.6)}}
 @media print{
   body{background:#fff}
   .sidebar,.topbar,#sky,.mountains,.fab,.no-print,#toasts,.banner{display:none!important}
@@ -1066,7 +1139,7 @@ body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .fil
              flags, createdAt, updatedAt}
    ถ้ายังเชื่อมไม่ได้ จะเข้า "โหมดตัวอย่าง" เก็บข้อมูลในเครื่องนี้ชั่วคราว และผลอ่านเป็นผลจำลอง
    ========================================================= */
-const BUILD = '202611270801';   // เลขเวอร์ชัน ใส่อัตโนมัติตอนสร้างไฟล์ (ใช้ตรวจว่าเครื่องเปิดฉบับล่าสุดหรือยัง)
+const BUILD = '202611271249';   // เลขเวอร์ชัน ใส่อัตโนมัติตอนสร้างไฟล์ (ใช้ตรวจว่าเครื่องเปิดฉบับล่าสุดหรือยัง)
 const API_URL = 'https://script.google.com/macros/s/AKfycbwZ3F-P20PvaCeBttgHnynHqZ5cpo5Tg67choBOvhpFn0tM0j8CPC3TSFkoFBWDiH0JnA/exec';
 const DRIVE_URL = 'https://drive.google.com/drive/folders/1Aok6GI7evJ_aex_hKATtbbrKHw3GZeQJ';
 const LS_DEMO = 'mocr.demo.v3', LS_CACHE = 'mocr.cache.v1';
@@ -1457,6 +1530,28 @@ function confirmBox(title, msg, ok = 'ยืนยัน', danger) {
     w.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { delete w.dataset.busy; closeModal(w); res(b.dataset.r === '1'); } });
   });
 }
+// แจ้งผลสำเร็จด้วย SweetAlert2 (ถ้าโหลดไลบรารีไม่ได้ จะใช้หน้าต่างของระบบแทน หน้าตาเหมือนกัน)
+function swalOk(title, html = '') {
+  if (window.Swal && Swal.fire) {
+    return Swal.fire({ icon: 'success', title, html, confirmButtonText: 'ตกลง', timer: 3500, timerProgressBar: true, buttonsStyling: false, returnFocus: false,
+      customClass: { popup: 'swal-mocr', confirmButton: 'btn btn-rose' } });
+  }
+  return new Promise(res => {
+    const w = openModal(`<div class="ok-pop"><div class="ok-ic"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><h3>${esc(title)}</h3>${html ? `<div class="ok-msg">${html}</div>` : ''}<button class="btn btn-rose" data-r="ok">ตกลง</button><i class="ok-bar"></i></div>`, 'sm ok-modal');
+    let done = false; const fin = () => { if (done) return; done = true; closeModal(w); res(); };
+    w.addEventListener('click', e => { if (e.target.closest('[data-r]')) fin(); });
+    setTimeout(fin, 3500);
+  });
+}
+// ถามแบบหลายตัวเลือก คืนค่า value ของปุ่มที่กด (ยกเลิก = null)
+function choiceBox(title, msg, choices) {
+  return new Promise(res => {
+    const w = openModal(`<div class="m-head"><div class="deco">CONFIRM</div><h3>${esc(title)}</h3></div>${divider()}<div class="m-body" style="text-align:center">${msg}</div>
+      <div class="m-foot choice">${choices.map(c => `<button class="btn ${c.cls || 'btn-line'}" data-v="${esc(c.v)}">${c.label}</button>`).join('')}<button class="btn btn-line" data-v="">ยกเลิก</button></div>`, 'sm');
+    w.dataset.busy = '1';
+    w.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { delete w.dataset.busy; closeModal(w); res(b.dataset.v || null); } });
+  });
+}
 // ดูรูปเต็มจอ ปัดซ้าย-ขวาได้
 function lightbox(urls, start = 0) {
   if (!urls.length) return;
@@ -1684,18 +1779,29 @@ function viewDashboard() {
 }
 
 /* ---------------- views: หน้าหน่วยงาน ---------------- */
-function lineTable(xs, withUnit) {
-  const s = lineSum(xs);
-  const head = `<tr>${withUnit ? '<th>หน่วยงาน</th>' : ''}<th>เดือน · งวด</th><th>วันที่ตรวจ</th><th class="r">ครั้ง</th>${CK.map(k => `<th class="r">${COL_H[k]}</th>`).join('')}<th class="r">รพ.<br>ได้รับ</th><th>ไฟล์แนบ</th><th class="c">ดู / แก้ไข</th></tr>`;
-  const row = l => `<tr data-act="rec" data-id="${esc(l.rid)}" title="แตะเพื่อดูบันทึก">${withUnit ? `<td><span class="u-tag ${uCls(l.unit)}">${esc(l.unit)}</span></td>` : ''}<td>${TH_MS[l.month - 1]} ${String(l.year).slice(-2)} · งวด ${l.period}${lineIsHiv(l) ? ' <span class="badge hiv">HIV</span>' : ''}</td><td>${thDate(l.date)}</td><td class="r num"><b>${int(l.cases)}</b></td>
-    ${CK.map(k => `<td class="r num">${k === 'total' ? `<b>${money(l.amount)}</b>` : mz(l[k])}</td>`).join('')}<td class="r num">${money(lineHosp(l))}</td>
-    <td><div class="atts">${lineAtts(l).map(i => recAtt(l.rid, i)).join('') || '<span class="z">–</span>'}</div></td><td class="c">${recBtns(l.rid, true)}</td></tr>`;
-  return `<div class="rt-wrap m-hide"><table class="rt"><thead>${head}</thead><tbody>${xs.map(row).join('')}</tbody>
-    <tfoot><tr><td colspan="${withUnit ? 3 : 2}">รวม</td><td class="r num">${int(s.cases)}</td>${CK.map(k => `<td class="r num">${money(s[k])}</td>`).join('')}<td class="r num">${money(s.hosp)}</td><td colspan="2"></td></tr></tfoot></table></div>
-    <div class="rcards">${xs.map(l => `<div class="rc" data-act="rec" data-id="${esc(l.rid)}"><div class="a"><span><b>${TH_MS[l.month - 1]} ${String(l.year).slice(-2)} · งวด ${l.period}</b>${lineIsHiv(l) ? ' <span class="badge hiv">HIV</span>' : ''}${withUnit ? ' · ' + esc(l.unit) : ''}</span><span>ตรวจ ${thDate(l.date)}</span></div>
-      <div class="v"><span>HD ${int(l.cases)} ครั้ง · ค่าฟอกไต ${money(l.fee)} · รพ. ได้รับ ${money(lineHosp(l))}</span><b>${money(l.amount)}</b></div>
-      <div class="rc-f">${lineAtts(l).length ? `<div class="atts">${lineAtts(l).map(i => recAtt(l.rid, i)).join('')}</div>` : '<span></span>'}${recBtns(l.rid)}</div></div>`).join('')}
-      <div class="rc-sum"><span>รวม ${int(s.cases)} ครั้ง</span><span>${money(s.amount)} บาท</span></div></div>`;
+// ตารางข้อมูลแบบกระชับ (แถวเดียวต่อรายการ): วันที่บันทึก · งวด · ยอดเงิน · รูป
+// แยกหัวข้อตามสิทธิ์ แล้วรวมทั้งหมดท้ายตาราง · แตะแถวเพื่อดูรายละเอียด แก้ไข หรือลบ
+function dataTable(recs, opt = {}) {
+  const lines = linesOf(recs).sort((a, b) => b.year - a.year || b.month - a.month || b.period - a.period || String(b.date).localeCompare(String(a.date)));
+  if (!lines.length) return `<div class="empty">${opt.empty || 'ยังไม่มีข้อมูล'}</div>`;
+  const order = [...new Set([...rights(), ...lines.map(l => l.right)])], rs = order.filter(r => lines.some(l => l.right === r));
+  const fresh = S._fresh && Date.now() < S._fresh.until ? new Set(S._fresh.ids) : new Set(), T = lineSum(lines);
+  const row = l => {
+    const at = lineAtts(l).filter(i => (recImgs((S.data.records || []).find(x => x.id === l.rid) || {}) || [])[i]);
+    return `<tr class="dt-r${fresh.has(l.rid) ? ' fresh' : ''}" data-act="rec" data-id="${esc(l.rid)}" data-li="${l.li}" tabindex="0" title="แตะเพื่อดูรายละเอียด แก้ไข หรือลบ">
+      <td>${thShort(l.date)}</td>
+      <td><span class="dt-p">งวด ${l.period}<small>${TH_MS[l.month - 1]} ${String(l.year).slice(-2)}</small></span>${lineIsHiv(l) ? '<span class="badge hiv">HIV</span>' : ''}</td>
+      <td class="r num">${money(l.amount)}</td>
+      <td class="c">${at.length ? `<button class="dt-att" data-act="line-img" data-id="${esc(l.rid)}" data-i="${at[0]}" title="เปิดรูป" aria-label="เปิดรูป ${at.length} รูป">${icon('clip')}<span>${at.length}</span></button>` : '<span class="z">–</span>'}</td></tr>`;
+  };
+  return `<div class="dt-wrap"><table class="dtc">
+    <thead><tr><th>วันที่บันทึก</th><th>งวดที่</th><th class="r">ยอดเงิน (บาท)</th><th class="c">รูป</th></tr></thead>
+    ${rs.map(r => { const xs = lines.filter(l => l.right === r), s = lineSum(xs), g = rGrad(r, rs); return `<tbody>
+      <tr class="dt-g"><th colspan="2" scope="rowgroup"><span class="rd" style="background:linear-gradient(160deg,${g[0]},${g[1]})"></span>${esc(rl(r))}<small>${xs.length} รายการ · HD ${int(s.cases)} ครั้ง</small></th><th class="r num">${money(s.amount)}</th><th></th></tr>
+      ${xs.map(row).join('')}</tbody>`; }).join('')}
+    <tfoot><tr><th colspan="2">รวมทั้งหมด<small>${lines.length} รายการ · HD ${int(T.cases)} ครั้ง${T.hiv ? ` (HIV ${int(T.hiv)})` : ''}</small></th><th class="r num">${money(T.amount)}</th><th></th></tr>
+      <tr class="dt-hosp"><td colspan="2">รพ. ได้รับ (${money(hospRate())} × ${int(T.cases)} ครั้ง)</td><td class="r num">${money(T.hosp)}</td><td></td></tr></tfoot>
+  </table></div><p class="dt-tip">แตะแถวเพื่อดูรายละเอียด แก้ไข หรือลบ · แตะ ${icon('clip')} เพื่อเปิดรูป</p>`;
 }
 function viewUnit() {
   const u = curUnit(), ui = curUnitIdx(), recs = filtered(S.f, r => r.unit === u);
@@ -1750,14 +1856,8 @@ function viewUnit() {
     </section>`;
   const rightsSec = `<div class="sec-title reveal"><span class="tag">BY RIGHTS</span><h3>สถิติแยกตามสิทธิ์</h3><span class="line"></span></div>
     <section class="stat-grid rights">${rs.map(rightCard).join('')}</section>`;
-  const groups = rs.filter(r => (byR[r] || []).length).map(r => {
-    const xs = byR[r], s = lineSum(xs), g = rGrad(r, rs);
-    return `<div class="rgrp"><div class="rgrp-h"><span class="rd" style="background:linear-gradient(160deg,${g[0]},${g[1]})"></span><b>${esc(rl(r))}</b><span class="rg-m">HD ${int(s.cases)} ครั้ง${s.hiv ? ` (HIV ${int(s.hiv)})` : ''} · รพ. ได้รับ ${money(s.hosp)}</span><span class="sp"></span><span class="rg-t num">${money(s.amount)} บาท</span></div>${lineTable(xs)}</div>`;
-  }).join('');
-  const list = groups ? groups + `<div class="grand-bar"><span>รวมทุกสิทธิ์ · HD ${int(sum.cases)} ครั้ง · รพ. ได้รับ ${money(sum.hosp)} บาท</span>${CK.map(k => `<span><small>${COL_N[k]}</small><b class="num">${money(sum[k])}</b></span>`).join('')}</div>`
-    : `<div class="empty">ยังไม่มีบันทึกของ${esc(u)} ใน${monthTitle()} — กด "ถ่ายภาพ / บันทึก" เพื่อเริ่ม</div>`;
-  return head + top + cols + rightsSec + `<div class="sec-title reveal"><span class="tag">RECORDS</span><h3>รายการยอดแยกตามสิทธิ์</h3><span class="line"></span></div>
-    <div class="frame panel unfold">${corners()}<p class="hint" style="margin-top:0">1 แถว = แถวยอดรวมท้ายเอกสารของ 1 สิทธิ์ใน 1 งวด · แตะไฟล์แนบเพื่อเปิดรูป · แตะแถวเพื่อดู/แก้ไขบันทึก</p>${list}</div>`;
+  return head + top + cols + rightsSec + `<div class="sec-title reveal"><span class="tag">RECORDS</span><h3>ข้อมูลที่บันทึก · ${monthTitle()}</h3><span class="line"></span></div>
+    <div class="frame panel unfold dt-panel">${corners()}${dataTable(recs, { empty: `ยังไม่มีบันทึกของ${esc(u)} ใน${monthTitle()} — กด "ถ่ายภาพ / บันทึก" เพื่อเริ่ม` })}</div>`;
 }
 /* ---------------- views: capture ---------------- */
 function newCap(unit) {
@@ -1916,9 +2016,20 @@ function renderCap() {
   : `<div class="cap-empty" id="capImgs">
       <button class="cap-big" data-act="cam">${icon('camera')}<b>ถ่ายใบแจ้งยอด</b></button>
       <label class="cap-big alt" for="fileLib">${icon('images')}<b>เลือกรูปจากคลังภาพ</b></label>
-      <small>กล้องเปิดไม่ได้? <label class="lnk" for="fileCam">ใช้กล้องของเครื่อง</label></small></div>`}`;
+      <small>กล้องเปิดไม่ได้? <label class="lnk" for="fileCam">ใช้กล้องของเครื่อง</label></small></div>`}
+  ${c.unit ? capData(c) : ''}`;
   hydrateIcons(box);
   saveDraft();
+}
+// ตารางข้อมูลที่บันทึกแล้วของหน่วยงานนี้ (ท้ายหน้า) · เลื่อนดูเดือนอื่นได้
+function capData(c) {
+  const tm = S.tblM || { month: c.month, year: c.year };
+  const recs = filtered({ mode: 'cal', year: tm.year, month: tm.month }, r => r.unit === c.unit);
+  return `<section class="frame panel cap-data" id="capData">${corners()}
+    <div class="cd-h"><h3>${icon('table')}ข้อมูลที่บันทึกแล้ว</h3>
+      <div class="mstep"><button class="mini" data-act="tbl-m" data-d="-1" aria-label="เดือนก่อนหน้า">${icon('left')}</button><b>${TH_M[tm.month - 1]} ${tm.year}</b><button class="mini flip" data-act="tbl-m" data-d="1" aria-label="เดือนถัดไป">${icon('left')}</button></div></div>
+    ${dataTable(recs, { empty: `ยังไม่มีข้อมูลของ${esc(c.unit)} เดือน${TH_M[tm.month - 1]} ${tm.year}` })}
+  </section>`;
 }
 // เปลี่ยนงวด / เดือน / วันที่ / หมายเหตุ
 function capMeta() {
@@ -2058,10 +2169,12 @@ async function saveCap() {
     rec.flags = bads.length;
     S._saving = 'กำลังบันทึก…'; capLive();
     await Store.saveRecord(rec);
-    S._saving = ''; S.cap = null; S._fileErr = []; Draft.clear();
-    toast(`บันทึก ${rec.unit} ${periodLabel(rec.period)} ยอด ${money(recTotal(rec))} บาท แล้ว`);
+    S._saving = ''; S.cap = newCap(rec.unit); S._fileErr = []; Draft.clear();
     S.f.month = rec.month; S.f.year = isFY() ? fyOf(rec.year, rec.month) : rec.year;
-    location.hash = '#unit/' + Math.max(0, units().indexOf(rec.unit));
+    S.tblM = { month: rec.month, year: rec.year }; S._fresh = { ids: [rec.id], until: Date.now() + 9000 };
+    renderCap(); window.scrollTo(0, 0);
+    await swalOk('บันทึกข้อมูลสำเร็จ', `${esc(rec.unit)} · งวด ${rec.period} เดือน${TH_M[rec.month - 1]} ${rec.year}<br>ยอดรวม <b>${money(recTotal(rec))}</b> บาท · ${rec.lines.length} สิทธิ์`);
+    const t = $('#capData'); if (t && route() === 'capture') t.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) { S._saving = ''; capLive(); toast('บันทึกไม่สำเร็จ: ' + e.message, true); }
 }
 
@@ -2150,7 +2263,7 @@ function viewHistory() {
   </div>`;
 }
 // ดูรายละเอียดบันทึก และแก้ไขตัวเลขได้ในหน้าต่างเดียว
-function openRecord(id, startEdit) {
+function openRecord(id, startEdit, focusLi = -1) {
   const r0 = (S.data.records || []).find(x => x.id === id); if (!r0) return;
   const w = openModal('<div class="rec-m"></div>', 'rec-modal');
   let r = r0, edit = !!startEdit, d = null;   // d = ฉบับที่กำลังแก้
@@ -2174,7 +2287,7 @@ function openRecord(id, startEdit) {
       <div class="od-total"><div><small>ยอดรวม (เบิกจ่าย)</small><b class="num">${money(tot)} บาท</b><span>(${esc(bahtText(tot))})</span></div><div><small>HD</small><b class="num">${int(s.cases)} ครั้ง</b></div><div><small>รพ. ได้รับ</small><b class="num">${money(s.hosp)}</b></div></div>
       ${recFlag(r) || r.note ? `<div class="chk" style="margin:6px 0 4px">${recFlag(r) ? `<span class="badge bad">${icon('alert')}มีจุดต้องตรวจ ${int(r.flags || 1)} จุด</span>` : ''}${r.note ? `<span class="badge info">${esc(r.note)}</span>` : ''}</div>` : ''}
       <h4 class="rec-h4">ยอดแยกตามสิทธิ์</h4>
-      ${ls.map(l => `<div class="rl-card">${lpic(l)}<div class="rl-b"><div class="rl-h"><b>${esc(rl(l.right))}</b>${lineIsHiv(l) ? '<span class="badge hiv">HIV</span>' : ''}</div>
+      ${ls.map((l, j) => `<div class="rl-card${j === focusLi ? ' focus' : ''}" id="rl-${j}">${lpic(l)}<div class="rl-b"><div class="rl-h"><b>${esc(rl(l.right))}</b>${lineIsHiv(l) ? '<span class="badge hiv">HIV</span>' : ''}</div>
         <dl class="rl-dl">${FORM_F.map(([k, lab]) => `<div class="${k === 'total' || k === 'cases' ? 'key' : ''}"><dt>${lab}</dt><dd class="num">${vNum(l, k)}</dd></div>`).join('')}<div><dt>รพ. ได้รับ</dt><dd class="num">${money(lineHosp(l))}</dd></div></dl></div></div>`).join('') || '<p class="z">ไม่มีรายการ</p>'}
       <h4 class="rec-h4">ภาพใบแจ้งยอดทั้งหมด ${urls().length} รูป <small>แตะเพื่อดูภาพใหญ่</small></h4>${pics()}
       ${S.mode === 'live' ? `<p style="margin:12px 0 0"><a class="btn btn-line btn-sm" href="${DRIVE_URL}" target="_blank" rel="noopener">${icon('folder')}เปิดโฟลเดอร์ Google Drive</a></p>` : ''}
@@ -2204,7 +2317,10 @@ function openRecord(id, startEdit) {
     </div>
     <div class="m-foot"><span style="flex:1"></span><button class="btn btn-line" data-r="cancel">ยกเลิก</button><button class="btn btn-rose" data-r="save">${icon('save')}บันทึกการแก้ไข</button></div>`;
   };
-  const paint = () => { const m = $('.modal', w); m.innerHTML = corners() + (edit ? editHtml() : viewHtml()); hydrateIcons(m); m.scrollTop = 0; };
+  const paint = () => {
+    const m = $('.modal', w); m.innerHTML = corners() + (edit ? editHtml() : viewHtml()); hydrateIcons(m); m.scrollTop = 0;
+    if (!edit && focusLi > 0) { const f = $('#rl-' + focusLi, w); if (f) setTimeout(() => f.scrollIntoView({ block: 'center' }), 40); }
+  };
   if (edit) d = toDraft();
   paint();
   const liveTot = () => {
@@ -2241,12 +2357,30 @@ function openRecord(id, startEdit) {
       try {
         await Store.saveRecord(rec); delete w.dataset.busy;
         r = (S.data.records || []).find(x => x.id === rec.id) || rec; edit = false; paint();
-        toast(`บันทึกการแก้ไขแล้ว · ยอด ${money(recTotal(r))} บาท`); S._quiet = true; const y = scrollY; render(); window.scrollTo(0, y);
+        S._fresh = { ids: [r.id], until: Date.now() + 6000 }; S._quiet = true; const y = scrollY; render(); window.scrollTo(0, y);
+        swalOk('บันทึกการแก้ไขสำเร็จ', `${esc(r.unit)} · งวด ${r.period} เดือน${TH_M[r.month - 1]} ${r.year}<br>ยอดรวม <b>${money(recTotal(r))}</b> บาท`);
       } catch (x) { delete w.dataset.busy; b.disabled = false; b.innerHTML = icon('save') + 'บันทึกการแก้ไข'; hydrateIcons(b); toast('บันทึกไม่สำเร็จ: ' + x.message, true); }
     }
     else if (k === 'del') {
-      if (!(await confirmBox('ลบบันทึกนี้?', `<p>${esc(r.unit)} ${periodLabel(r.period)} เดือน${TH_M[r.month - 1]} ${r.year}<br>ยอด <b>${money(recTotal(r))}</b> บาท</p>`, 'ลบ', true))) return;
-      try { await Store.deleteRecord(r.id); closeModal(w); toast('ลบบันทึกแล้ว'); S._quiet = true; render(); } catch (x) { toast(x.message, true); }
+      // แตะมาจากแถวของสิทธิ์ใด → เลือกลบเฉพาะแถวนั้น หรือลบทั้งบันทึก (ทุกสิทธิ์ในใบแจ้งยอดชุดนี้)
+      const ls = r.lines || [], one = focusLi >= 0 && ls[focusLi] && ls.length > 1 ? ls[focusLi] : null;
+      const info = `<p>${esc(r.unit)} · งวด ${r.period} เดือน${TH_M[r.month - 1]} ${r.year}</p>`;
+      let mode = null;
+      if (one) mode = await choiceBox('ต้องการลบอะไร?', info + `<p style="color:var(--muted);margin:6px 0 0">บันทึกนี้มี ${ls.length} สิทธิ์ ยอดรวม ${money(recTotal(r))} บาท</p>`, [
+        { v: 'line', label: `ลบเฉพาะ${esc(rl(one.right))}${lineIsHiv(one) ? ' (HIV)' : ''} · ${money(one.amount)} บาท`, cls: 'btn-danger' },
+        { v: 'all', label: `ลบทั้งบันทึก (${ls.length} สิทธิ์)`, cls: 'btn-line danger-t' }]);
+      else if (await confirmBox('ลบบันทึกนี้?', info + `<p>ยอด <b>${money(recTotal(r))}</b> บาท</p>`, 'ลบ', true)) mode = 'all';
+      if (!mode) return;
+      w.dataset.busy = '1'; b.disabled = true; b.innerHTML = '<span class="spinner"></span>กำลังลบ…';
+      try {
+        if (mode === 'line') {
+          const rec = { ...r, lines: ls.filter((_, j) => j !== focusLi), updatedAt: new Date().toISOString() };
+          rec.flags = rec.lines.reduce((a, l) => a + lineChk({ ...l, total: l.amount }).length, 0);
+          await Store.saveRecord(rec);
+        } else await Store.deleteRecord(r.id);
+        delete w.dataset.busy; closeModal(w); S._quiet = true; const y = scrollY; render(); window.scrollTo(0, y);
+        swalOk('ลบข้อมูลสำเร็จ', mode === 'line' ? `ลบ${esc(rl(one.right))} ออกจากบันทึกแล้ว` : `ลบบันทึก${esc(r.unit)} งวด ${r.period} เดือน${TH_M[r.month - 1]} ${r.year} แล้ว`);
+      } catch (x) { delete w.dataset.busy; b.disabled = false; b.innerHTML = icon('trash') + 'ลบ'; hydrateIcons(b); toast('ลบไม่สำเร็จ: ' + x.message, true); }
     }
   });
 }
@@ -2347,7 +2481,8 @@ document.addEventListener('click', async e => {
     case 'cap-save': saveCap(); break;
     case 'cap-reset': if (await confirmBox('ล้างฟอร์ม?', '<p>รูปและตัวเลขที่ยังไม่บันทึกจะหายไป</p>', 'ล้าง', true)) { S.cap = newCap(S.cap.unit); S._fileErr = []; Draft.clear(); renderCap(); } break;
     case 'cap-cancel': { const u = S.cap && S.cap.unit; S.cap = null; location.hash = u && units().includes(u) ? '#unit/' + units().indexOf(u) : '#history'; break; }
-    case 'rec': openRecord(t.dataset.id); break;
+    case 'rec': openRecord(t.dataset.id, false, t.dataset.li != null ? Number(t.dataset.li) : -1); break;
+    case 'tbl-m': { const c = S.cap, tm = S.tblM || { month: c.month, year: c.year }; let m = tm.month + Number(t.dataset.d), y = tm.year; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } S.tblM = { month: m, year: y }; const sy = scrollY; renderCap(); window.scrollTo(0, sy); break; }
     case 'sort': { const k = t.dataset.k; if (S.hist.sort === k) S.hist.dir *= -1; else { S.hist.sort = k; S.hist.dir = ['unit'].includes(k) ? 1 : -1; } S._quiet = true; render(); break; }
     case 'pg': S.hist.page = Number(t.dataset.p); S._quiet = true; render(); break;
     case 'pick-month': S.f.month = Number(t.dataset.m); S._quiet = true; { const y = scrollY; render(); if (route() === 'dashboard') window.scrollTo(0, y); } toast(`แสดงการ์ดสถิติเดือน${TH_M[S.f.month - 1]} ${calYear(S.f, S.f.month)}`); break;
@@ -2420,11 +2555,12 @@ document.addEventListener('change', e => {
 document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.add('over'); } });
 document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) d.classList.remove('over'); });
 document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.remove('over'); addFiles(e.dataTransfer.files); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && Cam.el) { closeCamera(); return; } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-act=go-unit]')) { e.preventDefault(); location.hash = '#unit/' + e.target.dataset.i; return; } if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && Cam.el) { closeCamera(); return; } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-act=rec]')) { e.preventDefault(); e.target.click(); return; } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-act=go-unit]')) { e.preventDefault(); location.hash = '#unit/' + e.target.dataset.i; return; } if (e.key === 'Escape') { const w = $('#modalRoot .modal-wrap:last-child'); if (w && !w.dataset.busy) closeModal(w); else document.body.classList.remove('nav-open'); } });
 $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
 window.addEventListener('hashchange', () => { document.body.classList.remove('nav-open'); if (Cam.el && route() !== 'capture') closeCamera(); render(); window.scrollTo(0, 0); });
 // เริ่มบันทึกของหน่วยงาน (ถามก่อนถ้ามีรายการค้างของหน่วยงานอื่น)
 async function startCap(u) {
+  S.tblM = null;   // ตารางท้ายหน้าเริ่มที่เดือนของใบแจ้งยอดใหม่
   const c = S.cap, dirty = c && (c.id || c.imgs.length || c.extra.length);
   if (dirty && (c.id || (c.unit && c.unit !== u))) {
     const msg = c.id ? `<p>กำลังแก้ไขบันทึกของ ${esc(c.unit)} อยู่ ต้องการออกจากการแก้ไขแล้วเริ่มบันทึกใหม่ของ ${esc(u)} หรือไม่</p>` : `<p>มีรูปหรือรายการของ ${esc(c.unit)} ที่ยังไม่บันทึก ต้องการล้างแล้วเริ่มบันทึกของ ${esc(u)} หรือไม่</p>`;
