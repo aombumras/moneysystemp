@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6d7e1">
+<meta name="mocr-build" content="202611270737">
 <title>Money OCR · ระบบตรวจยอดเงินไตเทียม</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -804,6 +805,21 @@ body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .fil
 .cam.flash .cam-flash{animation:camFlash .35s ease-out}
 @keyframes camFlash{0%{opacity:.85}100%{opacity:0}}
 
+/* ---- ภาพตัวอย่างหลังถ่าย · แถบเวอร์ชันใหม่ ---- */
+.cam-prev{position:absolute;inset:0;z-index:5;background:#140a10;display:flex;flex-direction:column}
+.cam-prev[hidden]{display:none}
+.cam-prev img{flex:1;min-height:0;width:100%;object-fit:contain;padding:calc(10px + env(safe-area-inset-top)) 10px 0}
+.cam-prev-bar{padding:12px 16px calc(16px + env(safe-area-inset-bottom));text-align:center;background:#140a10}
+.cam-prev-bar p{margin:0 0 10px;font-size:13.5px;opacity:.85}
+.cam-prev-bar > div{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;max-width:460px;margin:auto}
+.cam-prev-bar .btn{justify-content:center;min-height:52px;font-size:16px}
+.cam-prev-bar .btn-line{background:rgba(255,255,255,.95)}
+.cam.preview .cam-top,.cam.preview .cam-bar{visibility:hidden}
+#capImgs{scroll-margin-top:84px}
+.att-th{width:28px;height:28px;object-fit:cover;border-radius:6px;flex:none;margin:-4px 0}
+.build-tag{font-size:11px;color:var(--muted);padding:2px 18px 10px 34px}
+.upd-bar{position:fixed;z-index:250;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;width:min(94vw,560px);padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.97);border:1px solid rgba(214,85,124,.4);box-shadow:0 18px 40px -20px rgba(150,60,95,.8);font-size:14px}
+.upd-bar > .ico{width:20px;height:20px;color:var(--rose-d)}
 @media print{
   body{background:#fff}
   .sidebar,.topbar,#sky,.mountains,.fab,.no-print,#toasts,.banner{display:none!important}
@@ -902,6 +918,7 @@ body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .fil
   </div>
   <div class="side-foot">
     <div class="conn"><span class="dot" id="connDot"></span><span id="connText">กำลังเชื่อมต่อ…</span></div>
+    <div class="build-tag" id="buildTag"></div>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -948,6 +965,7 @@ body[data-route=home] .topbar .filter-pill,body[data-route=capture] .topbar .fil
              flags, createdAt, updatedAt}
    ถ้ายังเชื่อมไม่ได้ จะเข้า "โหมดตัวอย่าง" เก็บข้อมูลในเครื่องนี้ชั่วคราว และผลอ่านเป็นผลจำลอง
    ========================================================= */
+const BUILD = '202611270737';   // เลขเวอร์ชัน ใส่อัตโนมัติตอนสร้างไฟล์ (ใช้ตรวจว่าเครื่องเปิดฉบับล่าสุดหรือยัง)
 const API_URL = 'https://script.google.com/macros/s/AKfycbwZ3F-P20PvaCeBttgHnynHqZ5cpo5Tg67choBOvhpFn0tM0j8CPC3TSFkoFBWDiH0JnA/exec';
 const DRIVE_URL = 'https://drive.google.com/drive/folders/1Aok6GI7evJ_aex_hKATtbbrKHw3GZeQJ';
 const LS_DEMO = 'mocr.demo.v3', LS_CACHE = 'mocr.cache.v1';
@@ -1108,17 +1126,79 @@ async function sha(buf) {
   try { const h = await crypto.subtle.digest('SHA-256', buf); return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join(''); }
   catch (e) { let h = 0; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 7) h = (h * 31 + u[i]) | 0; return 'h' + (h >>> 0).toString(16) + u.length; }
 }
-// ย่อรูปก่อนส่ง (ประหยัดเน็ตและพื้นที่ Drive) ยังคมพอให้ AI อ่าน
-async function compress(file, max, q) {
-  let bmp = null;
-  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { bmp = null; }
-  if (!bmp) {
-    bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('เปิดรูปไม่ได้')); im.src = URL.createObjectURL(file); });
+// ---- เตรียมรูปก่อนส่งให้ AI (ย่อเหลือด้านยาวไม่เกิน 2000 px · ถ้าเครื่องเปิดรูปไม่ได้ จะส่งไฟล์ต้นฉบับแทน) ----
+const IMG_MAX = 2000, THUMB_MAX = 480, RAW_LIMIT = 10 * 1024 * 1024;
+// ดูชนิดไฟล์จากไบต์ต้นไฟล์ (บางเครื่องไม่ส่งชนิดไฟล์มา)
+function sniffMime(buf, type) {
+  const u = new Uint8Array(buf, 0, Math.min(32, buf.byteLength)), s = String.fromCharCode(...u);
+  if (u[0] === 0xFF && u[1] === 0xD8) return 'image/jpeg';
+  if (u[0] === 0x89 && s.slice(1, 4) === 'PNG') return 'image/png';
+  if (s.slice(0, 4) === 'RIFF' && s.slice(8, 12) === 'WEBP') return 'image/webp';
+  if (s.slice(4, 8) === 'ftyp') return /avif/.test(s) ? 'image/avif' : 'image/heic';
+  if (s.slice(0, 3) === 'GIF') return 'image/gif';
+  return '';   // ไม่ใช่ไฟล์รูปที่รู้จัก
+}
+// อ่านกว้าง×สูงจากหัวไฟล์ JPEG/PNG โดยไม่ต้องเปิดทั้งภาพ
+function imgDims(buf) {
+  const v = new DataView(buf), n = buf.byteLength;
+  try {
+    if (v.getUint16(0) === 0xFFD8) {
+      let i = 2;
+      while (i + 9 < n) {
+        if (v.getUint8(i) !== 0xFF) { i++; continue; }
+        const m = v.getUint8(i + 1), len = v.getUint16(i + 2);
+        if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { h: v.getUint16(i + 5), w: v.getUint16(i + 7) };
+        i += 2 + len;
+      }
+    } else if (v.getUint32(0) === 0x89504E47) return { w: v.getUint32(16), h: v.getUint32(20) };
+  } catch (e) { }
+  return null;
+}
+const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
+function drawScaled(src, w, h, max, q) {
+  const k = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height);
+  const out = c.toDataURL('image/jpeg', q); c.width = c.height = 0;
+  if (!/^data:image\/jpeg/.test(out)) throw new Error('ย่อรูปไม่ได้');
+  return out;
+}
+// เปิดรูปแบบประหยัดหน่วยความจำ: ลองย่อขณะเปิด → เปิดปกติ → เปิดผ่านแท็กรูป
+async function decodeImg(file, buf) {
+  const errs = [], d = imgDims(buf);
+  if (window.createImageBitmap) {
+    const tries = [];
+    if (d && Math.max(d.w, d.h) > IMG_MAX * 1.3) tries.push({ imageOrientation: 'from-image', resizeWidth: Math.round(d.w * IMG_MAX * 1.3 / Math.max(d.w, d.h)), resizeQuality: 'high' });
+    tries.push({ imageOrientation: 'from-image' }, null);
+    for (const o of tries) {
+      try { const b = await withTimeout(o ? createImageBitmap(file, o) : createImageBitmap(file), 25000, 'เปิดรูปนานเกินไป'); if (b && b.width) return { src: b, w: b.width, h: b.height, close: () => b.close && b.close() }; }
+      catch (e) { errs.push(e.message || e.name); }
+    }
   }
-  const w = bmp.width, h = bmp.height, k = Math.min(1, max / Math.max(w, h));
-  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
-  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', q);
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await withTimeout(new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = () => rej(new Error('เบราว์เซอร์เปิดรูปชนิดนี้ไม่ได้')); i.src = url; }), 30000, 'เปิดรูปนานเกินไป');
+    if (!im.naturalWidth) throw new Error('รูปว่าง');
+    return { src: im, w: im.naturalWidth, h: im.naturalHeight, close: () => URL.revokeObjectURL(url) };
+  } catch (e) { URL.revokeObjectURL(url); errs.push(e.message); throw new Error(errs[errs.length - 1] || 'เปิดรูปไม่ได้'); }
+}
+const fileToDataUrl = (file, mime) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).replace(/^data:[^;,]*/, 'data:' + mime)); fr.onerror = () => rej(fr.error || new Error('อ่านไฟล์ไม่ได้')); fr.readAsDataURL(file); });
+// คืน { data, thumb, mime, raw } — raw = ส่งไฟล์ต้นฉบับ (เครื่องนี้ย่อรูปไม่ได้ แต่ AI ยังอ่านได้)
+async function prepImage(file, buf) {
+  const mime = sniffMime(buf, file.type);
+  try {
+    const d = await decodeImg(file, buf);
+    try { return { data: drawScaled(d.src, d.w, d.h, IMG_MAX, .86), thumb: drawScaled(d.src, d.w, d.h, THUMB_MAX, .78), mime: 'image/jpeg', raw: false }; }
+    finally { d.close(); }
+  } catch (e) {
+    if (/^image\/(jpeg|png|webp|heic|heif)$/.test(mime) && file.size <= RAW_LIMIT) {
+      const data = await fileToDataUrl(file, mime);
+      return { data, thumb: /heic|heif/.test(mime) ? '' : data, mime, raw: true };
+    }
+    const mb = (file.size / 1048576).toFixed(1);
+    if (!mime) throw new Error(`ไฟล์นี้ไม่ใช่รูปภาพ หรือไฟล์เสีย (${mb} MB)`);
+    throw new Error(`${e.message} · ชนิด ${mime || file.type || 'ไม่ทราบ'} · ${mb} MB${file.size > RAW_LIMIT ? ' (ใหญ่เกินไป)' : ''}`);
+  }
 }
 
 /* ---------------- data layer: live (Apps Script) / demo (ในเครื่อง) ---------------- */
@@ -1148,12 +1228,12 @@ const Store = {
     S._si = null;
   },
   async ocr(img, k) {
-    if (S.mode === 'live') return api('ocr', { mime: 'image/jpeg', data: img.data.split(',')[1], units: units(), rights: rights() });
+    if (S.mode === 'live') return api('ocr', { mime: img.mime || 'image/jpeg', data: img.data.split(',')[1], units: units(), rights: rights() });
     await new Promise(r => setTimeout(r, 900 + Math.random() * 700));
     return fakeOcr(k);
   },
   async upload(img, rec) {
-    if (S.mode === 'live') return api('uploadImage', { name: img.name, mime: 'image/jpeg', data: img.data.split(',')[1], unit: rec.unit, year: rec.year, month: rec.month, period: rec.period });
+    if (S.mode === 'live') return api('uploadImage', { name: img.name, mime: img.mime || 'image/jpeg', data: img.data.split(',')[1], unit: rec.unit, year: rec.year, month: rec.month, period: rec.period });
     return { id: uid('L'), url: img.thumb, thumb: img.thumb };
   },
   async saveRecord(rec) {
@@ -1730,7 +1810,7 @@ function renderCap() {
       <div class="field"><label>หมายเหตุ</label><input class="inp" data-cf="note" value="${esc(c.note)}" placeholder="ถ้ามี"></div></div>
   </div>
 
-  <div class="frame panel">${corners()}
+  <div class="frame panel" id="capImgs">${corners()}
     <h3>${icon('images')}2. ภาพใบแจ้งยอด <small style="font-family:var(--f-th);font-size:14px;color:var(--muted);font-weight:500">(${c.imgs.length} รูป · ไม่จำกัดจำนวน)</small></h3>
     <p class="hint">ระบบใช้เฉพาะแถวยอดรวมท้ายเอกสาร (หน้าสุดท้าย) ของแต่ละสิทธิ์ หน้าอื่นเก็บเป็นภาพหลักฐาน · AI จะตรวจหัวเอกสารว่าเป็นตึกเดียวกับที่เลือกหรือไม่</p>
     <div class="drop" id="drop">
@@ -1740,7 +1820,7 @@ function renderCap() {
       <div style="font-size:12.5px;color:var(--muted)">กล้องเปิดไม่ได้? <label class="lnk" for="fileCam">ใช้กล้องของเครื่องแทน</label></div>
     </div>
     ${(S._fileErr || []).length ? `<div class="warn-box bad" style="margin-top:12px">${icon('alert')}<span>เปิดรูปไม่ได้ ${S._fileErr.length} ไฟล์: ${S._fileErr.map(x => `${esc(x[0])} (${esc(x[1])})`).join(', ')} — ลองถ่ายด้วยปุ่ม "ถ่ายรูป" ในหน้านี้ หรือเลือกไฟล์ JPG/PNG</span></div>` : ''}
-    ${c.imgs.length ? `<div class="atts files">${c.imgs.map((im, i) => { const [k, t] = stTxt(im, i); return `<span class="attx"><button class="att" data-act="zoom" data-i="${i}" title="แตะเพื่อเปิดรูป">${im.status === 'reading' ? '<span class="spinner"></span>' : icon('clip')}<span>รูปที่ ${i + 1}</span><small class="st ${k}">${esc(t)}</small></button><button class="att-del" data-act="img-del" data-i="${i}" title="นำรูปออก" aria-label="นำรูปที่ ${i + 1} ออก">${icon('close')}</button></span>`; }).join('')}</div>` : ''}
+    ${c.imgs.length ? `<div class="atts files">${c.imgs.map((im, i) => { const [k, t] = stTxt(im, i); return `<span class="attx"><button class="att" data-act="zoom" data-i="${i}" title="แตะเพื่อเปิดรูป">${im.status === 'reading' ? '<span class="spinner"></span>' : im.thumb ? `<img class="att-th" src="${esc(im.thumb)}" alt="">` : icon('clip')}<span>รูปที่ ${i + 1}</span><small class="st ${k}">${esc(t)}</small></button><button class="att-del" data-act="img-del" data-i="${i}" title="นำรูปออก" aria-label="นำรูปที่ ${i + 1} ออก">${icon('close')}</button></span>`; }).join('')}</div>` : ''}
     ${c.imgs.length ? `<div class="btn-row" style="justify-content:center;margin-top:14px"><button class="btn btn-gold" data-act="ocr-all" ${!readable || reading ? 'disabled' : ''}>${reading ? '<span class="spinner"></span>กำลังอ่าน…' : icon('scan') + `ให้ AI อ่าน ${readable ? readable + ' รูป' : '(อ่านครบแล้ว)'}`}</button></div>
     ${reading || S._ocrTotal ? `<div class="progress"><i style="width:${S._ocrTotal ? (S._ocrDone / S._ocrTotal * 100) : 0}%"></i></div>` : ''}` : ''}
   </div>
@@ -1770,17 +1850,31 @@ async function addFiles(files, quiet) {
   const fails = [];
   for (const f of files) {
     try {
-      const buf = f.arrayBuffer ? await f.arrayBuffer() : await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error || new Error('อ่านไฟล์ไม่ได้')); fr.readAsArrayBuffer(f); });
-      const hash = await sha(buf);
-      const data = await compress(f, 2000, .86), thumb = await compress(f, 480, .78);
-      const dup = knownHash.has(hash) || c.imgs.some(im => im.hash === hash);
-      c.imgs.push({ key: uid('k'), name: f.name || 'photo.jpg', data, thumb, hash, dup, status: 'new', right: '', header: null, tot: null, readable: true });
-    } catch (e) { fails.push([f.name || 'รูป', /heic|heif/i.test(f.type + f.name) ? 'ไฟล์ HEIC' : (e.message || 'อ่านไฟล์ไม่ได้')]); }
+      const buf = await readBuf(f), hash = await sha(buf);
+      const p = await prepImage(f, buf);
+      pushImg(c, { name: f.name || 'photo.jpg', hash, ...p }, knownHash);
+    } catch (e) { fails.push([f.name || 'รูป', e.message || 'อ่านไฟล์ไม่ได้']); console.warn('[Money OCR] เปิดรูปไม่ได้', f.name, f.type, f.size, e); }
   }
   S._fileErr = fails;
-  if (fails.length) toast(`เปิดรูปไม่ได้ ${fails.length} ไฟล์`, true);
+  if (fails.length) toast(`เปิดรูปไม่ได้ ${fails.length} ไฟล์ — ดูสาเหตุในกรอบสีแดง`, true);
+  afterAdd(c);
+}
+const readBuf = f => f.arrayBuffer ? f.arrayBuffer() : new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error || new Error('อ่านไฟล์ไม่ได้')); fr.readAsArrayBuffer(f); });
+function pushImg(c, p, knownHash) {
+  const dup = (knownHash && knownHash.has(p.hash)) || c.imgs.some(im => im.hash === p.hash);
+  const ext = p.mime && p.mime !== 'image/jpeg' ? '.' + p.mime.split('/')[1] : '.jpg';
+  c.imgs.push({ key: uid('k'), name: String(p.name || 'photo').replace(/\.[a-z0-9]+$/i, '') + ext, data: p.data, thumb: p.thumb, mime: p.mime || 'image/jpeg', hash: p.hash, dup, status: 'new', right: '', header: null, tot: null, readable: true });
+}
+function afterAdd(c) {
   renderCap();
   if (c.imgs.some(im => im.status === 'new') && !c.imgs.some(im => im.status === 'reading')) ocrAll();   // ให้ AI อ่านทันทีหลังถ่าย
+}
+// รูปจากกล้องในหน้าเว็บ (เตรียมไว้แล้ว ไม่ต้องเปิดไฟล์ซ้ำ)
+async function addShot(p) {
+  if (!S.cap) S.cap = newCap('');
+  const c = S.cap, hash = await sha(new TextEncoder().encode(p.data.slice(-400000)).buffer);
+  pushImg(c, { name: `camera-${Date.now()}`, hash, ...p });
+  S._fileErr = []; afterAdd(c);
 }
 async function ocrAll() {
   const c = S.cap, todo = c.imgs.filter(im => im.status === 'new' || im.status === 'error');
@@ -1827,6 +1921,7 @@ function removeImgs(idx) {
 // แจ้งเตือนถ่ายสลับตึก → นำออกแล้วถ่ายใหม่ หรือเปลี่ยนหน่วยงาน (ถ้าทุกรูปเป็นของอีกตึก)
 function swapAlert() {
   const c = S.cap, sw = swapList(c); if (!sw.length) return;
+  if (Cam.el) closeCamera();   // ปิดกล้องก่อน ให้เห็นคำเตือนชัดเจน
   const read = c.imgs.filter(im => im.header && im.header.unit);
   const other = matchUnit(c.imgs[sw[0]].header.unit), allOther = other && read.length === sw.length && sw.every(i => matchUnit(c.imgs[i].header.unit) === other);
   const w = openModal(`<div class="m-head"><div class="deco">CHECK</div><h3>ถ่ายสลับตึก — กรุณาถ่ายใหม่</h3></div>${divider()}
@@ -2125,10 +2220,12 @@ document.addEventListener('change', e => {
   else if (el.id === 'hu') { S.hist.unit = el.value; S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'hs') { S.hist.size = Number(el.value); S.hist.page = 1; S._quiet = true; render(); }
   else if (el.id === 'fileCam' || el.id === 'fileLib') {
-    const files = [...(el.files || [])]; el.value = '';
+    // อ่านไฟล์ให้เสร็จก่อนค่อยล้างช่องเลือกไฟล์ (มือถือบางรุ่นอ่านไฟล์ไม่ได้ถ้าล้างก่อน)
+    const files = [...(el.files || [])];
+    if (!files.length) return;
     closeCamera();
     if (route() !== 'capture') { if (!S.cap) S.cap = newCap(''); location.hash = '#capture'; }
-    addFiles(files);
+    addFiles(files).finally(() => { try { el.value = ''; } catch (e) { } });
   }
   else if (el.dataset.lk !== undefined) {
     const c = S.cap, src = el.dataset.lk, t = src[0] === 'i' ? c.imgs[Number(src.slice(1))].tot : c.extra[Number(src.slice(1))];
@@ -2174,13 +2271,14 @@ async function openCamera() {
     <div class="cam-guide"><i></i><span>ถ่ายให้เห็นหัวเอกสาร (ตึก · สิทธิ์ · เดือน) และแถวยอดรวมท้ายเอกสาร</span></div>
     <div class="cam-msg" hidden></div>
     <div class="cam-strip"></div>
+    <div class="cam-prev" hidden><img alt="ภาพตัวอย่างที่ถ่าย"><div class="cam-prev-bar"><p>ตรวจว่าเห็นหัวเอกสาร (ตึก · สิทธิ์ · เดือน) และแถวยอดรวมชัดเจน</p><div><button class="btn btn-line" data-cam="again">${icon('camera')}ถ่ายใหม่</button><button class="btn btn-rose" data-cam="keep">${icon('check')}บันทึกรูปนี้</button></div></div></div>
     <div class="cam-bar">
       <label class="cam-side" for="fileLib">${icon('images')}<span>คลังภาพ</span></label>
       <button class="cam-shot" data-cam="shot" aria-label="ถ่ายรูป"><i></i></button>
       <button class="cam-side" data-cam="close">${icon('check')}<span>เสร็จ (<b class="cam-n">0</b>)</span></button>
     </div><div class="cam-flash"></div>`;
   document.body.appendChild(el); hydrateIcons(el); document.body.classList.add('cam-open');
-  el.addEventListener('click', e => { const b = e.target.closest('[data-cam]'); if (!b) return; if (b.dataset.cam === 'close') closeCamera(); else if (b.dataset.cam === 'shot') takeShot(); });
+  el.addEventListener('click', e => { const b = e.target.closest('[data-cam]'); if (!b) return; const k = b.dataset.cam; if (k === 'close') closeCamera(); else if (k === 'shot') takeShot(); else if (k === 'again') hidePreview(); else if (k === 'keep') keepShot(); });
   const video = $('video', el);
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
     return camFail('เบราว์เซอร์นี้ไม่อนุญาตให้หน้าเว็บเปิดกล้อง' + (location.protocol !== 'https:' ? ' — ต้องเปิดผ่านลิงก์ https (เช่น GitHub Pages) ไม่ใช่เปิดไฟล์จากเครื่อง' : ''));
@@ -2207,32 +2305,54 @@ function camFail(msg) {
     ${inLine() ? `<a class="btn btn-gold" href="${esc(externalUrl())}">เปิดในเบราว์เซอร์ (Chrome / Safari)</a><small>เปิดผ่านไลน์ กล้องมักถูกปิดกั้น</small>` : ''}`;
   hydrateIcons(m);
 }
+// ถ่ายภาพ: ใช้ภาพจากกล้องที่เปิดอยู่โดยตรง (ไม่ต้องเปิดไฟล์รูปขนาดใหญ่ซ้ำ จึงไม่ติดปัญหา "เปิดรูปไม่ได้")
 async function takeShot() {
-  const el = Cam.el; if (!el || !Cam.stream || Cam.busy) return;
+  const el = Cam.el; if (!el || !Cam.stream || Cam.busy || Cam.pending) return;
   Cam.busy = true; el.classList.add('busy');
   try {
-    const video = $('video', el), track = Cam.stream.getVideoTracks()[0];
-    let blob = null;
-    if (window.ImageCapture && track) { try { blob = await new ImageCapture(track).takePhoto(); } catch (e) { blob = null; } }   // ภาพนิ่งความละเอียดเต็ม (Android)
-    if (!blob) {
-      const w = video.videoWidth, h = video.videoHeight; if (!w) throw new Error('กล้องยังไม่พร้อม รอสักครู่แล้วลองใหม่');
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(video, 0, 0, w, h);
-      blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .92));
+    const video = $('video', el), w = video.videoWidth, h = video.videoHeight, track = Cam.stream.getVideoTracks()[0];
+    let p = null;
+    if (Math.max(w, h) < 1600 && window.ImageCapture && track) {
+      // ภาพจากกล้องละเอียดน้อย → ขอภาพนิ่งความละเอียดเต็มแทน
+      try { const blob = await new ImageCapture(track).takePhoto(), buf = await readBuf(blob); p = await prepImage(blob, buf); } catch (e) { p = null; }
     }
-    if (!blob) throw new Error('ถ่ายภาพไม่ได้');
+    if (!p) {
+      if (!w) throw new Error('กล้องยังไม่พร้อม รอสักครู่แล้วลองใหม่');
+      p = { data: drawScaled(video, w, h, IMG_MAX, .88), thumb: drawScaled(video, w, h, THUMB_MAX, .78), mime: 'image/jpeg', raw: false };
+    }
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
     if (navigator.vibrate) navigator.vibrate(30);
-    Cam.shots++; $('.cam-n', el).textContent = Cam.shots;
-    $('.cam-strip', el).insertAdjacentHTML('beforeend', `<img src="${URL.createObjectURL(blob)}" alt="">`);
-    $('.cam-strip', el).scrollLeft = 1e6;
-    await addFiles([new File([blob], `camera-${Date.now()}.jpg`, { type: blob.type || 'image/jpeg' })], true);
+    showPreview(p);
   } catch (e) { toast('ถ่ายรูปไม่สำเร็จ: ' + e.message, true); }
   Cam.busy = false; el.classList.remove('busy');
 }
+// แสดงภาพตัวอย่างก่อน → "บันทึกรูปนี้" หรือ "ถ่ายใหม่"
+function showPreview(p) {
+  const el = Cam.el; if (!el) return;
+  Cam.pending = p; const pv = $('.cam-prev', el);
+  $('img', pv).src = p.data; pv.hidden = false; el.classList.add('preview');
+}
+function hidePreview() {
+  const el = Cam.el; Cam.pending = null; if (!el) return;
+  const pv = $('.cam-prev', el); pv.hidden = true; $('img', pv).removeAttribute('src'); el.classList.remove('preview');
+}
+async function keepShot() {
+  const el = Cam.el, p = Cam.pending; if (!el || !p) return;
+  hidePreview();
+  Cam.shots++; $('.cam-n', el).textContent = Cam.shots;
+  $('.cam-strip', el).insertAdjacentHTML('beforeend', `<img src="${p.thumb || p.data}" alt="">`);
+  $('.cam-strip', el).scrollLeft = 1e6;
+  toast(`บันทึกรูปที่ ${Cam.shots} แล้ว · ถ่ายต่อได้ หรือกด "เสร็จ"`);
+  await addShot(p);
+}
 function closeCamera() {
+  Cam.pending = null;
+  const had = Cam.el && Cam.shots > 0;
   if (Cam.stream) { Cam.stream.getTracks().forEach(t => t.stop()); Cam.stream = null; }
   if (Cam.el) { Cam.el.remove(); Cam.el = null; }
   document.body.classList.remove('cam-open');
+  // ถ่ายแล้ว → เลื่อนไปที่รูปและผลที่ AI อ่าน
+  if (had) setTimeout(() => { const t = $('#capImgs'); if (t && route() === 'capture') t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
 }
 
 /* ---------------- เก็บรายการที่ยังไม่บันทึกไว้ในเครื่อง (กันหายเมื่อหน้าเว็บโหลดใหม่) ---------------- */
@@ -2260,6 +2380,27 @@ async function restoreDraft() {
   return true;
 }
 
+
+/* ---------------- ตรวจเวอร์ชันใหม่ (กันเบราว์เซอร์เปิดฉบับเก่าที่จำไว้) ---------------- */
+const buildLabel = b => /^\d{12}$/.test(b) ? `${Number(b.slice(6, 8))} ${TH_MS[Number(b.slice(4, 6)) - 1]} ${Number(b.slice(0, 4)) + 543 - 2500} · ${b.slice(8, 10)}:${b.slice(10, 12)} น.` : b;
+async function checkUpdate(atBoot) {
+  if (!/^https?:$/.test(location.protocol) || BUILD.startsWith('__')) return;
+  let latest = '';
+  try {
+    const r = await fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/name="mocr-build" content="(\d+)"/); latest = m ? m[1] : '';
+  } catch (e) { return; }
+  if (!latest || latest <= BUILD) { try { sessionStorage.removeItem('mocr.upd'); } catch (e) { } return; }
+  let n = 0; try { n = Number(sessionStorage.getItem('mocr.upd') || 0); } catch (e) { }
+  const busy = Cam.el || (S.cap && (S.cap.imgs.length || S.cap.extra.length)) || $('#modalRoot .modal-wrap');
+  const go = () => { try { sessionStorage.setItem('mocr.upd', n + 1); } catch (e) { } location.replace(location.pathname + '?v=' + latest + location.hash); };
+  if (atBoot && !busy && n < 2) { go(); return; }
+  if ($('#updBar')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="upd-bar" id="updBar">${icon('sync')}<span>มีระบบเวอร์ชันใหม่ (${esc(buildLabel(latest))})</span><button class="btn btn-rose btn-sm" id="updGo">โหลดเวอร์ชันใหม่</button></div>`);
+  $('#updGo').onclick = () => { saveDraft(); setTimeout(go, 600); };
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(false); });
 /* ---------------- หิมะและกลีบซากุระโปรยปราย ---------------- */
 const Sky = (() => {
   const cv = $('#sky'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2314,6 +2455,8 @@ const Sky = (() => {
 /* ---------------- boot ---------------- */
 (async function boot() {
   hydrateIcons();
+  { const bt = $('#buildTag'); if (bt) bt.textContent = 'เวอร์ชัน ' + buildLabel(BUILD); }
+  checkUpdate(true);
   $('#menuBtn').innerHTML = icon('menu'); $('#syncBtn').innerHTML = icon('sync'); $('#fab').innerHTML = icon('camera');
   $('.brand').insertAdjacentHTML('afterbegin', corners());
   Sky.start();
